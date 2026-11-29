@@ -46,11 +46,16 @@ test.each(DEFAULTS)(
 
 test('an unsupported status falls back to the 500 copy instead of throwing', () => {
   // Real call sites cast an API status: 502 must not take the error page down.
-  render(<ErrorPage status={502 as never} />);
+  const { container } = render(<ErrorPage status={502 as never} />);
 
   expect(screen.getByText('502')).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: 'Đã xảy ra lỗi' })).toBeInTheDocument();
   expect(screen.getByText(/Hệ thống gặp sự cố/)).toBeInTheDocument();
+  // The fallback copy comes from 500, so the icon and its debug signal must too.
+  expect(container.querySelector('[data-icon="alert-triangle"]')).not.toBeNull();
+  expect(container.querySelector('svg')?.innerHTML).toBe(
+    renderToStaticMarkup(ICONS['alert-triangle']),
+  );
 });
 
 test('a route-level error is not an alert or a live region', () => {
