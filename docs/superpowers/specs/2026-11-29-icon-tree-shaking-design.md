@@ -21,7 +21,8 @@ bundle exposed one problem:
 
 `Icon` imports `ICONS`, a record containing the geometry of all 1,263 icons.
 Importing one icon therefore pulls the whole set. Internal components also use
-`<Icon name>` (45 static usages across 18 files), so an app using those
+`<Icon name>` (33 static usages across 16 component files, plus 6 dynamic
+lookups), so an app using those
 components pays the same cost even when it never renders `<Icon>` directly.
 Consumers currently have no way to import a single icon.
 
@@ -170,7 +171,8 @@ public API stays the root named exports.
 
 ## 6. Internal migration
 
-- Move the 45 static `<Icon name="…">` usages in 18 component files to the
+- Move the 33 static `<Icon name="…">` usages in 16 component files, plus
+  `ErrorPage`'s dynamic status icon (17 component files in total), to the
   corresponding named components. Examples: `Modal` (x), `Combobox`
   (x, chevron-down), `FileUpload` (upload, x), `Calendar` (chevrons),
   `SavedViews` (chevron-down, check, x, plus), `Kanban` (plus, chevrons).
