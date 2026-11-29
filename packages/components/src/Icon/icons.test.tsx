@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import { Icon } from './Icon';
 import * as iconExports from './icons';
 import { ICONS } from './icons';
-import type { IconComponentProps } from './types';
+import type { IconComponentProps, IconName } from './types';
 
 const iconComponentName = (name: string) =>
   `${name
@@ -38,9 +38,14 @@ test('named icons keep the accessibility and size contract', () => {
   expect(svg.querySelector('title')).toHaveTextContent('Thêm');
 });
 
-test('every registered icon has a named component', () => {
+test('every registered icon has a named component with matching markup', () => {
   for (const name of Object.keys(ICONS)) {
-    expect(typeof namedIcon(name), `${name} has no ${iconComponentName(name)}`).toBe('function');
+    const Named = namedIcon(name);
+    expect(typeof Named, `${name} has no ${iconComponentName(name)}`).toBe('function');
+    const NamedComponent = Named!;
+    expect(renderToStaticMarkup(<NamedComponent />), `${name} named markup differs`).toBe(
+      renderToStaticMarkup(<Icon name={name as IconName} />),
+    );
   }
 });
 
