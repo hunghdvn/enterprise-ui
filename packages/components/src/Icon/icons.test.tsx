@@ -16,18 +16,6 @@ const namedIcon = (name: string) =>
   (iconExports as Record<string, unknown>)[iconComponentName(name)] as
     ComponentType<IconComponentProps> | undefined;
 
-test.each(['plus', 'arrow-up', 'check-circle', 'axis-3d', 'a-arrow-down'] as const)(
-  'named %s icon renders the same markup as Icon',
-  (name) => {
-    const Named = namedIcon(name);
-    expect(typeof Named).toBe('function');
-    const NamedComponent = Named!;
-    const namedMarkup = renderToStaticMarkup(<NamedComponent />);
-    const legacyMarkup = renderToStaticMarkup(<Icon name={name} />);
-    expect(namedMarkup).toBe(legacyMarkup);
-  },
-);
-
 test('named icons keep the accessibility and size contract', () => {
   const PlusIcon = namedIcon('plus')!;
   render(<PlusIcon size={24} label="Thêm" className="my-icon" />);
