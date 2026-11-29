@@ -27,7 +27,7 @@ const KIND_ICONS: Record<NonNullable<Notification['kind']>, ComponentType<IconCo
 };
 
 function NotificationKindIcon({ kind, size }: { kind: Notification['kind']; size: number }) {
-  const KindIcon = KIND_ICONS[kind ?? 'info'];
+  const KindIcon = KIND_ICONS[kind ?? 'info'] ?? InfoIcon;
   return <KindIcon size={size} />;
 }
 
