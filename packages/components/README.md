@@ -53,6 +53,21 @@ export function Actions() {
 }
 ```
 
+## Icons
+
+Named icon components are tree-shakeable:
+
+```tsx
+import { SearchIcon } from '@enterpriseui/components';
+
+export function SearchButton() {
+  return <SearchIcon size={16} label="Tìm kiếm" />;
+}
+```
+
+`<Icon name="search" />` stays available and is convenient for dynamic names, but it
+includes the full icon set. Use named components when bundle size matters.
+
 ## Theming
 
 Wrap the app in `ThemeProvider` — it sets `data-theme`/`data-density` on the root
