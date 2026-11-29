@@ -68,6 +68,11 @@ export function SearchButton() {
 `<Icon name="search" />` stays available and is convenient for dynamic names, but it
 includes the full icon set. Use named components when bundle size matters.
 
+Names in the gallery are kebab-case; the named export is PascalCase plus `Icon`
+(`check-circle` → `CheckCircleIcon`, `axis-3d` → `Axis3dIcon`). `ICONS` remains a
+public full-set escape hatch. `SegmentedControl` and `Timeline` accept an `IconName`
+icon prop and still pull the full map.
+
 ## Theming
 
 Wrap the app in `ThemeProvider` — it sets `data-theme`/`data-density` on the root

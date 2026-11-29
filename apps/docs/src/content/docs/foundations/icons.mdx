@@ -31,7 +31,7 @@ import { Icon } from '@enterpriseui/components';
 
 ## Tree-shaking
 
-Named icon components import only the geometry they need:
+Named icon component chỉ import phần geometry cần dùng:
 
 ```tsx
 import { SearchIcon } from '@enterpriseui/components';
@@ -47,6 +47,14 @@ export function SearchButton() {
 
 `<Icon name="search" />` vẫn tiện cho icon động, nhưng nó kéo toàn bộ bộ icon.
 Dùng named component khi bundle size quan trọng.
+
+Tên icon trong gallery là kebab-case; named component đổi sang PascalCase và thêm hậu tố
+`Icon`: `check-circle` → `CheckCircleIcon`, `axis-3d` → `Axis3dIcon`,
+`a-arrow-down` → `AArrowDownIcon`.
+
+`ICONS` vẫn là public API để lấy toàn bộ bộ icon (không deprecated). Lưu ý
+`SegmentedControl` và `Timeline` nhận `icon` là `IconName` nên vẫn dùng `<Icon>` và kéo
+toàn bộ map; các component còn lại đã chuyển sang named component.
 
 ## Kích thước
 
