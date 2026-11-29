@@ -1,5 +1,5 @@
 {
-  "name": "@enterprise-ui/tokens",
+  "name": "@enterpriseui/tokens",
   "version": "0.1.0",
   "description": "Design tokens (CSS variables) for the Enterprise UI component library.",
   "keywords": [

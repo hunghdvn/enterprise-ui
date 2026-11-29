@@ -18,8 +18,8 @@ Parent giữ `value` và cập nhật trong `onChange`. Ở chế độ một gi
 
 ```tsx
 import { useState } from 'react';
-import { Combobox } from '@enterprise-ui/components';
-import type { ComboboxOption } from '@enterprise-ui/components';
+import { Combobox } from '@enterpriseui/components';
+import type { ComboboxOption } from '@enterpriseui/components';
 
 const countries: ComboboxOption[] = [
   { value: 'vn', label: 'Việt Nam' },
@@ -47,8 +47,8 @@ Bật `multiple` và truyền mảng giá trị. Mỗi lựa chọn hiển thị
 
 ```tsx
 import { useState } from 'react';
-import { Combobox } from '@enterprise-ui/components';
-import type { ComboboxOption } from '@enterprise-ui/components';
+import { Combobox } from '@enterpriseui/components';
+import type { ComboboxOption } from '@enterpriseui/components';
 
 const topics: ComboboxOption[] = [
   { value: 'orders', label: 'Đơn hàng' },
@@ -100,7 +100,7 @@ export function TopicPicker() {
 `label` là `ReactNode`, nên có thể chèn icon hoặc định dạng. Khi `label` không phải chuỗi, nên truyền `searchText`; nếu thiếu, bộ lọc dùng `value` thay cho nhãn hiển thị:
 
 ```ts
-import type { ComboboxOption } from '@enterprise-ui/components';
+import type { ComboboxOption } from '@enterpriseui/components';
 
 const option: ComboboxOption = {
   value: 'an',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Icon } from '@enterprise-ui/components';
+import { Button, Icon } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const variants = ['primary', 'secondary', 'ghost', 'danger', 'accent', 'success'] as const;

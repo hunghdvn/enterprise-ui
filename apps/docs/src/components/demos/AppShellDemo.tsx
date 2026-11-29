@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AppShell, Button, Icon, Input } from '@enterprise-ui/components';
-import type { NavItem } from '@enterprise-ui/components';
+import { AppShell, Button, Icon, Input } from '@enterpriseui/components';
+import type { NavItem } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import shellStyles from './AppShellDemo.module.css';
 

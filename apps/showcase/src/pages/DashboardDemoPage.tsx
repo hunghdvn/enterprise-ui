@@ -1,4 +1,4 @@
-import { KpiCard, KpiGrid, PageHeader, Table } from '@enterprise-ui/components';
+import { KpiCard, KpiGrid, PageHeader, Table } from '@enterpriseui/components';
 import { RECENT_ORDERS } from '../demo-data/orders';
 import styles from './DashboardDemoPage.module.css';
 

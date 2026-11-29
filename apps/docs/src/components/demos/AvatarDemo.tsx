@@ -1,4 +1,4 @@
-import { Avatar } from '@enterprise-ui/components';
+import { Avatar } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const PHOTO =

@@ -1,5 +1,5 @@
 {
-  "name": "@enterprise-ui/showcase",
+  "name": "@enterpriseui/showcase",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -11,9 +11,9 @@
     "test": "tsc --noEmit"
   },
   "dependencies": {
-    "@enterprise-ui/components": "*",
-    "@enterprise-ui/demo-shared": "*",
-    "@enterprise-ui/tokens": "*",
+    "@enterpriseui/components": "*",
+    "@enterpriseui/demo-shared": "*",
+    "@enterpriseui/tokens": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

@@ -6,8 +6,8 @@ import {
   ToastProvider,
   useTheme,
   Icon,
-} from '@enterprise-ui/components';
-import type { IconName } from '@enterprise-ui/components';
+} from '@enterpriseui/components';
+import type { IconName } from '@enterpriseui/components';
 import ListDemoPage from './pages/ListDemoPage';
 import OrderDetailDemoPage from './pages/OrderDetailDemoPage';
 import DashboardDemoPage from './pages/DashboardDemoPage';

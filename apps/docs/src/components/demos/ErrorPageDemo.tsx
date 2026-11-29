@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, ErrorPage } from '@enterprise-ui/components';
-import type { ErrorStatus } from '@enterprise-ui/components';
+import { Button, ErrorPage } from '@enterpriseui/components';
+import type { ErrorStatus } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const STATUSES: ErrorStatus[] = [403, 404, 500];

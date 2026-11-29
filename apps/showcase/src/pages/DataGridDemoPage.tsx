@@ -8,8 +8,8 @@ import {
   applySorts,
   toCSV,
   useTheme,
-} from '@enterprise-ui/components';
-import type { Column, SortEntry } from '@enterprise-ui/components';
+} from '@enterpriseui/components';
+import type { Column, SortEntry } from '@enterpriseui/components';
 import styles from './DataGridDemoPage.module.css';
 
 /** Row shape for the 10k mock — `code` is the stable rowKey. */

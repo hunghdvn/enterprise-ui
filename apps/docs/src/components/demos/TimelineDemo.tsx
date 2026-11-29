@@ -1,4 +1,4 @@
-import { Timeline } from '@enterprise-ui/components';
+import { Timeline } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function TimelineDemo() {

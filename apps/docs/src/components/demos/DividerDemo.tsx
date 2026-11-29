@@ -1,4 +1,4 @@
-import { Divider } from '@enterprise-ui/components';
+import { Divider } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function DividerDemo() {

@@ -18,7 +18,7 @@ import Demo from '../../../components/Demo.astro';
 
 ```tsx
 import { useState, type FormEvent } from 'react';
-import { Button, Field, Form, Input } from '@enterprise-ui/components';
+import { Button, Field, Form, Input } from '@enterpriseui/components';
 
 export function LoginForm() {
   const [email, setEmail] = useState('');
@@ -62,7 +62,7 @@ export function LoginForm() {
 `Field` ưu tiên prop `error` tường minh; nếu không có, nó tra `errors[name]` từ `Form`. Nhờ vậy một map lỗi duy nhất phục vụ cả form:
 
 ```tsx
-import { Field, Form, Input } from '@enterprise-ui/components';
+import { Field, Form, Input } from '@enterpriseui/components';
 
 const errors = {
   email: 'Email đã được sử dụng.',

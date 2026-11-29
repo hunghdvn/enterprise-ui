@@ -2,7 +2,7 @@
 
 Monorepo npm workspaces: `packages/tokens` (pure CSS variables, tested with plain
 node) → `packages/components` (React 18 + TS strict component library, with
-`@enterprise-ui/tokens` as its only runtime dependency) → `apps/showcase` (Vite
+`@enterpriseui/tokens` as its only runtime dependency) → `apps/showcase` (Vite
 demo). Specs live in `docs/superpowers/specs/`,
 implementation plans in `docs/superpowers/plans/`. `.superpowers/` is gitignored
 scratch (mockups, agent ledgers) — never commit it.
@@ -11,14 +11,14 @@ scratch (mockups, agent ledgers) — never commit it.
 
 ```bash
 npm test                                   # full suite: licenses + tokens node test + all workspaces
-npm run test --workspace=@enterprise-ui/components -- --run src/Table
+npm run test --workspace=@enterpriseui/components -- --run src/Table
                                            # focused vitest run (path = component folder)
 npm --workspaces run typecheck --if-present
 npm run lint                               # eslint flat config at repo root
 npm run format:check                       # prettier check (CI fails on drift)
-npm run build --workspace=@enterprise-ui/components   # vite lib + .d.ts → dist/
-npm run build --workspace=@enterprise-ui/showcase
-npm run build --workspace=@enterprise-ui/docs
+npm run build --workspace=@enterpriseui/components   # vite lib + .d.ts → dist/
+npm run build --workspace=@enterpriseui/showcase
+npm run build --workspace=@enterpriseui/docs
 ```
 
 CI (`.github/workflows/ci.yml`, Node 20) runs in this order: `npm ci` → test →
@@ -28,8 +28,8 @@ before pushing.
 ## Gotchas
 
 - **Showcase consumes the built lib, not source.** `apps/showcase` resolves
-  `@enterprise-ui/components` via `dist/` (`main`/`exports` point there) and must
-  `import '@enterprise-ui/components/style.css'` (it bundles the tokens) —
+  `@enterpriseui/components` via `dist/` (`main`/`exports` point there) and must
+  `import '@enterpriseui/components/style.css'` (it bundles the tokens) —
   without it every screen renders unstyled. `dist/` is gitignored.
 - **Tokens test is deliberately loose.** Prettier lowercases hex and normalizes
   quotes in `*.css`, so `packages/tokens/tokens.test.mjs` compares
@@ -40,9 +40,9 @@ before pushing.
   `var(--…)` tokens — never hardcode hex in components. `css-modules.d.ts`
   declares the modules and plain `*.css` side-effect imports for TS.
 - **Components bundle tokens into `style.css`.** `packages/components/src/index.ts`
-  side-effect imports `@enterprise-ui/tokens/all.css`, so consumers need only
-  `import '@enterprise-ui/components/style.css'` — a separate token import is
-  optional. Keep `@enterprise-ui/tokens/all.css` out of the component source
+  side-effect imports `@enterpriseui/tokens/all.css`, so consumers need only
+  `import '@enterpriseui/components/style.css'` — a separate token import is
+  optional. Keep `@enterpriseui/tokens/all.css` out of the component source
   except for that one line. The showcase still imports `all.css` for its own
   theme vars; do not remove it.
 - **Components are presentational-only**: data in via props, events out via
@@ -52,7 +52,7 @@ before pushing.
   `#1E47C4`, accent orange `#F97316` used sparingly (~10%), white sidebar that
   shares the page background.
 - **Demo-only shared UI lives in `apps/shared/`** as the private
-  `@enterprise-ui/demo-shared` workspace (currently the icon gallery). Docs and
+  `@enterpriseui/demo-shared` workspace (currently the icon gallery). Docs and
   showcase import it by package name; it has its own `typecheck` and Vitest
   tests.
 - **Component folder layout** (follow it for new components):

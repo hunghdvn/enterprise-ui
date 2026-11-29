@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar } from '@enterprise-ui/components';
+import { Calendar } from '@enterpriseui/components';
 import styles from './CalendarDemoPage.module.css';
 
 const EVENTS: Record<string, string[]> = {

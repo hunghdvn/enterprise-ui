@@ -1,4 +1,4 @@
-import { Button, Empty, Table } from '@enterprise-ui/components';
+import { Button, Empty, Table } from '@enterpriseui/components';
 import styles from './EmptyDemoPage.module.css';
 
 export default function EmptyDemoPage() {

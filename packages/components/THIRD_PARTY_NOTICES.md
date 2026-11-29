@@ -1,6 +1,6 @@
 # Third-party notices
 
-The SVG icon geometry used by `@enterprise-ui/components` is from
+The SVG icon geometry used by `@enterpriseui/components` is from
 [Lucide](https://lucide.dev) v0.545.0 (ISC), which includes portions derived from
 Feather (MIT). The `Icon` React component, icon selection and curation, filtering,
 tests and documentation in this repository are original work. Icon names are the

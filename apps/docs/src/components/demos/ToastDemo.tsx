@@ -1,4 +1,4 @@
-import { Button, ToastProvider, useToast } from '@enterprise-ui/components';
+import { Button, ToastProvider, useToast } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 function ToastButtons() {

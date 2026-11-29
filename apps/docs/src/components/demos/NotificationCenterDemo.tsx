@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { NotificationCenter } from '@enterprise-ui/components';
-import type { Notification } from '@enterprise-ui/components';
+import { NotificationCenter } from '@enterpriseui/components';
+import type { Notification } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const INITIAL_NOTIFICATIONS: Notification[] = [

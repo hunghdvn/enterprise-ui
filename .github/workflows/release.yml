@@ -44,11 +44,11 @@ jobs:
       - name: Prettier check
         run: npm run format:check
       - name: Build components lib
-        run: npm run build --workspace=@enterprise-ui/components
+        run: npm run build --workspace=@enterpriseui/components
       - name: Build showcase
-        run: npm run build --workspace=@enterprise-ui/showcase
+        run: npm run build --workspace=@enterpriseui/showcase
       - name: Build docs site
-        run: npm run build --workspace=@enterprise-ui/docs
+        run: npm run build --workspace=@enterpriseui/docs
       - name: Publish
         uses: changesets/action@6a0a831ff30acef54f2c6aa1cbbc1096b066edaf # v1.7.0
         with:

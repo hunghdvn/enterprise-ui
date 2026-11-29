@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pagination } from '@enterprise-ui/components';
+import { Pagination } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const CUSTOMERS = ['Công ty Minh Phát', 'Nhà máy Đông Á', 'Siêu thị An Khang', 'Công ty Hoà Bình'];

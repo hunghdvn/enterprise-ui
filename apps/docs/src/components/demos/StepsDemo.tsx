@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Steps } from '@enterprise-ui/components';
-import type { Step } from '@enterprise-ui/components';
+import { Button, Steps } from '@enterpriseui/components';
+import type { Step } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const STEPS: Step[] = [

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Switch } from '@enterprise-ui/components';
+import { Switch } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function SwitchDemo() {

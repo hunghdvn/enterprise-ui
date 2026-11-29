@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Checkbox } from '@enterprise-ui/components';
+import { Checkbox } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const options = [

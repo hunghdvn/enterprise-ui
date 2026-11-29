@@ -1,6 +1,6 @@
 /* The docs site dogfoods the library, so every demo pulls the same tokens and
    component CSS that consumers import from the package. */
-@import '@enterprise-ui/components/style.css';
+@import '@enterpriseui/components/style.css';
 
 /* Brand mapping for Starlight. Unlayered so these win over Starlight's own
    @layer defaults; the library tokens stay the source for demo surfaces. */

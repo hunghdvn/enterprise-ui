@@ -33,8 +33,8 @@ Mỗi template có một trang riêng với demo sống và bảng props đầy 
 
 ```tsx
 import { useState } from 'react';
-import { AuthLayout, LoginForm } from '@enterprise-ui/components';
-import type { LoginFormValues } from '@enterprise-ui/components';
+import { AuthLayout, LoginForm } from '@enterpriseui/components';
+import type { LoginFormValues } from '@enterpriseui/components';
 
 export function LoginPage() {
   const [value, setValue] = useState<LoginFormValues>({
@@ -65,7 +65,7 @@ export function LoginPage() {
 `ErrorPage` có sẵn nội dung cho 403, 404 và 500.
 
 ```tsx
-import { Button, ErrorPage } from '@enterprise-ui/components';
+import { Button, ErrorPage } from '@enterpriseui/components';
 
 export function NotFound() {
   return (
@@ -88,8 +88,8 @@ export function NotFound() {
 
 ```tsx
 import { useState } from 'react';
-import { ProfileForm, SettingsProfile } from '@enterprise-ui/components';
-import type { ProfileFormValues } from '@enterprise-ui/components';
+import { ProfileForm, SettingsProfile } from '@enterpriseui/components';
+import type { ProfileFormValues } from '@enterpriseui/components';
 
 const initialProfile: ProfileFormValues = {
   displayName: 'Nguyễn Văn A',

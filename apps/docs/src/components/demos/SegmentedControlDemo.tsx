@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SegmentedControl } from '@enterprise-ui/components';
+import { SegmentedControl } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function SegmentedControlDemo() {

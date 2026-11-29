@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { Kanban } from '@enterprise-ui/components';
-import type { KanbanColumn } from '@enterprise-ui/components';
+import { Kanban } from '@enterpriseui/components';
+import type { KanbanColumn } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const INITIAL_COLUMNS: KanbanColumn[] = [

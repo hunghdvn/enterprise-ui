@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Tree } from '@enterprise-ui/components';
-import type { TreeNode } from '@enterprise-ui/components';
+import { Tree } from '@enterpriseui/components';
+import type { TreeNode } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const ORG: TreeNode[] = [

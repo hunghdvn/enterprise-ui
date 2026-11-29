@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Button } from '@enterprise-ui/components';
+import { Alert, Button } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function AlertDemo() {

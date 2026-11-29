@@ -11,7 +11,7 @@ import {
   Table,
   useToast,
   type SortEntry,
-} from '@enterprise-ui/components';
+} from '@enterpriseui/components';
 import { ORDERS, RECENT_ORDERS, toneFor } from '../demo-data/orders';
 import styles from './OrderDetailDemoPage.module.css';
 

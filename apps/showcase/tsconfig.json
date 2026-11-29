@@ -5,7 +5,7 @@
     "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
-      "@enterprise-ui/components": ["../../packages/components/src/index.ts"]
+      "@enterpriseui/components": ["../../packages/components/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

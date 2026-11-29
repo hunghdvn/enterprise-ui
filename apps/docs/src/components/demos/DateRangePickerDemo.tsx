@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, DateRangePicker } from '@enterprise-ui/components';
-import type { DateRange } from '@enterprise-ui/components';
+import { Button, DateRangePicker } from '@enterpriseui/components';
+import type { DateRange } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import { formatDate } from './demoUtils';
 

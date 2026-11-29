@@ -27,7 +27,7 @@ const next = `${header}export type IconName =\n${names.map((name) => `  | '${nam
 if (process.argv.includes('--check')) {
   if (current !== next) {
     console.error(
-      `types.ts is out of date. Run: npm run gen:icon-types --workspace=@enterprise-ui/components`,
+      `types.ts is out of date. Run: npm run gen:icon-types --workspace=@enterpriseui/components`,
     );
     process.exit(1);
   }

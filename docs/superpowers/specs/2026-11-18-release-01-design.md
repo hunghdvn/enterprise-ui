@@ -1,29 +1,31 @@
 # Release 0.1.0 + Changesets Design
 
 Date: 2026-11-18
-Status: Draft — publish target chosen by the user (npm public, `@enterprise-ui`,
-OIDC trusted publishing).
+Status: Draft — publish target chosen by the user (npm public, `@enterpriseui`
+org, OIDC trusted publishing). The scope was renamed from `@enterprise-ui` on
+2026-11-29 after the npm org name proved unavailable.
 Base: `package.json`, `packages/tokens`, `packages/components`,
 `.github/workflows/ci.yml`.
 
 ## 1. Intent & why
 
 The library is feature-complete through P4e, but it is not installable:
-`@enterprise-ui/components` and `@enterprise-ui/tokens` are `0.1.0` in the
+`@enterpriseui/components` and `@enterpriseui/tokens` are `0.1.0` in the
 monorepo, neither exists on npm, and there is no versioning or publish path.
 This slice makes the two packages publishable to npm public, with changesets
 for versioning and GitHub Actions OIDC trusted publishing for releases.
 
-Success looks like: a consumer can `npm install @enterprise-ui/components`,
-import `Button` and `@enterprise-ui/components/style.css`, and get a working
+Success looks like: a consumer can `npm install @enterpriseui/components`,
+import `Button` and `@enterpriseui/components/style.css`, and get a working
 typed package; a maintainer can cut the next version by merging a changeset PR.
 
 ## 2. Goals / Non-goals
 
 Goals:
 
-- G1: Publish `@enterprise-ui/tokens` and `@enterprise-ui/components` to npm
-  public under the existing `@enterprise-ui` scope, starting at `0.1.0`.
+- G1: Publish `@enterpriseui/tokens` and `@enterpriseui/components` to npm
+  public under the `@enterpriseui` npm org (created 2026-11-29), starting at
+  `0.1.0`.
 - G2: Changesets drives versioning: PRs add changesets, CI opens/updates a
   "Version Packages" PR, merging it publishes.
 - G3: Trusted publishing (OIDC) in GitHub Actions; no long-lived `NPM_TOKEN`.
@@ -34,16 +36,17 @@ Goals:
   needs the package to exist before a trusted publisher can be attached.
 
 Non-goals: no `1.0.0`, no API/component changes, no docs-site deployment, no
-npm scope rename, no per-component deep-import entry points.
+further npm scope rename, no per-component deep-import entry points.
 
 ## 3. Constraints
 
 - npm workspaces; root is private, packages are publishable.
-- Components bundles `@enterprise-ui/tokens/all.css` into `dist/style.css`, and
-  the declaration build strips CSS side-effect imports from every emitted
-  `.d.ts` (see §7). Tokens is still a runtime dependency because consumers may
-  import `all.css` directly (and the fixed group keeps the pair in lockstep);
-  bundling the token package away is out of scope.
+- Components bundles `@enterpriseui/tokens/all.css` into `dist/style.css`, and
+  the declaration build strips the build-time tokens CSS import from every
+  emitted `.d.ts` and fails if any other CSS specifier remains (see §7). Tokens
+  is still a runtime dependency because consumers may import `all.css` directly
+  (and the fixed group keeps the pair in lockstep); bundling the token package
+  away is out of scope.
 - React 18 peer dependency stays `^18.3.0`.
 - Local/CI Node 20 must keep working; changesets CLI v3 requires Node 22+, so
   use `@changesets/cli` v2 + `changesets/action` v1.7.0 (v1 line, trusted
@@ -55,11 +58,11 @@ npm scope rename, no per-component deep-import entry points.
 
 ## 4. Package design
 
-### 4.1 `@enterprise-ui/tokens`
+### 4.1 `@enterpriseui/tokens`
 
 ```json
 {
-  "name": "@enterprise-ui/tokens",
+  "name": "@enterpriseui/tokens",
   "version": "0.1.0",
   "license": "MIT",
   "description": "Design tokens (CSS variables) for the Enterprise UI component library.",
@@ -80,12 +83,12 @@ npm scope rename, no per-component deep-import entry points.
 }
 ```
 
-- `exports` keeps `@enterprise-ui/tokens/all.css` working (used by the
+- `exports` keeps `@enterpriseui/tokens/all.css` working (used by the
   components build and documented for consumers).
 - No build step; `files` ships the CSS sources.
 - README added for the npm page.
 
-### 4.2 `@enterprise-ui/components`
+### 4.2 `@enterpriseui/components`
 
 Add:
 
@@ -123,7 +126,7 @@ Add:
   "$schema": "https://unpkg.com/@changesets/config@3.1.4/schema.json",
   "changelog": "@changesets/changelog-git",
   "commit": false,
-  "fixed": [["@enterprise-ui/tokens", "@enterprise-ui/components"]],
+  "fixed": [["@enterpriseui/tokens", "@enterpriseui/components"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
@@ -131,15 +134,15 @@ Add:
 }
 ```
 
-- Components declares `@enterprise-ui/tokens` as `^0.1.0` (not `*`), so the
+- Components declares `@enterpriseui/tokens` as `^0.1.0` (not `*`), so the
   published pairing is reproducible and changesets can bump it. With `fixed`,
   both versions move together on every release.
 
 - Root `README.md` and `LICENSE` (MIT, `Copyright (c) 2026 hunghdvn`).
 - Docs: `apps/docs/src/content/docs/getting-started.mdx` drops the "internal
   registry or package path" wording (the package is on npm public), keeps
-  `"@enterprise-ui/components": "*"` in the monorepo workspace example, and
-  uses `npm install @enterprise-ui/components` for consumers.
+  `"@enterpriseui/components": "*"` in the monorepo workspace example, and
+  uses `npm install @enterpriseui/components` for consumers.
 
 ## 5. Release workflow (OIDC)
 
@@ -192,11 +195,11 @@ jobs:
       - name: Prettier check
         run: npm run format:check
       - name: Build components lib
-        run: npm run build --workspace=@enterprise-ui/components
+        run: npm run build --workspace=@enterpriseui/components
       - name: Build showcase
-        run: npm run build --workspace=@enterprise-ui/showcase
+        run: npm run build --workspace=@enterpriseui/showcase
       - name: Build docs site
-        run: npm run build --workspace=@enterprise-ui/docs
+        run: npm run build --workspace=@enterpriseui/docs
       - name: Publish
         uses: changesets/action@6a0a831ff30acef54f2c6aa1cbbc1096b066edaf # v1.7.0
         with:
@@ -219,15 +222,20 @@ Behaviour:
 
 ### 5.1 One-time bootstrap
 
-1. Merge the release tooling to `main` (workflow must exist before npm trust
-   can reference it).
+Scope note: the npm org `enterprise-ui` was unavailable, so the org
+`enterpriseui` was created on 2026-11-29 and the workspace packages were renamed
+to `@enterpriseui/*`. Versions remain `0.1.0`; nothing was published under the
+old scope.
+
+1. Ensure the release tooling and the `@enterpriseui` rename are on `main` (the
+   workflow must exist before npm trust can reference it).
 2. Build and publish the first version manually (npm login + 2FA):
 
 ```bash
 npm ci
-npm run build --workspace=@enterprise-ui/components
-npm publish --workspace=@enterprise-ui/tokens --access public
-npm publish --workspace=@enterprise-ui/components --access public
+npm run build --workspace=@enterpriseui/components
+npm publish --workspace=@enterpriseui/tokens --access public
+npm publish --workspace=@enterpriseui/components --access public
 ```
 
 3. Configure a trusted publisher for each package. The npmjs.com UI works with
@@ -235,9 +243,9 @@ npm publish --workspace=@enterprise-ui/components --access public
    first — the npm bundled with Node 20 is older):
 
 ```bash
-npm trust github @enterprise-ui/tokens \
+npm trust github @enterpriseui/tokens \
   --repo hunghdvn/enterprise-ui --file release.yml --allow-publish
-npm trust github @enterprise-ui/components \
+npm trust github @enterpriseui/components \
   --repo hunghdvn/enterprise-ui --file release.yml --allow-publish
 ```
 
@@ -254,29 +262,34 @@ because no trusted publisher exists yet — this is expected. Publish manually
 
 ## 6. Verification
 
-- `npm pack --workspace=@enterprise-ui/tokens --dry-run` and the same for
+- `npm pack --workspace=@enterpriseui/tokens --dry-run` and the same for
   components: package.json, README, LICENSE, CSS/dist present; no source maps
   or tests in the tarball.
 - `npx changeset status`: config resolves, linked packages recognised.
 - Local install smoke test: pack both tarballs, install into a temp React 18
-  project, import `Button` and `@enterprise-ui/components/style.css`, render.
+  project, import `Button` and `@enterpriseui/components/style.css`, render.
 - `npm publish --dry-run` for both packages (no registry write).
 - Existing gate: `npm test`, typecheck, `docs:snippets`, lint, format, three
   builds.
 
 ## 7. Risks & decisions
 
-- **Tokens must ship.** `@enterprise-ui/tokens` remains a runtime dependency
+- **Tokens must ship.** `@enterpriseui/tokens` remains a runtime dependency
   because consumers may import `all.css` directly (and the fixed group keeps the
   pair in lockstep) — bundling its CSS into `dist/style.css` alone would remove
-  the need. The declaration build strips the build-time side-effect CSS import
-  from every emitted `.d.ts` under `dist`, so consumers do not have to resolve
-  it. Publishing both is the smallest safe step.
+  the need. The declaration build strips the build-time tokens CSS import from
+  every emitted `.d.ts` under `dist` and fails if any other CSS specifier
+  remains, so consumers do not have to resolve it. Publishing both is the
+  smallest safe step.
 - **Published types portability.** The declarations use extensionless relative
   imports, so the components README documents `moduleResolution: "bundler"`
   (or `skipLibCheck: true`); NodeNext emission is a follow-up. The build also
   strips the tokens CSS import to keep TS < 5.6 / `noUncheckedSideEffectImports`
   consumers building.
+- **Scope rename.** The npm org `enterprise-ui` was unavailable; the org
+  `enterpriseui` was created on 2026-11-29 and the packages publish under
+  `@enterpriseui/*`. Versions stay `0.1.0`; no old-scope package exists, so no
+  deprecation is needed.
 - **Trusted publishing bootstrap.** The first publish cannot use OIDC because
   the package does not exist yet; step 5.1 publishes once locally with 2FA.
 - **Trust config expiry.** A new trusted publisher must be used within 2 days;

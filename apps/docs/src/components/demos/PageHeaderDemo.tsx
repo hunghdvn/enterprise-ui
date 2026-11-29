@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, PageHeader } from '@enterprise-ui/components';
+import { Button, PageHeader } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function PageHeaderDemo() {

@@ -1,4 +1,4 @@
-import { Skeleton } from '@enterprise-ui/components';
+import { Skeleton } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const lines = ['92%', '80%', '58%'];

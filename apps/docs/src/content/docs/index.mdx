@@ -1,10 +1,10 @@
 ---
 title: Giới thiệu
-description: Bộ component React cho ứng dụng quản trị doanh nghiệp — token rõ ràng, theme sáng/tối, mật độ compact và chỉ một dependency runtime JavaScript là `@enterprise-ui/tokens`.
+description: Bộ component React cho ứng dụng quản trị doanh nghiệp — token rõ ràng, theme sáng/tối, mật độ compact và chỉ một dependency runtime JavaScript là `@enterpriseui/tokens`.
 template: splash
 hero:
   title: Enterprise UI
-  tagline: Bộ component React cho ứng dụng quản trị doanh nghiệp. Token rõ ràng, theme sáng/tối, mật độ compact và chỉ một dependency runtime JavaScript là `@enterprise-ui/tokens`.
+  tagline: Bộ component React cho ứng dụng quản trị doanh nghiệp. Token rõ ràng, theme sáng/tối, mật độ compact và chỉ một dependency runtime JavaScript là `@enterpriseui/tokens`.
   actions:
     - text: Bắt đầu
       link: getting-started/
@@ -29,7 +29,7 @@ import ReleaseInstallNote from '../../components/ReleaseInstallNote.astro';
   <div class="feature-card">
     <h3>Token, không phải màu cứng</h3>
     <p>
-      Mọi component đọc biến CSS từ <code>@enterprise-ui/tokens</code>. Đổi một token là đổi cả hệ
+      Mọi component đọc biến CSS từ <code>@enterpriseui/tokens</code>. Đổi một token là đổi cả hệ
       thống, không săn từng file CSS.
     </p>
   </div>
@@ -44,7 +44,7 @@ import ReleaseInstallNote from '../../components/ReleaseInstallNote.astro';
     <h3>Chỉ một dependency runtime</h3>
     <p>
       React 18.3 và React DOM 18.3 là peer dependencies;
-      <code>@enterprise-ui/tokens</code> là dependency runtime duy nhất. CSS Modules đóng gói trong
+      <code>@enterpriseui/tokens</code> là dependency runtime duy nhất. CSS Modules đóng gói trong
       một file <code>style.css</code>.
     </p>
   </div>
@@ -55,14 +55,14 @@ import ReleaseInstallNote from '../../components/ReleaseInstallNote.astro';
 Cài package, import stylesheet một lần và bọc ứng dụng bằng `ThemeProvider`.
 
 ```bash
-npm install @enterprise-ui/components
+npm install @enterpriseui/components
 ```
 
 <ReleaseInstallNote />
 
 ```tsx
-import { Button, ThemeProvider } from '@enterprise-ui/components';
-import '@enterprise-ui/components/style.css';
+import { Button, ThemeProvider } from '@enterpriseui/components';
+import '@enterpriseui/components/style.css';
 
 export function App() {
   return (
