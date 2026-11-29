@@ -16,9 +16,7 @@ export function parseIconRegistry(source) {
   if (entries.length !== keys.length) {
     const resolved = new Set(entries.map(({ name }) => name));
     const unresolved = keys.filter((name) => !resolved.has(name));
-    throw new Error(
-      `ICONS entries must be *Paths constants; unresolved: ${unresolved.join(', ') || '(duplicate key)'}`,
-    );
+    throw new Error(`ICONS entries must be *Paths constants; unresolved: ${unresolved.join(', ')}`);
   }
 
   const paths = new Map(
