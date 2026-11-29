@@ -34,7 +34,7 @@ export function Alert({
   className = '',
   ...rest
 }: AlertProps) {
-  const ToneIcon = TONE_ICONS[tone];
+  const ToneIcon = TONE_ICONS[tone] ?? InfoIcon;
 
   return (
     <div role={ROLES[tone]} data-tone={tone} className={cx(styles.alert, className)} {...rest}>

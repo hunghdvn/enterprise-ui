@@ -37,6 +37,11 @@ test.each([
   expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS[icon]));
 });
 
+test('an unknown tone falls back to the info icon instead of crashing', () => {
+  const { container } = render(<Alert tone={'critical' as never}>Nội dung</Alert>);
+  expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
+});
+
 test('title and children compose, and the icon is decorative', () => {
   const { container } = render(<Alert title="Không lưu được">Kiểm tra kết nối rồi thử lại.</Alert>);
   expect(screen.getByText('Không lưu được')).toBeInTheDocument();
