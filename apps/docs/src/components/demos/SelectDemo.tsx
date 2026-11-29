@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Select } from '@enterprise-ui/components';
+import { Select } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function SelectDemo() {

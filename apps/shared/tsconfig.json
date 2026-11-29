@@ -5,7 +5,7 @@
     "types": ["node", "vite/client", "vitest/globals"],
     "baseUrl": ".",
     "paths": {
-      "@enterprise-ui/components": ["../../packages/components/src/index.ts"]
+      "@enterpriseui/components": ["../../packages/components/src/index.ts"]
     }
   },
   "include": ["src", "vitest.config.ts", "vitest.setup.ts"]

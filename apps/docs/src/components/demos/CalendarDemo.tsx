@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Calendar } from '@enterprise-ui/components';
+import { Button, Calendar } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import { formatDate } from './demoUtils';
 

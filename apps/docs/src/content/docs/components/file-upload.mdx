@@ -16,8 +16,8 @@ import Demo from '../../../components/Demo.astro';
 
 ```tsx
 import { useState } from 'react';
-import { FileUpload } from '@enterprise-ui/components';
-import type { UploadedFile } from '@enterprise-ui/components';
+import { FileUpload } from '@enterpriseui/components';
+import type { UploadedFile } from '@enterpriseui/components';
 
 export function Attachments() {
   const [files, setFiles] = useState<UploadedFile[]>([]);
@@ -46,7 +46,7 @@ export function Attachments() {
 Một số trình duyệt trả `file.type === ''` khi kéo-thả, kể cả với PDF. Khi đó kiểm tra thêm đuôi file thay vì từ chối oan, ví dụ `file.type === 'application/pdf' || /\\.pdf$/i.test(file.name)`.
 
 ```tsx
-import type { UploadedFile } from '@enterprise-ui/components';
+import type { UploadedFile } from '@enterpriseui/components';
 
 const MAX_BYTES = 2 * 1024 * 1024;
 

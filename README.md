@@ -9,21 +9,21 @@ This repository is an npm workspaces monorepo.
 
 ## Packages
 
-| Package                     | Description                                                           |
-| --------------------------- | --------------------------------------------------------------------- |
-| `@enterprise-ui/tokens`     | Design tokens as plain CSS custom properties (colour, theme, density) |
-| `@enterprise-ui/components` | React components styled with CSS Modules on top of the token layer    |
+| Package                    | Description                                                           |
+| -------------------------- | --------------------------------------------------------------------- |
+| `@enterpriseui/tokens`     | Design tokens as plain CSS custom properties (colour, theme, density) |
+| `@enterpriseui/components` | React components styled with CSS Modules on top of the token layer    |
 
 Both are published together under a fixed version group, so their versions always match.
 
 ## Install
 
 ```bash
-npm install @enterprise-ui/components
+npm install @enterpriseui/components
 ```
 
-React 18.3 and React DOM 18.3 are peer dependencies. `@enterprise-ui/tokens` is a regular
-dependency of `@enterprise-ui/components` and its CSS is bundled into the component
+React 18.3 and React DOM 18.3 are peer dependencies. `@enterpriseui/tokens` is a regular
+dependency of `@enterpriseui/components` and its CSS is bundled into the component
 stylesheet — you normally do not import it yourself.
 
 ## Quick start
@@ -32,8 +32,8 @@ Import the stylesheet once at your entry point, wrap the app in `ThemeProvider`,
 the components:
 
 ```tsx
-import { ThemeProvider, Button, Badge, Icon } from '@enterprise-ui/components';
-import '@enterprise-ui/components/style.css';
+import { ThemeProvider, Button, Badge, Icon } from '@enterpriseui/components';
+import '@enterpriseui/components/style.css';
 
 export function App() {
   return (
@@ -62,18 +62,18 @@ npm run lint         # eslint flat config at the repo root
 npm run format:check # prettier check
 npm run docs:snippets # typecheck the TSX snippets in the docs and READMEs
 npm --workspaces run typecheck --if-present
-npm run build --workspace=@enterprise-ui/components
-npm run build --workspace=@enterprise-ui/docs
-npm run dev --workspace=@enterprise-ui/showcase
+npm run build --workspace=@enterpriseui/components
+npm run build --workspace=@enterpriseui/docs
+npm run dev --workspace=@enterpriseui/showcase
 ```
 
-`apps/showcase` and `apps/docs` resolve `@enterprise-ui/components` through its built
+`apps/showcase` and `apps/docs` resolve `@enterpriseui/components` through its built
 `dist/`, which is gitignored — run the components build before the first `npm run dev`.
 
 ## Publishing
 
 Releases use [Changesets](https://github.com/changesets/changesets) with a fixed group
-(`@enterprise-ui/tokens` + `@enterprise-ui/components`), so a changeset for either one
+(`@enterpriseui/tokens` + `@enterpriseui/components`), so a changeset for either one
 versions both. The full runbook — first publish, trusted publishing, bootstrap — lives in
 [`docs/superpowers/specs/2026-11-18-release-01-design.md`](./docs/superpowers/specs/2026-11-18-release-01-design.md#51-one-time-bootstrap).
 

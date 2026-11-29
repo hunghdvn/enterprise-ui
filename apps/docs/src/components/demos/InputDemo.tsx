@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input } from '@enterprise-ui/components';
+import { Input } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function InputDemo() {

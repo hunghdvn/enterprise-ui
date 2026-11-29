@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Accordion, Button, Input } from '@enterprise-ui/components';
+import { Accordion, Button, Input } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function AccordionDemo() {

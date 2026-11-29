@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import { FilterBar, SavedViews, Select } from '@enterprise-ui/components';
-import type { SavedView } from '@enterprise-ui/components';
+import { FilterBar, SavedViews, Select } from '@enterpriseui/components';
+import type { SavedView } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 interface OrderFilters {

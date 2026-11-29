@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { applySorts, Badge, Table } from '@enterprise-ui/components';
-import type { Column, SortEntry } from '@enterprise-ui/components';
+import { applySorts, Badge, Table } from '@enterpriseui/components';
+import type { Column, SortEntry } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 interface Order {

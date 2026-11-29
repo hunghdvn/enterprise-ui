@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Icon, ICONS } from '@enterprise-ui/components';
+import { Icon, ICONS } from '@enterpriseui/components';
 import styles from './IconGallery.module.css';
 
 const names = Object.keys(ICONS) as (keyof typeof ICONS)[];

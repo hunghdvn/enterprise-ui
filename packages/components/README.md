@@ -1,18 +1,18 @@
-# @enterprise-ui/components
+# @enterpriseui/components
 
 React 18 + TypeScript ERP component kit with no runtime JavaScript dependencies beyond
-`@enterprise-ui/tokens`. Components are presentational-only: data in via props, events
+`@enterpriseui/tokens`. Components are presentational-only: data in via props, events
 out via `onChange`/`onSort`/`onPage`. Styling is CSS Modules driven by CSS custom
-properties whose token layer (`@enterprise-ui/tokens`) is bundled straight into the
+properties whose token layer (`@enterpriseui/tokens`) is bundled straight into the
 built stylesheet.
 
 ## Install
 
 ```bash
-npm install @enterprise-ui/components
+npm install @enterpriseui/components
 ```
 
-`@enterprise-ui/tokens` is installed as a dependency of `@enterprise-ui/components` — you
+`@enterpriseui/tokens` is installed as a dependency of `@enterpriseui/components` — you
 do not have to import it yourself: the component stylesheet already carries the CSS
 variables it reads at runtime. React 18.3 and React DOM 18.3 are peer dependencies.
 
@@ -25,14 +25,14 @@ The published types use extensionless relative imports, so use
 One import is enough:
 
 ```ts
-import '@enterprise-ui/components/style.css';
+import '@enterpriseui/components/style.css';
 ```
 
-`@enterprise-ui/components/style.css` includes the full token set, so a consumer
+`@enterpriseui/components/style.css` includes the full token set, so a consumer
 importing only the component stylesheet resolves every `var(--…)`.
 
 If you prefer to own the token layer (custom additions, separate cache lifetime,
-or your own build pipeline), importing `@enterprise-ui/tokens/all.css` yourself
+or your own build pipeline), importing `@enterpriseui/tokens/all.css` yourself
 stays supported — it re-exports `tokens.css`, `theme-light.css`,
 `theme-dark.css`, `density.css` and `breakpoints.css`. It is optional and no
 longer required.
@@ -40,7 +40,7 @@ longer required.
 ## Usage
 
 ```tsx
-import { Badge, Button, Icon } from '@enterprise-ui/components';
+import { Badge, Button, Icon } from '@enterpriseui/components';
 
 export function Actions() {
   return (
@@ -61,7 +61,7 @@ props are the initial values; a choice persisted in localStorage overrides them 
 loads. Toggle with `useTheme()`:
 
 ```tsx
-import { ThemeProvider, useTheme } from '@enterprise-ui/components';
+import { ThemeProvider, useTheme } from '@enterpriseui/components';
 
 function Toggle() {
   const { theme, setTheme } = useTheme();
@@ -91,7 +91,7 @@ See the runnable demo — Light/Dark switching, dense table, FilterBar, Form/Mod
 in [`apps/showcase`](https://github.com/hunghdvn/enterprise-ui/tree/main/apps/showcase):
 
 ```bash
-npm run dev --workspace=@enterprise-ui/showcase
+npm run dev --workspace=@enterpriseui/showcase
 ```
 
 ## License

@@ -1,4 +1,4 @@
-import { KpiCard } from '@enterprise-ui/components';
+import { KpiCard } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import demoStyles from './KpiCardDemo.module.css';
 

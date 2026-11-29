@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       // Test against component source, not the built dist, like the apps' tsconfigs.
-      '@enterprise-ui/components': fileURLToPath(
+      '@enterpriseui/components': fileURLToPath(
         new URL('../../packages/components/src/index.ts', import.meta.url),
       ),
     },

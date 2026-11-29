@@ -15,8 +15,8 @@ import Demo from '../../../components/Demo.astro';
 ## Cách dùng tối thiểu
 
 ```tsx
-import { Table } from '@enterprise-ui/components';
-import type { Column } from '@enterprise-ui/components';
+import { Table } from '@enterpriseui/components';
+import type { Column } from '@enterpriseui/components';
 
 interface Order {
   code: string;
@@ -58,7 +58,7 @@ export function Orders({ rows }: { rows: Order[] }) {
 
 ```ts
 import type { ReactNode } from 'react';
-import type { FilterOption } from '@enterprise-ui/components';
+import type { FilterOption } from '@enterpriseui/components';
 
 interface Column<T> {
   key: string;
@@ -80,8 +80,8 @@ interface Column<T> {
 
 ```tsx
 import { useMemo, useState } from 'react';
-import { applySorts, Table } from '@enterprise-ui/components';
-import type { Column, SortEntry } from '@enterprise-ui/components';
+import { applySorts, Table } from '@enterpriseui/components';
+import type { Column, SortEntry } from '@enterpriseui/components';
 
 interface Order {
   code: string;

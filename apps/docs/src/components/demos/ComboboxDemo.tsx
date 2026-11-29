@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Combobox } from '@enterprise-ui/components';
-import type { ComboboxOption } from '@enterprise-ui/components';
+import { Combobox } from '@enterpriseui/components';
+import type { ComboboxOption } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const people: ComboboxOption[] = [

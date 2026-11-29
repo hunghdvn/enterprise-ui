@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { KpiCard, KpiGrid, Select } from '@enterprise-ui/components';
+import { KpiCard, KpiGrid, Select } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 interface Kpi {

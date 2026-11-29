@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, PageHeader, SplitView } from '@enterprise-ui/components';
+import { Button, PageHeader, SplitView } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import splitStyles from './SplitViewDemo.module.css';
 

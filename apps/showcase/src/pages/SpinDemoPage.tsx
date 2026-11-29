@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Spin } from '@enterprise-ui/components';
+import { Button, Spin } from '@enterpriseui/components';
 import styles from './SpinDemoPage.module.css';
 
 export default function SpinDemoPage() {

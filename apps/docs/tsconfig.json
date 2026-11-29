@@ -5,7 +5,7 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
-      "@enterprise-ui/components": ["../../packages/components/src/index.ts"]
+      "@enterpriseui/components": ["../../packages/components/src/index.ts"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],

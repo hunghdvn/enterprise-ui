@@ -1,4 +1,4 @@
-import { Tabs } from '@enterprise-ui/components';
+import { Tabs } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const variants = ['line', 'segmented', 'pills', 'enclosed'] as const;

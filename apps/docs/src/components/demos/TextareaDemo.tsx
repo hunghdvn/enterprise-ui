@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Textarea } from '@enterprise-ui/components';
+import { Textarea } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function TextareaDemo() {

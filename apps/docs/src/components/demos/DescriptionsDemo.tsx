@@ -1,4 +1,4 @@
-import { Descriptions } from '@enterprise-ui/components';
+import { Descriptions } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const CUSTOMER = [

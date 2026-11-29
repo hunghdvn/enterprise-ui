@@ -7,8 +7,8 @@ import {
   Pagination,
   Table,
   useToast,
-} from '@enterprise-ui/components';
-import type { SortEntry } from '@enterprise-ui/components';
+} from '@enterpriseui/components';
+import type { SortEntry } from '@enterpriseui/components';
 import { ORDERS, toneFor, type Order } from '../demo-data/orders';
 import styles from './ListDemoPage.module.css';
 

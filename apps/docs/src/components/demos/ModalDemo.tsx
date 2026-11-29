@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Modal } from '@enterprise-ui/components';
+import { Button, Modal } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function ModalDemo() {

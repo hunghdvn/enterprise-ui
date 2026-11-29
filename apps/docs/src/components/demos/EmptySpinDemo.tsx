@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Empty, Icon, Spin } from '@enterprise-ui/components';
+import { Button, Empty, Icon, Spin } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function EmptySpinDemo() {

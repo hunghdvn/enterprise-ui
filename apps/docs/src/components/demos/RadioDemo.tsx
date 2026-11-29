@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Radio, RadioGroup } from '@enterprise-ui/components';
+import { Radio, RadioGroup } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function RadioDemo() {

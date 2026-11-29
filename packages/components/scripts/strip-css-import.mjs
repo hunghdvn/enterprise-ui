@@ -2,7 +2,7 @@
 /**
  * Remove the build-time tokens CSS side-effect import from emitted declarations.
  *
- * `src/index.ts` side-effect imports `@enterprise-ui/tokens/all.css` so Vite
+ * `src/index.ts` side-effect imports `@enterpriseui/tokens/all.css` so Vite
  * bundles the token layer into `dist/style.css`, but the published JS does not
  * import CSS. `tsc` preserves the import in `.d.ts`, which breaks consumers on
  * TS < 5.6 (or with `noUncheckedSideEffectImports`). This script removes that
@@ -41,7 +41,7 @@ if (files.length === 0) {
 }
 
 const isCss = (text) => /\.css(?:[?#][^'"]*)?$/i.test(text);
-const isTokensCss = (text) => /^@enterprise-ui\/tokens\/[^'"]+\.css(?:[?#][^'"]*)?$/i.test(text);
+const isTokensCss = (text) => /^@enterpriseui\/tokens\/[^'"]+\.css(?:[?#][^'"]*)?$/i.test(text);
 
 /** Collect every module specifier in the declaration AST. */
 function specifiers(source, fileName) {

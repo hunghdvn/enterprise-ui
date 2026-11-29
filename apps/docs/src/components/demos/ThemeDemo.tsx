@@ -1,4 +1,4 @@
-import { Badge, Button, Icon, ThemeProvider, useTheme } from '@enterprise-ui/components';
+import { Badge, Button, Icon, ThemeProvider, useTheme } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import themeStyles from './ThemeDemo.module.css';
 

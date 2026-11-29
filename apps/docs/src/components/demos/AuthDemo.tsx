@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AuthLayout, Button, Icon, LoginForm } from '@enterprise-ui/components';
-import type { LoginFormValues } from '@enterprise-ui/components';
+import { AuthLayout, Button, Icon, LoginForm } from '@enterpriseui/components';
+import type { LoginFormValues } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import { withoutKey } from './demoUtils';
 

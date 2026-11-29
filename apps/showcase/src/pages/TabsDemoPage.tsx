@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Tabs } from '@enterprise-ui/components';
-import type { TabItem } from '@enterprise-ui/components';
+import { Tabs } from '@enterpriseui/components';
+import type { TabItem } from '@enterpriseui/components';
 import styles from './TabsDemoPage.module.css';
 
 const basicItems: TabItem[] = [

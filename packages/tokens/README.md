@@ -1,4 +1,4 @@
-# @enterprise-ui/tokens
+# @enterpriseui/tokens
 
 Design tokens for Enterprise UI as plain CSS custom properties. No JavaScript, no build
 step: the package is a set of stylesheets you import, and every token is a CSS variable
@@ -7,7 +7,7 @@ consumers can read or override.
 ## Install
 
 ```bash
-npm install @enterprise-ui/tokens
+npm install @enterpriseui/tokens
 ```
 
 ## Files
@@ -26,19 +26,19 @@ npm install @enterprise-ui/tokens
 Import the full set in one line:
 
 ```css
-@import '@enterprise-ui/tokens/all.css';
+@import '@enterpriseui/tokens/all.css';
 ```
 
 Or pull in only what you need — `tokens.css` defines the base variables, while themes and
 density are opt-in:
 
 ```css
-@import '@enterprise-ui/tokens/tokens.css';
-@import '@enterprise-ui/tokens/theme-dark.css';
+@import '@enterpriseui/tokens/tokens.css';
+@import '@enterpriseui/tokens/theme-dark.css';
 ```
 
-Consumers of `@enterprise-ui/components` do not need to import this package: the component
-stylesheet already includes the token layer. Import `@enterprise-ui/tokens/all.css`
+Consumers of `@enterpriseui/components` do not need to import this package: the component
+stylesheet already includes the token layer. Import `@enterpriseui/tokens/all.css`
 yourself when you build UI outside the component kit, add your own token layer, or want a
 separate stylesheet to cache.
 

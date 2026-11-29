@@ -1,4 +1,4 @@
-import { Badge } from '@enterprise-ui/components';
+import { Badge } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const tones = ['blue', 'orange', 'green', 'red', 'neutral'] as const;

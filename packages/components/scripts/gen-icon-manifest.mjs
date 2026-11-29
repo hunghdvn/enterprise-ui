@@ -25,7 +25,7 @@ if (process.argv.includes('--check')) {
   }
   if (current !== serialized) {
     console.error(
-      'icons.manifest.json is out of date. Run: npm run gen:icon-manifest --workspace=@enterprise-ui/components',
+      'icons.manifest.json is out of date. Run: npm run gen:icon-manifest --workspace=@enterpriseui/components',
     );
     process.exit(1);
   }

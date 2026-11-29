@@ -1,4 +1,4 @@
-import { Badge, Button, Icon, KpiCard, KpiGrid } from '@enterprise-ui/components';
+import { Badge, Button, Icon, KpiCard, KpiGrid } from '@enterpriseui/components';
 import styles from './HomePreview.module.css';
 
 const bars = [42, 58, 51, 72, 64, 88, 76, 94, 81, 67, 90, 100];

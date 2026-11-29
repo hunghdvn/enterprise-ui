@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { FileUpload } from '@enterprise-ui/components';
-import type { UploadedFile } from '@enterprise-ui/components';
+import { FileUpload } from '@enterpriseui/components';
+import type { UploadedFile } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const MAX_BYTES = 2 * 1024 * 1024;

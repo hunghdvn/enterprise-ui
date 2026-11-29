@@ -10,7 +10,7 @@
  *
  * Snippets must be self-contained: they are typechecked exactly as a reader
  * would copy them, with the docs tsconfig (which maps
- * `@enterprise-ui/components` to the package source).
+ * `@enterpriseui/components` to the package source).
  *
  * Exit codes: 0 = all snippets compile; 1 = at least one snippet failed, a
  * fence was unclosed, or the harness itself failed.

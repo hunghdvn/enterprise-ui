@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Progress } from '@enterprise-ui/components';
+import { Button, Progress } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function ProgressDemo() {

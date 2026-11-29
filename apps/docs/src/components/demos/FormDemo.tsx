@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, Checkbox, Field, Form, Input, Select } from '@enterprise-ui/components';
+import { Button, Checkbox, Field, Form, Input, Select } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import { withoutKey } from './demoUtils';
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Drawer, Input, Select } from '@enterprise-ui/components';
+import { Button, Drawer, Input, Select } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const STATUS_LABEL: Record<string, string> = {

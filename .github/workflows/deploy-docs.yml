@@ -30,12 +30,12 @@ jobs:
 
       - run: npm ci
 
-      # Docs consumes @enterprise-ui/components from dist/
+      # Docs consumes @enterpriseui/components from dist/
       - name: Build components lib
-        run: npm run build --workspace=@enterprise-ui/components
+        run: npm run build --workspace=@enterpriseui/components
 
       - name: Build docs site
-        run: npm run build --workspace=@enterprise-ui/docs
+        run: npm run build --workspace=@enterpriseui/docs
 
       - uses: actions/configure-pages@v5
 

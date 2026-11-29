@@ -1,4 +1,4 @@
-import { Button, Icon, Tooltip } from '@enterprise-ui/components';
+import { Button, Icon, Tooltip } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 export function TooltipDemo() {

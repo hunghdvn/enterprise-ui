@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Checkbox, ProfileForm, SettingsProfile } from '@enterprise-ui/components';
-import type { ProfileFormValues, SettingsSection } from '@enterprise-ui/components';
+import { Button, Checkbox, ProfileForm, SettingsProfile } from '@enterpriseui/components';
+import type { ProfileFormValues, SettingsSection } from '@enterpriseui/components';
 import styles from './demos.module.css';
 
 const INITIAL_PROFILE: ProfileFormValues = {

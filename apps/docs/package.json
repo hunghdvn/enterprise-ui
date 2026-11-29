@@ -1,5 +1,5 @@
 {
-  "name": "@enterprise-ui/docs",
+  "name": "@enterpriseui/docs",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,8 +13,8 @@
   "dependencies": {
     "@astrojs/react": "^4.4.2",
     "@astrojs/starlight": "^0.37.6",
-    "@enterprise-ui/components": "*",
-    "@enterprise-ui/demo-shared": "*",
+    "@enterpriseui/components": "*",
+    "@enterpriseui/demo-shared": "*",
     "astro": "^5.18.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
