@@ -1,5 +1,5 @@
 import { Fragment, useId, useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from '../Icon';
+import { ChevronDownIcon } from '../Icon/icons';
 import type { TreeProps, TreeNode } from './types';
 import styles from './Tree.module.css';
 
@@ -184,7 +184,7 @@ export function Tree({
           <span className={styles.toggle} aria-hidden="true">
             {hasChildren && (
               <span className={expanded ? styles['chevron-open'] : styles.chevron}>
-                <Icon name="chevron-down" size={14} />
+                <ChevronDownIcon size={14} />
               </span>
             )}
           </span>

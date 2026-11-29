@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { isPresent } from '../internal/isPresent';
-import { Icon } from '../Icon';
+import { ChevronLeftIcon, ChevronRightIcon, InboxIcon } from '../Icon/icons';
 import styles from './AppShell.module.css';
 import type { AppShellProps } from './types';
 
@@ -54,7 +54,7 @@ export function AppShell({
             aria-label={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
             aria-expanded={!collapsed}
           >
-            <Icon name={collapsed ? 'chevron-right' : 'chevron-left'} size={16} />
+            {collapsed ? <ChevronRightIcon size={16} /> : <ChevronLeftIcon size={16} />}
           </button>
         </div>
         <nav>
@@ -74,7 +74,7 @@ export function AppShell({
               >
                 <span className={styles.item}>
                   <span className={styles.icon} aria-hidden="true">
-                    {isPresent(i.icon) ? i.icon : <Icon name="inbox" size={16} />}
+                    {isPresent(i.icon) ? i.icon : <InboxIcon size={16} />}
                   </span>{' '}
                   <span>{i.label}</span>
                 </span>

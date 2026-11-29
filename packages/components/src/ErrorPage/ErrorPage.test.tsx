@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ICONS } from '../Icon/icons';
 import { cssRule } from '../internal/cssRule';
 import { ErrorPage } from './ErrorPage';
 
@@ -37,6 +39,7 @@ test.each(DEFAULTS)(
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
     expect(screen.getByText(description)).toBeInTheDocument();
     expect(container.querySelector(`[data-icon="${icon}"]`)).not.toBeNull();
+    expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS[icon]));
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   },
 );

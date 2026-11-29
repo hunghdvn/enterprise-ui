@@ -1,6 +1,8 @@
+import type { ComponentType } from 'react';
 import { useId } from 'react';
-import { Icon } from '../Icon';
-import type { IconName } from '../Icon';
+import { AlertTriangleIcon, LockIcon, SearchIcon } from '../Icon/icons';
+import type { IconComponentProps } from '../Icon/types';
+import type { IconName } from '../Icon/types';
 import { cx } from '../internal/cx';
 import { isPresent } from '../internal/isPresent';
 import styles from './ErrorPage.module.css';
@@ -31,6 +33,12 @@ const DEFAULTS: Record<ErrorStatus, ErrorDefaults> = {
   },
 };
 
+const DEFAULT_ICONS: Record<ErrorStatus, ComponentType<IconComponentProps>> = {
+  403: LockIcon,
+  404: SearchIcon,
+  500: AlertTriangleIcon,
+};
+
 const HEADING = { 1: 'h1', 2: 'h2', 3: 'h3' } as const;
 
 export function ErrorPage({
@@ -56,7 +64,8 @@ export function ErrorPage({
   const resolvedTitle = isPresent(title) ? title : defaults.title;
   // Only `undefined` means "use the default"; null/'' deliberately hides the paragraph.
   const resolvedDescription = description === undefined ? defaults.description : description;
-  const resolvedIcon = icon === undefined ? <Icon name={defaults.icon} size={28} /> : icon;
+  const DefaultIcon = DEFAULT_ICONS[status] ?? AlertTriangleIcon;
+  const resolvedIcon = icon === undefined ? <DefaultIcon size={28} /> : icon;
 
   return (
     <Landmark

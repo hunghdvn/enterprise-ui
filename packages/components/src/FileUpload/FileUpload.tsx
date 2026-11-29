@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Icon } from '../Icon';
+import { UploadIcon, XIcon } from '../Icon/icons';
 import type { FileUploadProps, UploadedFile } from './types';
 import styles from './FileUpload.module.css';
 
@@ -121,7 +121,7 @@ export function FileUpload({
         onDrop={handleDrop}
       >
         <span className={styles.zoneIcon} aria-hidden="true">
-          <Icon name="upload" size={20} />
+          <UploadIcon size={20} />
         </span>
         <span className={styles.zoneLabel}>{label}</span>
         {accept && <span className={styles.zoneHint}>Định dạng: {accept}</span>}
@@ -156,7 +156,7 @@ export function FileUpload({
                 disabled={disabled}
                 onClick={() => onRemove(index)}
               >
-                <Icon name="x" size={12} />
+                <XIcon size={12} />
               </button>
             </li>
           ))}

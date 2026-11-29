@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Icon } from '../Icon';
+import { CheckIcon, ChevronDownIcon, PlusIcon, XIcon } from '../Icon/icons';
 import type { SavedViewsProps } from './types';
 import styles from './SavedViews.module.css';
 
@@ -249,7 +249,7 @@ export function SavedViews<T>({
           {triggerLabel}
         </span>
         <span className={styles.chevron} aria-hidden="true">
-          <Icon name="chevron-down" size={14} />
+          <ChevronDownIcon size={14} />
         </span>
       </button>
 
@@ -287,7 +287,7 @@ export function SavedViews<T>({
                   onClick={() => apply(view.id)}
                 >
                   <span className={styles.check} aria-hidden="true">
-                    {view.id === activeId && <Icon name="check" size={14} />}
+                    {view.id === activeId && <CheckIcon size={14} />}
                   </span>
                   <span className={styles['option-label']}>{view.label}</span>
                 </div>
@@ -302,7 +302,7 @@ export function SavedViews<T>({
                       onDelete(view.id);
                     }}
                   >
-                    <Icon name="x" size={12} />
+                    <XIcon size={12} />
                   </button>
                 )}
               </div>
@@ -336,7 +336,7 @@ export function SavedViews<T>({
               disabled={disabled || draft.trim() === ''}
               onClick={save}
             >
-              <Icon name="plus" size={14} />
+              <PlusIcon size={14} />
             </button>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ICONS } from '../Icon/icons';
 import { cssRule } from '../internal/cssRule';
 import { Alert } from './Alert';
 
@@ -23,6 +25,16 @@ test.each([
 test('defaults to the info tone and status role', () => {
   render(<Alert>Nội dung</Alert>);
   expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'info');
+});
+
+test.each([
+  ['info', 'info'],
+  ['success', 'check-circle'],
+  ['warning', 'alert-triangle'],
+  ['danger', 'alert-circle'],
+] as const)('%s tone renders the %s icon', (tone, icon) => {
+  const { container } = render(<Alert tone={tone}>Nội dung</Alert>);
+  expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS[icon]));
 });
 
 test('title and children compose, and the icon is decorative', () => {
