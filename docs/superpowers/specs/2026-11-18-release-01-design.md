@@ -301,6 +301,9 @@ because no trusted publisher exists yet — this is expected. Publish manually
   exist yet. Verify on the first CI release; if it rejects provenance, set
   `NPM_CONFIG_PROVENANCE=false` and revisit.
 - **React 19.** Out of scope; widening `peerDependencies` is a separate change.
+- **Docs snippet checker.** It typechecks `ts`/`tsx` fences only; the earlier
+  per-file token-hash manifest was dropped because its `--update` maintenance
+  path carried known bugs and was not release-critical.
 - **Changeset enforcement.** A CI check that PRs touching packages include a
   changeset is out of scope for this slice; maintainers add changesets by
   convention. Revisit if releases start shipping without one.
