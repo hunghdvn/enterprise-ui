@@ -23,9 +23,9 @@
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.13.0",
-    "prettier": "^3.9.10",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript-eslint": "^8.71.1"
+    "typescript-eslint": "^8.74.0"
   }
 }
