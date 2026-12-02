@@ -94,6 +94,22 @@ test('an unknown kind falls back to the info icon', () => {
   expect(svg?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
 });
 
+test.each(['constructor', 'hasOwnProperty', 'toString'] as const)(
+  'a prototype key (%s) falls back to the info icon',
+  (kind) => {
+    render(
+      <NotificationCenter
+        notifications={[{ id: 'proto', title: 'Proto', time: 'now', kind: kind as never }]}
+        onMarkRead={() => {}}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));
+    const row = screen.getByRole('listitem');
+    const svg = row.querySelector('span[aria-hidden="true"] svg');
+    expect(svg?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
+  },
+);
+
 test('unread items carry data-unread; read items do not', () => {
   render(<NotificationCenter notifications={items} onMarkRead={() => {}} />);
   fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));

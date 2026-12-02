@@ -27,7 +27,11 @@ const KIND_ICONS: Record<NonNullable<Notification['kind']>, ComponentType<IconCo
 };
 
 function NotificationKindIcon({ kind, size }: { kind: Notification['kind']; size: number }) {
-  const KindIcon = KIND_ICONS[kind ?? 'info'] ?? InfoIcon;
+  const key = kind ?? 'info';
+  // `??` alone admits prototype keys ('constructor', …), which are not icons.
+  const KindIcon = Object.prototype.hasOwnProperty.call(KIND_ICONS, key)
+    ? KIND_ICONS[key]
+    : InfoIcon;
   return <KindIcon size={size} />;
 }
 

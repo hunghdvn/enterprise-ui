@@ -42,6 +42,14 @@ test('an unknown tone falls back to the info icon instead of crashing', () => {
   expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
 });
 
+test.each(['constructor', 'hasOwnProperty', 'toString'] as const)(
+  'a prototype key (%s) falls back to the info icon',
+  (tone) => {
+    const { container } = render(<Alert tone={tone as never}>Nội dung</Alert>);
+    expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
+  },
+);
+
 test('title and children compose, and the icon is decorative', () => {
   const { container } = render(<Alert title="Không lưu được">Kiểm tra kết nối rồi thử lại.</Alert>);
   expect(screen.getByText('Không lưu được')).toBeInTheDocument();

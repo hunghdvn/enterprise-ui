@@ -34,7 +34,10 @@ export function Alert({
   className = '',
   ...rest
 }: AlertProps) {
-  const ToneIcon = TONE_ICONS[tone] ?? InfoIcon;
+  // `??` alone admits prototype keys ('constructor', …), which are not icons.
+  const ToneIcon = Object.prototype.hasOwnProperty.call(TONE_ICONS, tone)
+    ? TONE_ICONS[tone]
+    : InfoIcon;
 
   return (
     <div role={ROLES[tone]} data-tone={tone} className={cx(styles.alert, className)} {...rest}>
