@@ -10,6 +10,10 @@ updates:
       npm-minor-and-patch:
         patterns: ['*']
         update-types: ['minor', 'patch']
+    ignore:
+      # Starlight 0.38+ requires Astro 7; upgrade both in a dedicated migration.
+      - dependency-name: '@astrojs/starlight'
+        versions: ['>=0.38.0']
 
   - package-ecosystem: github-actions
     directory: /
