@@ -19,7 +19,7 @@ hero:
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import { HomePreview } from '../../components/demos/HomePreview.tsx';
 import Demo from '../../components/Demo.astro';
-import ReleaseInstallNote from '../../components/ReleaseInstallNote.astro';
+import CurrentVersionNote from '../../components/CurrentVersionNote.astro';
 
 <Demo title="Bảng điều khiển mẫu" hint="Component thật, chạy trực tiếp trong trang docs">
   <HomePreview client:visible />
@@ -58,7 +58,7 @@ Cài package, import stylesheet một lần và bọc ứng dụng bằng `Theme
 npm install @enterpriseui/components
 ```
 
-<ReleaseInstallNote />
+<CurrentVersionNote />
 
 ```tsx
 import { Button, ThemeProvider } from '@enterpriseui/components';

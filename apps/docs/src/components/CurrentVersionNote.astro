@@ -1,0 +1,17 @@
+---
+import { Aside } from '@astrojs/starlight/components';
+import pkg from '../../../../packages/components/package.json';
+
+const version = pkg.version;
+const npmUrl = `https://www.npmjs.com/package/@enterpriseui/components/v/${version}`;
+---
+
+<Aside type="note">
+  Bản hiện tại trên npm:{' '}
+  <a href={npmUrl}>
+    <code>{version}</code>
+  </a>
+  . Xem
+  <a href="https://www.npmjs.com/package/@enterpriseui/components">trang package</a> để biết bản mới
+  nhất.
+</Aside>
