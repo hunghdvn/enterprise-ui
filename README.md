@@ -160,7 +160,8 @@ component never touches your `data`.
 
 ## Development
 
-This repository is an npm workspaces monorepo. Node 20+ is recommended.
+This repository is an npm workspaces monorepo. Node 22+ is recommended; CI uses
+Node 24.
 
 ```bash
 npm install                                      # install all workspaces
@@ -180,10 +181,11 @@ built `dist/`, which is gitignored — run the components build before the first
 
 ## Contributing
 
-Issues and pull requests are welcome. `main` is protected: changes land through
-a pull request that passes the `verify` CI job (tests, typecheck, docs snippets,
-lint, formatting, and all three builds). Run the same gate locally before
-pushing.
+Issues and pull requests are welcome. Read
+[CONTRIBUTING.md](./CONTRIBUTING.md) for setup, conventions and the full gate.
+`main` is protected: changes land through a pull request that passes the `verify`
+CI job (tests, typecheck, docs snippets, lint, formatting, and all three builds).
+Report vulnerabilities privately via [SECURITY.md](./SECURITY.md).
 
 User-facing changes need a changeset:
 
