@@ -51,7 +51,7 @@ jobs:
         run: npm run build --workspace=@enterpriseui/docs
       - name: Publish
         # v1.7.0: changesets/action v2 requires @changesets/cli v3.
-        uses: changesets/action@6a0a831ff30acef54f2c6aa1cbbc1096b066edaf # v1.7.0
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           publish: npm run release
