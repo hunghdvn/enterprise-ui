@@ -15,7 +15,7 @@
     "@astrojs/starlight": "^0.37.6",
     "@enterpriseui/components": "*",
     "@enterpriseui/demo-shared": "*",
-    "astro": "^5.18.2",
+    "astro": "^7.4.7",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
