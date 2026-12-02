@@ -65,7 +65,7 @@
     "vitest": "^2.0.0"
   },
   "scripts": {
-    "test": "node scripts/gen-icon-types.mjs --check && node scripts/check-icon-provenance.mjs && vite-node scripts/gen-icon-manifest.mjs --check && vitest run",
+    "test": "node scripts/gen-icon-types.mjs --check && node scripts/check-icon-provenance.mjs && vite-node scripts/gen-icon-manifest.mjs --check && node scripts/check-icon-tree-shaking.mjs && vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "gen:icon-types": "node scripts/gen-icon-types.mjs",
     "gen:icon-manifest": "vite-node scripts/gen-icon-manifest.mjs",

@@ -1,6 +1,17 @@
+import type { ComponentType } from 'react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Icon } from '../Icon';
-import type { IconName } from '../Icon/types';
+import {
+  AlertCircleIcon,
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  BellIcon,
+  CheckCircleIcon,
+  CheckIcon,
+  InboxIcon,
+  InfoIcon,
+  XIcon,
+} from '../Icon/icons';
+import type { IconComponentProps } from '../Icon/types';
 import type { NotificationCenterProps, Notification } from './types';
 import styles from './NotificationCenter.module.css';
 
@@ -8,17 +19,20 @@ const GAP_PX = 4;
 const EST_ROW_HEIGHT = 44;
 const EST_CHROME = 56; // header + padding
 
-function kindIcon(kind: Notification['kind']): IconName {
-  switch (kind) {
-    case 'success':
-      return 'check-circle';
-    case 'warning':
-      return 'alert-triangle';
-    case 'danger':
-      return 'alert-circle';
-    default:
-      return 'info';
-  }
+const KIND_ICONS: Record<NonNullable<Notification['kind']>, ComponentType<IconComponentProps>> = {
+  success: CheckCircleIcon,
+  warning: AlertTriangleIcon,
+  danger: AlertCircleIcon,
+  info: InfoIcon,
+};
+
+function NotificationKindIcon({ kind, size }: { kind: Notification['kind']; size: number }) {
+  const key = kind ?? 'info';
+  // `??` alone admits prototype keys ('constructor', …), which are not icons.
+  const KindIcon = Object.prototype.hasOwnProperty.call(KIND_ICONS, key)
+    ? KIND_ICONS[key]
+    : InfoIcon;
+  return <KindIcon size={size} />;
 }
 
 export function NotificationCenter({
@@ -176,7 +190,7 @@ export function NotificationCenter({
         onKeyDown={triggerKeyDown}
       >
         <span className={styles.bell} aria-hidden="true">
-          <Icon name="bell" size={18} />
+          <BellIcon size={18} />
         </span>
         {unreadCount > 0 && (
           <span className={styles.badge} aria-label={`${unreadCount} thông báo chưa đọc`}>
@@ -219,7 +233,7 @@ export function NotificationCenter({
           {notifications.length === 0 ? (
             <div className={styles.empty}>
               <span className={styles.emptyIcon} aria-hidden="true">
-                <Icon name="inbox" size={24} />
+                <InboxIcon size={24} />
               </span>
               <span>Không có thông báo</span>
             </div>
@@ -228,7 +242,7 @@ export function NotificationCenter({
               {notifications.map((n) => (
                 <li key={n.id} className={styles.item} data-unread={n.unread || undefined}>
                   <span className={styles['item-icon']} aria-hidden="true">
-                    {n.icon ?? <Icon name={kindIcon(n.kind)} size={16} />}
+                    {n.icon ?? <NotificationKindIcon kind={n.kind} size={16} />}
                   </span>
                   <div className={styles['item-body']}>
                     <span className={styles['item-title']}>{n.title}</span>
@@ -243,7 +257,7 @@ export function NotificationCenter({
                         aria-label={`Đánh dấu đã đọc: ${n.title}`}
                         onClick={() => onMarkRead(n.id)}
                       >
-                        <Icon name="check" size={12} />
+                        <CheckIcon size={12} />
                       </button>
                     )}
                     {onSelect && (
@@ -253,7 +267,7 @@ export function NotificationCenter({
                         aria-label={`Mở: ${n.title}`}
                         onClick={() => onSelect(n.id)}
                       >
-                        <Icon name="arrow-right" size={12} />
+                        <ArrowRightIcon size={12} />
                       </button>
                     )}
                     {onRemove && (
@@ -263,7 +277,7 @@ export function NotificationCenter({
                         aria-label={`Xóa: ${n.title}`}
                         onClick={() => onRemove(n.id)}
                       >
-                        <Icon name="x" size={12} />
+                        <XIcon size={12} />
                       </button>
                     )}
                   </div>

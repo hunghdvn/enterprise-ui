@@ -2,7 +2,7 @@ import { Button } from '../Button/Button';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Field } from '../Form/Field';
 import { Form } from '../Form/Form';
-import { Icon } from '../Icon';
+import { AlertCircleIcon } from '../Icon/icons';
 import { Input } from '../Input/Input';
 import { isPresent } from '../internal/isPresent';
 import { readFormValues } from '../internal/readFormValue';
@@ -54,7 +54,7 @@ export function LoginForm({
       >
         {isPresent(error) && (
           <div className={styles.error} role="alert">
-            <Icon name="alert-circle" size={16} className={styles.errorIcon} />
+            <AlertCircleIcon size={16} className={styles.errorIcon} />
             <span>{error}</span>
           </div>
         )}

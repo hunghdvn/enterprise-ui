@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ICONS } from '../Icon/icons';
 import { cssRule } from '../internal/cssRule';
 import { ErrorPage } from './ErrorPage';
 
@@ -37,17 +39,23 @@ test.each(DEFAULTS)(
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
     expect(screen.getByText(description)).toBeInTheDocument();
     expect(container.querySelector(`[data-icon="${icon}"]`)).not.toBeNull();
+    expect(container.querySelector('svg')?.innerHTML).toBe(renderToStaticMarkup(ICONS[icon]));
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   },
 );
 
 test('an unsupported status falls back to the 500 copy instead of throwing', () => {
   // Real call sites cast an API status: 502 must not take the error page down.
-  render(<ErrorPage status={502 as never} />);
+  const { container } = render(<ErrorPage status={502 as never} />);
 
   expect(screen.getByText('502')).toBeInTheDocument();
   expect(screen.getByRole('heading', { level: 1, name: 'Đã xảy ra lỗi' })).toBeInTheDocument();
   expect(screen.getByText(/Hệ thống gặp sự cố/)).toBeInTheDocument();
+  // The fallback copy comes from 500, so the icon and its debug signal must too.
+  expect(container.querySelector('[data-icon="alert-triangle"]')).not.toBeNull();
+  expect(container.querySelector('svg')?.innerHTML).toBe(
+    renderToStaticMarkup(ICONS['alert-triangle']),
+  );
 });
 
 test('a route-level error is not an alert or a live region', () => {

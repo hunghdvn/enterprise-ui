@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { Icon } from '../Icon';
+import { ChevronLeftIcon, ChevronRightIcon } from '../Icon/icons';
 import { cx } from '../internal/cx';
 import {
   DAYS_PER_WEEK,
@@ -435,7 +435,7 @@ export function Calendar({
           aria-label="Tháng trước"
           onClick={() => setView(new Date(year, month - 1, 1))}
         >
-          <Icon name="chevron-left" size={14} />
+          <ChevronLeftIcon size={14} />
         </button>
         <span id={monthLabelId} className={styles['month-label']}>
           {monthLabel}
@@ -449,7 +449,7 @@ export function Calendar({
           aria-label="Tháng sau"
           onClick={() => setView(new Date(year, month + 1, 1))}
         >
-          <Icon name="chevron-right" size={14} />
+          <ChevronRightIcon size={14} />
         </button>
       </div>
       <div

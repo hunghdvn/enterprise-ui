@@ -1,14 +1,22 @@
-import { Icon } from '../Icon';
+import type { ComponentType } from 'react';
+import {
+  AlertCircleIcon,
+  AlertTriangleIcon,
+  CheckCircleIcon,
+  InfoIcon,
+  XIcon,
+} from '../Icon/icons';
+import type { IconComponentProps } from '../Icon/types';
 import { cx } from '../internal/cx';
 import { isPresent } from '../internal/isPresent';
 import styles from './Alert.module.css';
 import type { AlertProps, AlertTone } from './types';
 
-const ICONS: Record<AlertTone, 'info' | 'check-circle' | 'alert-triangle' | 'alert-circle'> = {
-  info: 'info',
-  success: 'check-circle',
-  warning: 'alert-triangle',
-  danger: 'alert-circle',
+const TONE_ICONS: Record<AlertTone, ComponentType<IconComponentProps>> = {
+  info: InfoIcon,
+  success: CheckCircleIcon,
+  warning: AlertTriangleIcon,
+  danger: AlertCircleIcon,
 };
 const ROLES: Record<AlertTone, 'alert' | 'status'> = {
   info: 'status',
@@ -26,10 +34,15 @@ export function Alert({
   className = '',
   ...rest
 }: AlertProps) {
+  // `??` alone admits prototype keys ('constructor', …), which are not icons.
+  const ToneIcon = Object.prototype.hasOwnProperty.call(TONE_ICONS, tone)
+    ? TONE_ICONS[tone]
+    : InfoIcon;
+
   return (
     <div role={ROLES[tone]} data-tone={tone} className={cx(styles.alert, className)} {...rest}>
       <span className={styles.icon} aria-hidden="true">
-        <Icon name={ICONS[tone]} size={16} />
+        <ToneIcon size={16} />
       </span>
       <div className={styles.body}>
         {isPresent(title) && <span className={styles.title}>{title}</span>}
@@ -42,7 +55,7 @@ export function Alert({
           onClick={onDismiss}
           aria-label={dismissLabel}
         >
-          <Icon name="x" size={14} />
+          <XIcon size={14} />
         </button>
       )}
     </div>

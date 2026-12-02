@@ -1,4 +1,4 @@
-import { Icon } from '../Icon';
+import { CheckIcon } from '../Icon/icons';
 import type { StepsProps } from './types';
 import styles from './Steps.module.css';
 
@@ -50,7 +50,7 @@ export function Steps({
                   if (clickable) onChange?.(index);
                 }}
               >
-                {index < safeStep ? <Icon name="check" size={12} /> : index + 1}
+                {index < safeStep ? <CheckIcon size={12} /> : index + 1}
               </button>
               <span className={styles.stepLabel}>{step.label}</span>
               {step.optional && <span className={styles.optional}>tuỳ chọn</span>}

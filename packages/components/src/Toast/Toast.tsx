@@ -1,4 +1,4 @@
-import { Icon } from '../Icon';
+import { XIcon } from '../Icon/icons';
 import styles from './Toast.module.css';
 
 export type ToastTone = 'success' | 'error' | 'info';
@@ -22,7 +22,7 @@ export function Toast({ message, tone = 'info', onClose }: ToastProps) {
           onClick={onClose}
           aria-label="Đóng thông báo"
         >
-          <Icon name="x" size={14} />
+          <XIcon size={14} />
         </button>
       )}
     </div>

@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Icon } from '../Icon';
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  PlusIcon,
+} from '../Icon/icons';
 import type { KanbanCard, KanbanProps } from './types';
 import styles from './Kanban.module.css';
 
@@ -104,7 +110,7 @@ export function Kanban({
                 aria-label={`Thêm thẻ vào ${column.title}`}
                 onClick={() => onAddCard(column.id)}
               >
-                <Icon name="plus" size={14} />
+                <PlusIcon size={14} />
               </button>
             )}
           </header>
@@ -202,7 +208,7 @@ export function Kanban({
                           if (colIndex > 0) moveCard(card, column.id, columns[colIndex - 1].id, 0);
                         }}
                       >
-                        <Icon name="chevron-left" size={12} />
+                        <ChevronLeftIcon size={12} />
                       </button>
                       <button
                         type="button"
@@ -215,7 +221,7 @@ export function Kanban({
                             moveCard(card, column.id, columns[colIndex + 1].id, 0);
                         }}
                       >
-                        <Icon name="chevron-right" size={12} />
+                        <ChevronRightIcon size={12} />
                       </button>
                     </>
                   )}
@@ -231,7 +237,7 @@ export function Kanban({
                           moveCard(card, column.id, column.id, Math.max(0, index - 1));
                         }}
                       >
-                        <Icon name="chevron-up" size={12} />
+                        <ChevronUpIcon size={12} />
                       </button>
                       <button
                         type="button"
@@ -243,7 +249,7 @@ export function Kanban({
                           moveCard(card, column.id, column.id, index + 1);
                         }}
                       >
-                        <Icon name="chevron-down" size={12} />
+                        <ChevronDownIcon size={12} />
                       </button>
                     </>
                   )}

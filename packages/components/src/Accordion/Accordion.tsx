@@ -1,6 +1,6 @@
 import { createElement, useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Icon } from '../Icon';
+import { ChevronDownIcon } from '../Icon/icons';
 import { cx } from '../internal/cx';
 import styles from './Accordion.module.css';
 import type { AccordionProps } from './types';
@@ -161,11 +161,7 @@ export function Accordion(props: AccordionProps) {
                 onKeyDown={(event) => handleKeyDown(event, index)}
               >
                 <span className={styles.title}>{item.title}</span>
-                <Icon
-                  name="chevron-down"
-                  size={size === 'sm' ? 14 : 16}
-                  className={styles.chevron}
-                />
+                <ChevronDownIcon size={size === 'sm' ? 14 : 16} className={styles.chevron} />
               </button>,
             )}
             <div

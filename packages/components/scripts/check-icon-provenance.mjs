@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
+import { parseIconRegistry } from './icon-provenance.mjs';
 
 const root = new URL('../src/Icon/', import.meta.url);
 const require = createRequire(import.meta.url);
@@ -35,16 +36,10 @@ function svgGeometry(svg) {
 }
 
 const source = await readFile(new URL('icons.tsx', root), 'utf8');
-const start = source.indexOf('export const ICONS: Record<IconName, ReactNode> = {');
-const end = source.indexOf('\n};', start);
-if (start === -1 || end === -1) throw new Error('ICONS registry not found');
-
+const { entries, paths } = parseIconRegistry(source);
 const icons = new Map();
-const entries = `${source.slice(start, end)}\n};`;
-for (const match of entries.matchAll(
-  /^ {2}'?([a-z0-9-]+)'?: ([\s\S]*?)(?=^ {2}'?[a-z0-9-]+'?:|^\};)/gm,
-)) {
-  icons.set(match[1], canonical(match[2]));
+for (const { name, pathsName } of entries) {
+  icons.set(name, canonical(paths.get(pathsName)));
 }
 
 const mismatches = [];

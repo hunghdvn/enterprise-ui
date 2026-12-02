@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Icon } from '../Icon';
+import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '../Icon/icons';
 import { cx } from '../internal/cx';
 import {
   DAYS_PER_WEEK,
@@ -246,11 +246,11 @@ export function DateRangePicker({
         onKeyDown={handleTriggerKeyDown}
       >
         <span className={styles['trigger-icon']} aria-hidden="true">
-          <Icon name="calendar" size={14} />
+          <CalendarIcon size={14} />
         </span>
         <span className={styles['trigger-label']}>{triggerLabel}</span>
         <span className={styles.chevron} aria-hidden="true">
-          <Icon name="chevron-down" size={14} />
+          <ChevronDownIcon size={14} />
         </span>
       </button>
 
@@ -277,7 +277,7 @@ export function DateRangePicker({
               onClick={() => setView(new Date(year, month - 1, 1))}
               aria-label="Tháng trước"
             >
-              <Icon name="chevron-left" size={14} />
+              <ChevronLeftIcon size={14} />
             </button>
             <span id={monthLabelId} className={styles['month-label']} aria-live="polite">
               {formatMonth(view)}
@@ -288,7 +288,7 @@ export function DateRangePicker({
               onClick={() => setView(new Date(year, month + 1, 1))}
               aria-label="Tháng sau"
             >
-              <Icon name="chevron-right" size={14} />
+              <ChevronRightIcon size={14} />
             </button>
           </div>
           <div className={styles.weekdays} role="row">

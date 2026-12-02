@@ -1269,3 +1269,5 @@ export interface IconProps {
   label?: string;
   className?: string;
 }
+
+export type IconComponentProps = Omit<IconProps, 'name'>;

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Icon } from '../Icon';
+import { ChevronDownIcon, XIcon } from '../Icon/icons';
 import type { ComboboxOption, ComboboxProps } from './types';
 import styles from './Combobox.module.css';
 
@@ -428,7 +428,7 @@ export function Combobox({
                 disabled={disabled}
                 onClick={() => removeChip(v)}
               >
-                <Icon name="x" size={12} />
+                <XIcon size={12} />
               </button>
             </span>
           );
@@ -472,7 +472,7 @@ export function Combobox({
           }}
         />
         <span className={styles.chevron} aria-hidden="true">
-          <Icon name="chevron-down" size={14} />
+          <ChevronDownIcon size={14} />
         </span>
       </span>
 

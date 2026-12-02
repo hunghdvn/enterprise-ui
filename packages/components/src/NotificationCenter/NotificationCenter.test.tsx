@@ -1,4 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { ICONS } from '../Icon/icons';
 import { NotificationCenter } from './NotificationCenter';
 import type { Notification } from './types';
 
@@ -59,6 +61,54 @@ test('clicking the trigger opens the panel listing all notifications', () => {
   expect(screen.getByText('Đơn SO-10482 chờ duyệt')).toBeInTheDocument();
   expect(screen.getByText('Cần phê duyệt trước 17:00')).toBeInTheDocument();
 });
+
+test('kind icons match the registered geometry', () => {
+  const notifications: Notification[] = [
+    { id: 'info', title: 'Info', time: 'now', kind: 'info' },
+    { id: 'success', title: 'Success', time: 'now', kind: 'success' },
+    { id: 'warning', title: 'Warning', time: 'now', kind: 'warning' },
+    { id: 'danger', title: 'Danger', time: 'now', kind: 'danger' },
+  ];
+  const icons = ['info', 'check-circle', 'alert-triangle', 'alert-circle'] as const;
+
+  render(<NotificationCenter notifications={notifications} onMarkRead={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));
+
+  const rows = screen.getAllByRole('listitem');
+  rows.forEach((row, index) => {
+    const svg = row.querySelector('span[aria-hidden="true"] svg');
+    expect(svg?.innerHTML).toBe(renderToStaticMarkup(ICONS[icons[index]]));
+  });
+});
+
+test('an unknown kind falls back to the info icon', () => {
+  render(
+    <NotificationCenter
+      notifications={[{ id: 'unknown', title: 'Unknown', time: 'now', kind: 'unknown' as never }]}
+      onMarkRead={() => {}}
+    />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));
+  const row = screen.getByRole('listitem');
+  const svg = row.querySelector('span[aria-hidden="true"] svg');
+  expect(svg?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
+});
+
+test.each(['constructor', 'hasOwnProperty', 'toString'] as const)(
+  'a prototype key (%s) falls back to the info icon',
+  (kind) => {
+    render(
+      <NotificationCenter
+        notifications={[{ id: 'proto', title: 'Proto', time: 'now', kind: kind as never }]}
+        onMarkRead={() => {}}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Thông báo' }));
+    const row = screen.getByRole('listitem');
+    const svg = row.querySelector('span[aria-hidden="true"] svg');
+    expect(svg?.innerHTML).toBe(renderToStaticMarkup(ICONS.info));
+  },
+);
 
 test('unread items carry data-unread; read items do not', () => {
   render(<NotificationCenter notifications={items} onMarkRead={() => {}} />);
