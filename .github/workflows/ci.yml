@@ -20,7 +20,9 @@ jobs:
       - run: npm ci
 
       - name: Unit tests
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee /tmp/react19-tests.log
 
       - name: Typecheck (all workspaces)
         run: npm --workspaces run typecheck --if-present
@@ -42,3 +44,19 @@ jobs:
 
       - name: Build docs site
         run: npm run build --workspace=@enterpriseui/docs
+
+      - name: React 18 compatibility
+        run: |
+          npm install --no-save --workspaces=false \
+            react@18.3.1 react-dom@18.3.1 \
+            @types/react@18.3.31 @types/react-dom@18.3.7
+          node -e "const v=require('react/package.json').version; if (!v.startsWith('18.')) { console.error('expected React 18, got '+v); process.exit(1) }"
+          git diff --exit-code -- package.json package-lock.json
+          set -o pipefail
+          npm run test --workspace=@enterpriseui/components 2>&1 | tee /tmp/react18-tests.log
+          npm run test --workspace=@enterpriseui/demo-shared 2>&1 | tee -a /tmp/react18-tests.log
+          npm run typecheck --workspace=@enterpriseui/components
+          npm run typecheck --workspace=@enterpriseui/demo-shared
+          npm run build --workspace=@enterpriseui/components
+          node scripts/check-dist-types.mjs
+          node scripts/check-react-warnings.mjs /tmp/react19-tests.log /tmp/react18-tests.log
