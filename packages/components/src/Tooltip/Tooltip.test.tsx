@@ -142,13 +142,23 @@ test('keeps a caller ref on the cloned trigger across a show/hide cycle', () => 
       <button ref={ref}>Hover me</button>
     </Tooltip>,
   );
-  expect(ref.current).toBe(screen.getByText('Hover me'));
+  // Hold the node: re-querying after the re-render would return whichever
+  // button is mounted then and hide a remount.
+  const trigger = screen.getByText('Hover me');
+  expect(ref.current).toBe(trigger);
 
-  fireEvent.mouseEnter(ref.current as HTMLButtonElement);
+  fireEvent.mouseEnter(trigger);
   act(() => {
     vi.advanceTimersByTime(200);
   });
-  expect(ref.current).toBe(screen.getByText('Hover me'));
-  expect(ref.current).toBeInstanceOf(HTMLButtonElement);
+  expect(screen.getByRole('tooltip')).toBeInTheDocument();
+  expect(ref.current).toBe(trigger);
+
+  fireEvent.mouseLeave(trigger);
+  act(() => {
+    vi.advanceTimersByTime(200);
+  });
+  expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  expect(ref.current).toBe(trigger);
   vi.useRealTimers();
 });
