@@ -5,7 +5,7 @@ quality gate, and the conventions the codebase follows.
 
 ## Setup
 
-Requirements: Node 22+ (CI uses Node 24) and npm.
+Requirements: Node 22.22.2+ (Node 24.15+ also works; CI uses Node 24) and npm.
 
 ```bash
 npm install

@@ -160,8 +160,8 @@ component never touches your `data`.
 
 ## Development
 
-This repository is an npm workspaces monorepo. Node 22+ is recommended; CI uses
-Node 24.
+This repository is an npm workspaces monorepo. Node 22.22.2+ is required (Node
+24.15+ also works); CI uses Node 24.
 
 ```bash
 npm install                                      # install all workspaces
