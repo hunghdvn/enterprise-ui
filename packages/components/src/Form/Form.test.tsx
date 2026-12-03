@@ -1,3 +1,4 @@
+import { createRef, type SyntheticEvent } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Radio } from '../Radio/Radio';
@@ -18,7 +19,7 @@ test('shows inline error', () => {
 });
 
 test('submits via onSubmit without page reload', () => {
-  const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+  const onSubmit = vi.fn((e: SyntheticEvent<HTMLFormElement>) => e.preventDefault());
   render(
     <Form onSubmit={onSubmit}>
       <Field label="Mã đơn">
@@ -260,5 +261,19 @@ test('an error and a hint together both resolve to rendered elements', () => {
   const ids = expectDescribedIdsResolve(input);
   expect(ids).toContain(hint.id);
   expect(ids).toContain(error.id);
+  expect(input).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('keeps a caller ref on the cloned field control', () => {
+  const ref = createRef<HTMLInputElement>();
+  render(
+    <Form>
+      <Field label="Email" error="Bắt buộc">
+        <input ref={ref} />
+      </Field>
+    </Form>,
+  );
+  const input = screen.getByLabelText('Email');
+  expect(ref.current).toBe(input);
   expect(input).toHaveAttribute('aria-invalid', 'true');
 });

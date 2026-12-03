@@ -50,6 +50,14 @@ test.each(['constructor', 'hasOwnProperty', 'toString'] as const)(
   },
 );
 
+test.each(['constructor', 'hasOwnProperty', 'toString'] as const)(
+  'a prototype key (%s) falls back to the info status role',
+  (tone) => {
+    render(<Alert tone={tone as never}>Nội dung</Alert>);
+    expect(screen.getByRole('status')).toHaveAttribute('data-tone', tone);
+  },
+);
+
 test('title and children compose, and the icon is decorative', () => {
   const { container } = render(<Alert title="Không lưu được">Kiểm tra kết nối rồi thử lại.</Alert>);
   expect(screen.getByText('Không lưu được')).toBeInTheDocument();
