@@ -1,5 +1,16 @@
 # @enterpriseui/components
 
+## 0.3.0
+
+### Minor Changes
+
+- 625f77d: Support React 19 alongside React 18.3. The `react` and `react-dom` peer ranges are now `^18.3.0 || ^19.0.0`, and the built declarations are typechecked against both React 18 and React 19 types.
+
+### Patch Changes
+
+- 7ab4617: Keep `Alert` accessible when `tone` is a prototype key: an unknown tone now falls back to the info icon **and** the `status` role instead of rendering an invalid `role` value.
+- @enterpriseui/tokens@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes
