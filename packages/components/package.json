@@ -1,6 +1,6 @@
 {
   "name": "@enterpriseui/components",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React ERP UI component library with accessible primitives, theming and density support.",
   "keywords": [
     "react",
@@ -46,7 +46,7 @@
     "react-dom": "^18.3.0"
   },
   "dependencies": {
-    "@enterpriseui/tokens": "^0.2.0"
+    "@enterpriseui/tokens": "^0.2.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.0",
