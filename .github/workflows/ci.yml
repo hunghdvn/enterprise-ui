@@ -20,7 +20,9 @@ jobs:
       - run: npm ci
 
       - name: Unit tests
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee /tmp/react19-tests.log
 
       - name: Typecheck (all workspaces)
         run: npm --workspaces run typecheck --if-present
@@ -37,8 +39,14 @@ jobs:
       - name: Build components lib
         run: npm run build --workspace=@enterpriseui/components
 
+      - name: Dist declarations consumer typecheck (React 19)
+        run: npm run check:dist-types
+
       - name: Build showcase
         run: npm run build --workspace=@enterpriseui/showcase
 
       - name: Build docs site
         run: npm run build --workspace=@enterpriseui/docs
+
+      - name: React 18 compatibility
+        run: npm run check:react18 -- /tmp/react19-tests.log

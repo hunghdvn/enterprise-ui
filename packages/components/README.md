@@ -1,6 +1,6 @@
 # @enterpriseui/components
 
-React 18 + TypeScript ERP component kit with no runtime JavaScript dependencies beyond
+React 18.3/19 + TypeScript ERP component kit with no runtime JavaScript dependencies beyond
 `@enterpriseui/tokens`. Components are presentational-only: data in via props, events
 out via `onChange`/`onSort`/`onPage`. Styling is CSS Modules driven by CSS custom
 properties whose token layer (`@enterpriseui/tokens`) is bundled straight into the
@@ -14,10 +14,11 @@ npm install @enterpriseui/components
 
 `@enterpriseui/tokens` is installed as a dependency of `@enterpriseui/components` — you
 do not have to import it yourself: the component stylesheet already carries the CSS
-variables it reads at runtime. React 18.3 and React DOM 18.3 are peer dependencies.
+variables it reads at runtime. The `react`/`react-dom` peer range is
+`^18.3.0 || ^19.0.0` (React 18.3 or React 19).
 
 The published types use extensionless relative imports, so use
-`moduleResolution: "bundler"` (the standard for React 18 + Vite/Next/Remix/Astro) or set
+`moduleResolution: "bundler"` (the standard for React 18/19 + Vite/Next/Remix/Astro) or set
 `skipLibCheck: true`; `node16`/`nodenext` are not supported by the declaration output.
 
 ## Styles
