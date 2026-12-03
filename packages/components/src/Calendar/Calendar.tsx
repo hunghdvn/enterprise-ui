@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '../Icon/icons';
 import { cx } from '../internal/cx';
@@ -520,16 +520,17 @@ export function Calendar({
                     {evItems.length > 0 && (
                       <span id={evId} className={styles['day-events']}>
                         {evItems.map((item, i) => (
-                          <span
-                            key={i}
-                            className={cx(
-                              styles['day-event'],
-                              i >= visibleEvents && styles['sr-only'],
-                            )}
-                          >
-                            {item}
+                          <Fragment key={i}>
+                            <span
+                              className={cx(
+                                styles['day-event'],
+                                i >= visibleEvents && styles['sr-only'],
+                              )}
+                            >
+                              {item}
+                            </span>
                             {i < evItems.length - 1 ? ' ' : null}
-                          </span>
+                          </Fragment>
                         ))}
                       </span>
                     )}
