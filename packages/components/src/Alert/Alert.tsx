@@ -38,9 +38,10 @@ export function Alert({
   const ToneIcon = Object.prototype.hasOwnProperty.call(TONE_ICONS, tone)
     ? TONE_ICONS[tone]
     : InfoIcon;
+  const role = Object.prototype.hasOwnProperty.call(ROLES, tone) ? ROLES[tone] : 'status';
 
   return (
-    <div role={ROLES[tone]} data-tone={tone} className={cx(styles.alert, className)} {...rest}>
+    <div role={role} data-tone={tone} className={cx(styles.alert, className)} {...rest}>
       <span className={styles.icon} aria-hidden="true">
         <ToneIcon size={16} />
       </span>

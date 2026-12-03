@@ -1,5 +1,5 @@
 // Tooltip.test.tsx
-import { StrictMode } from 'react';
+import { StrictMode, createRef } from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Tooltip } from './Tooltip';
 
@@ -131,5 +131,24 @@ test('keeps className on the wrapper only, not on the bubble', () => {
   });
   expect(screen.getByText('Hover me').parentElement).toHaveClass('truncate');
   expect(screen.getByRole('tooltip')).not.toHaveClass('truncate');
+  vi.useRealTimers();
+});
+
+test('keeps a caller ref on the cloned trigger across a show/hide cycle', () => {
+  vi.useFakeTimers();
+  const ref = createRef<HTMLButtonElement>();
+  render(
+    <Tooltip content="Help text">
+      <button ref={ref}>Hover me</button>
+    </Tooltip>,
+  );
+  expect(ref.current).toBe(screen.getByText('Hover me'));
+
+  fireEvent.mouseEnter(ref.current as HTMLButtonElement);
+  act(() => {
+    vi.advanceTimersByTime(200);
+  });
+  expect(ref.current).toBe(screen.getByText('Hover me'));
+  expect(ref.current).toBeInstanceOf(HTMLButtonElement);
   vi.useRealTimers();
 });
