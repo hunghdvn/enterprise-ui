@@ -30,7 +30,7 @@ if (!existsSync(distTypes)) {
   process.exit(1);
 }
 
-const consumer = `import { Button, Table, type Column } from '@enterpriseui/components';
+const consumer = `import { Button, Icon, Table, type Column } from '@enterpriseui/components';
 import type { ReactNode } from 'react';
 
 interface Row {
@@ -48,6 +48,7 @@ export function Consumer() {
   return (
     <div>
       <Button variant="primary" onClick={() => undefined}>
+        <Icon name="plus" size={14} />
         {content}
       </Button>
       <Table columns={columns} data={rows} rowKey={(row) => row.id} />
@@ -81,7 +82,13 @@ writeFileSync(path.join(workDir, 'consumer.tsx'), consumer);
 writeFileSync(tsconfigPath, `${JSON.stringify(tsconfig, null, 2)}\n`);
 
 const require = createRequire(import.meta.url);
-const tsc = require.resolve('typescript/bin/tsc');
+let tsc;
+try {
+  tsc = require.resolve('typescript/bin/tsc');
+} catch {
+  console.error('typescript is not installed; run npm ci before this check');
+  process.exit(1);
+}
 
 try {
   execFileSync(process.execPath, [tsc, '-p', tsconfigPath], { stdio: 'inherit' });

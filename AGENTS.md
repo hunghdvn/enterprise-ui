@@ -1,7 +1,7 @@
 # AGENTS.md — enterprise-ui
 
 Monorepo npm workspaces: `packages/tokens` (pure CSS variables, tested with plain
-node) → `packages/components` (React 18 + TS strict component library, with
+node) → `packages/components` (React 18.3/19 + TS strict component library, with
 `@enterpriseui/tokens` as its only runtime dependency) → `apps/showcase` (Vite
 demo). Specs live in `docs/superpowers/specs/`,
 implementation plans in `docs/superpowers/plans/`. `.superpowers/` is gitignored
