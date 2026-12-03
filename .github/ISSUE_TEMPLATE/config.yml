@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://hunghdvn.github.io/enterprise-ui/
+    about: Guides, component API and live demos.
+  - name: Report a security vulnerability
+    url: https://github.com/hunghdvn/enterprise-ui/security/advisories/new
+    about: Report vulnerabilities privately, not as public issues.

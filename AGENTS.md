@@ -21,7 +21,7 @@ npm run build --workspace=@enterpriseui/showcase
 npm run build --workspace=@enterpriseui/docs
 ```
 
-CI (`.github/workflows/ci.yml`, Node 20) runs in this order: `npm ci` → test →
+CI (`.github/workflows/ci.yml`, Node 24) runs in this order: `npm ci` → test →
 typecheck → docs:snippets → lint → format check → three builds. Mirror it
 before pushing.
 
