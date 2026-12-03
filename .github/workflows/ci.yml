@@ -39,6 +39,9 @@ jobs:
       - name: Build components lib
         run: npm run build --workspace=@enterpriseui/components
 
+      - name: Dist declarations consumer typecheck (React 19)
+        run: node scripts/check-dist-types.mjs
+
       - name: Build showcase
         run: npm run build --workspace=@enterpriseui/showcase
 
@@ -51,12 +54,18 @@ jobs:
             react@18.3.1 react-dom@18.3.1 \
             @types/react@18.3.31 @types/react-dom@18.3.7
           node -e "const v=require('react/package.json').version; if (!v.startsWith('18.')) { console.error('expected React 18, got '+v); process.exit(1) }"
+          for workspace in packages/components apps/shared; do
+            (cd "$workspace" && node -e "for (const p of ['react','react-dom','@types/react','@types/react-dom']) { const v=require(p+'/package.json').version; if (!v.startsWith('18.')) { console.error(process.cwd()+' '+p+' expected 18.x, got '+v); process.exit(1) } }")
+          done
           git diff --exit-code -- package.json package-lock.json
           set -o pipefail
           npm run test --workspace=@enterpriseui/components 2>&1 | tee /tmp/react18-tests.log
           npm run test --workspace=@enterpriseui/demo-shared 2>&1 | tee -a /tmp/react18-tests.log
           npm run typecheck --workspace=@enterpriseui/components
           npm run typecheck --workspace=@enterpriseui/demo-shared
+          # The dist built above used React 19 types; prove it under React 18 types.
+          node scripts/check-dist-types.mjs
           npm run build --workspace=@enterpriseui/components
+          # Rebuild with React 18 types to prove both declaration emit and consumption.
           node scripts/check-dist-types.mjs
           node scripts/check-react-warnings.mjs /tmp/react19-tests.log /tmp/react18-tests.log
