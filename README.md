@@ -44,7 +44,7 @@ match.
 npm install @enterpriseui/components
 ```
 
-React 18.3 and React DOM 18.3 are peer dependencies.
+React 18.3 and later — including React 19 — are supported peer dependencies.
 `@enterpriseui/tokens` is a regular dependency of `@enterpriseui/components` and
 its CSS is bundled into the component stylesheet, so you normally do not import
 it yourself.
