@@ -165,13 +165,15 @@ This repository is an npm workspaces monorepo. Node 22.22.2+ is required (Node
 
 ```bash
 npm install                                      # install all workspaces
-npm test                                         # licenses, tokens, and every workspace suite
+npm test                                         # licenses, tokens, warning-gate tests, and every workspace suite
 npm run lint                                     # eslint flat config at the repo root
 npm run format:check                             # prettier check
 npm run docs:snippets                            # typecheck TSX snippets in docs and READMEs
 npm --workspaces run typecheck --if-present
 npm run build --workspace=@enterpriseui/components
 npm run build --workspace=@enterpriseui/docs
+npm run check:dist-types                         # typecheck the built .d.ts as a consumer
+npm run check:react18 -- /tmp/react19-tests.log  # rehearse React 18.3 (restores 19 with npm ci)
 npm run dev --workspace=@enterpriseui/showcase
 ```
 
@@ -184,7 +186,8 @@ built `dist/`, which is gitignored — run the components build before the first
 Issues and pull requests are welcome. Read
 [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, conventions and the full gate.
 `main` is protected: changes land through a pull request that passes the `verify`
-CI job (tests, typecheck, docs snippets, lint, formatting, and all three builds).
+CI job (tests, typecheck, docs snippets, lint, formatting, all three builds, a
+dist-declarations consumer check, and a React 18 compatibility pass).
 Report vulnerabilities privately via [SECURITY.md](./SECURITY.md).
 
 User-facing changes need a changeset:

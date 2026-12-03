@@ -15,6 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs:snippets": "node scripts/check-docs-snippets.mjs",
+    "check:dist-types": "node scripts/check-dist-types.mjs",
+    "check:react-warnings": "node scripts/check-react-warnings.mjs",
+    "check:react18": "bash scripts/check-react18-compat.sh",
     "changeset": "changeset",
     "version:packages": "changeset version && npm install --package-lock-only",
     "release": "changeset publish"

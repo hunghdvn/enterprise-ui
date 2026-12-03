@@ -7,7 +7,8 @@
  *
  * React 19 dropped the `Warning:` prefix from `console.error` and renamed some
  * messages, so lines are ANSI-stripped and normalized (prefix removed,
- * reactjs.org rewritten to react.dev) before comparison. The React 18 log is
+ * reactjs.org rewritten to react.dev, legacy `validateDOMNesting` wording mapped
+ * to React 19's `In HTML, …` wording) before comparison. The React 18 log is
  * the baseline: a line present there is accepted. Any other matching line fails
  * unless it is in ALLOWLIST. Allowlist entries must name the upstream package
  * and version that emits the warning and are removed when upstream fixes it;
@@ -17,14 +18,24 @@ import { readFileSync } from 'node:fs';
 
 const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g');
 
-/** Messages React prints as warnings/errors in development, across 18 and 19. */
+/**
+ * Messages React prints as warnings/errors in development, across 18 and 19.
+ *
+ * This list is only a detector: whether a detected line is *new* is decided by
+ * the React 18 baseline, so listing a message both majors emit is harmless.
+ * Audit it against the `console.error` calls in `react/cjs/*.development.js`
+ * and `react-dom/cjs/*.development.js` whenever React upgrades; React 19 removed
+ * the `Warning:` prefix, so anything missing here is invisible to the gate.
+ */
 const WARNING_HEADS = [
   /not wrapped in act/,
   /React does not recognize/,
   /Encountered two children with the same key/,
   /Each child in a list should have a unique/,
+  /A props object containing a "key" prop/,
   /Invalid value for prop/,
-  /Invalid property/,
+  /Invalid DOM property/,
+  /Invalid aria prop/,
   /In HTML, .* cannot be (a|the)/,
   /Received .* for a non-boolean attribute/,
   /A component is changing (an uncontrolled|a controlled) input/,
@@ -38,7 +49,13 @@ const WARNING_HEADS = [
   /Hydration failed because/,
   /There was an error while hydrating/,
   /Cannot read properties of undefined \(reading/,
+  // React 18 wording, kept for baseline detection.
   /validateDOMNesting/,
+  // React 19 removals: 18 has no equivalent line, so these are always new.
+  /Accessing element\.ref was removed in React 19/,
+  /String refs are no longer supported/,
+  /legacy contextTypes API which was removed in React 19/,
+  /was removed in React 19/,
 ];
 
 /** @type {RegExp[]} upstream-owned warnings only */
@@ -51,16 +68,29 @@ if (!react19Path || !react18Path || rest.length > 0) {
 }
 
 function normalize(line) {
-  return line
-    .replace(ANSI, '')
-    .trim()
-    .replace(/\s+/g, ' ')
-    .replace(/^Warning:\s*/, '')
-    .replace(/https:\/\/reactjs\.org/g, 'https://react.dev');
+  return (
+    line
+      .replace(ANSI, '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .replace(/^Warning:\s*/, '')
+      .replace(/https:\/\/reactjs\.org/g, 'https://react.dev')
+      // React 18 capitalises "Text nodes"/"Whitespace text nodes"; 19 does not.
+      .replace(/\bText nodes\b/g, 'text nodes')
+      // React 18: "validateDOMNesting(...): <div> cannot appear as a descendant
+      // of <p>." / "... as a child of ...". React 19 renamed the message.
+      .replace(
+        /^validateDOMNesting\(\.\.\.\): (.+?) cannot appear as a (descendant|child) of (.+?)\.?$/,
+        'In HTML, $1 cannot be a $2 of $3.',
+      )
+  );
 }
 
 function isWarning(line) {
   const clean = line.replace(ANSI, '');
+  // Vitest reporter lines can contain a warning-like test name and a duration
+  // that differs between runs; they are output, not React console errors.
+  if (/^\s*(?:[✔✓✗×]|FAIL|PASS)(?:\s|$)/.test(clean)) return false;
   return /(?:^|\s)Warning:/.test(clean) || WARNING_HEADS.some((pattern) => pattern.test(clean));
 }
 
@@ -93,9 +123,10 @@ const unexpected = [...react19Warnings].filter(
 
 if (unexpected.length > 0) {
   for (const line of unexpected) console.error(`unexpected React warning: ${line}`);
-  process.exit(1);
+  // exitCode (not exit) so piped stderr drains instead of truncating the list.
+  process.exitCode = 1;
+} else {
+  console.log(
+    `no new React warnings (${react19Warnings.size} React 19 warning line(s), ${baseline.size} baseline line(s))`,
+  );
 }
-
-console.log(
-  `no new React warnings (${react19Warnings.size} React 19 warning line(s), ${baseline.size} baseline line(s))`,
-);

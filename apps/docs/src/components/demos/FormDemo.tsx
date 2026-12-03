@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { Button, Checkbox, Field, Form, Input, Select } from '@enterpriseui/components';
 import styles from './demos.module.css';
 import { withoutKey } from './demoUtils';
@@ -10,7 +10,7 @@ export function FormDemo() {
   const [status, setStatus] = useState('');
   const [profileSaved, setProfileSaved] = useState(false);
 
-  function handleLogin(event: FormEvent<HTMLFormElement>) {
+  function handleLogin(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const next: Record<string, string> = {};
 
@@ -28,7 +28,7 @@ export function FormDemo() {
     );
   }
 
-  function handleProfile(event: FormEvent<HTMLFormElement>) {
+  function handleProfile(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     setProfileSaved(true);
   }

@@ -34,7 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Unit tests
-        run: npm test
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee /tmp/react19-tests.log
       - name: Typecheck (all workspaces)
         run: npm --workspaces run typecheck --if-present
       - name: Docs snippets typecheck
@@ -45,10 +47,16 @@ jobs:
         run: npm run format:check
       - name: Build components lib
         run: npm run build --workspace=@enterpriseui/components
+      - name: Dist declarations consumer typecheck (React 19)
+        run: npm run check:dist-types
       - name: Build showcase
         run: npm run build --workspace=@enterpriseui/showcase
       - name: Build docs site
         run: npm run build --workspace=@enterpriseui/docs
+      # Restores the React 19 tree before Publish; the artifact published is
+      # therefore built on the React 19 baseline.
+      - name: React 18 compatibility
+        run: npm run check:react18 -- /tmp/react19-tests.log
       - name: Publish
         # v2.1.2: requires @changesets/cli v3 (see root package.json).
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2

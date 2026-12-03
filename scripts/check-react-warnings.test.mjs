@@ -73,6 +73,65 @@ test('does not let an ANSI-prefixed baseline hide a new warning', () => {
   assert.equal(result.status, 1);
 });
 
+test('treats a renamed validateDOMNesting warning as the same warning', () => {
+  const result = run(
+    'In HTML, <div> cannot be a descendant of <p>.\nThis will cause a hydration error.\n',
+    '\x1b[22m\x1b[39mWarning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.\n',
+  );
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('maps the child-of spelling and React 18 capitalisation', () => {
+  const result = run(
+    'In HTML, text nodes cannot be a child of <table>.\n',
+    'Warning: validateDOMNesting(...): Text nodes cannot appear as a child of <table>.\n',
+  );
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('fails on the React 19 element.ref warning', () => {
+  const result = run(
+    'Accessing element.ref was removed in React 19. ref is now a regular prop.\n',
+    'tests passed\n',
+  );
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /unexpected React warning: Accessing element\.ref/);
+});
+
+test('fails on the React 19 string-ref and legacy-context warnings', () => {
+  const stringRefs = run('String refs are no longer supported.\n', 'tests passed\n');
+  assert.equal(stringRefs.status, 1);
+
+  const legacyContext = run(
+    'Foo uses the legacy contextTypes API which was removed in React 19. Use React.createContext() with static contextType instead.\n',
+    'tests passed\n',
+  );
+  assert.equal(legacyContext.status, 1);
+});
+
+test('fails on React 19 DOM property and aria prop warnings', () => {
+  const domProperty = run(
+    'Invalid DOM property `class`. Did you mean `className`?\n',
+    'tests passed\n',
+  );
+  assert.equal(domProperty.status, 1);
+
+  const ariaProp = run(
+    'Invalid aria prop `foo` on <div> tag. For details, see https://react.dev/link/invalid-aria-props\n',
+    'tests passed\n',
+  );
+  assert.equal(ariaProp.status, 1);
+});
+
+test('ignores Vitest reporter lines whose test name looks like a warning', () => {
+  const result = run(
+    'tests passed\n',
+    '  ✔ treats a renamed validateDOMNesting warning as the same warning (23.185958ms)\n   × handles the not wrapped in act case (5ms)\n',
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /0 baseline line\(s\)/);
+});
+
 test('passes when neither log has warnings', () => {
   const result = run('tests passed\n', 'tests passed\n');
   assert.equal(result.status, 0);

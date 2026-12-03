@@ -91,43 +91,52 @@ from the root development engines range.
 ### 5.2 CI compatibility pass
 
 Add one step at the **end** of the existing `verify` job, after all React 19
-tests, typechecks and builds:
+tests, typechecks and builds, and mirror it in `release.yml` before `Publish`:
 
 ```yaml
 - name: React 18 compatibility
-  run: |
-    npm install --no-save --workspaces=false \
-      react@18.3.1 react-dom@18.3.1 \
-      @types/react@18.3.31 @types/react-dom@18.3.7
-    for workspace in packages/components apps/shared; do
-      (cd "$workspace" && node -e "for (const p of ['react','react-dom','@types/react','@types/react-dom']) { const v=require(p+'/package.json').version; if (!v.startsWith('18.')) { console.error(process.cwd()+' '+p+' expected 18.x, got '+v); process.exit(1) } }")
-    done
-    git diff --exit-code -- package.json package-lock.json
-    npm run test --workspace=@enterpriseui/components
-    npm run test --workspace=@enterpriseui/demo-shared
-    npm run typecheck --workspace=@enterpriseui/components
-    npm run typecheck --workspace=@enterpriseui/demo-shared
-    # The dist from the React 19 gate — the artifact shape releases ship.
-    node scripts/check-dist-types.mjs
-    npm run build --workspace=@enterpriseui/components
-    node scripts/check-dist-types.mjs
+  run: npm run check:react18 -- /tmp/react19-tests.log
 ```
+
+`scripts/check-react18-compat.sh` (new, exposed as `npm run check:react18`)
+keeps the two workflows on one implementation so they cannot drift:
+
+1. `npm install --no-save --workspaces=false react@18.3.1 react-dom@18.3.1
+@types/react@18.3.31 @types/react-dom@18.3.7`, plus pinned
+   `@types/prop-types@15.7.15`, `csstype@3.1.3` and `scheduler@0.23.2`. Only the
+   four direct packages would otherwise be exact: the React 18 graph is no
+   longer in `package-lock.json`, so those three transitives would float.
+2. Assert `react`, `react-dom`, `@types/react` and `@types/react-dom` resolve to
+   18.x **from each workspace** (`packages/components`, `apps/shared`), then
+   `git diff --exit-code -- package.json package-lock.json`.
+3. Run components and demo-shared tests (tee'd to a log for the warning gate),
+   typecheck both workspaces, and run `docs:snippets` under the hoisted React 18
+   types — the docs examples support 18.3 too.
+4. Run `check:dist-types` against the React 19-emitted declarations (the
+   published path), rebuild with React 18 types, and run it again.
+5. Run `check:react-warnings` with the captured React 19 log as baseline.
+6. Restore React 19 with `npm ci`, from an `EXIT` trap, so any later step — and
+   the release `Publish` step — runs on the baseline.
 
 Rationale:
 
 - Runs after builds, so it cannot contaminate the React 19 artifacts.
-- `--no-save` keeps `package.json`/lockfile untouched; the exact pins make the
-  compatibility run reproducible.
-- The guard resolves all four packages (`react`, `react-dom`, both `@types`
-  packages) from **each workspace**, so a nested React 19 that the workspace's
-  tests would actually use fails the step instead of hiding behind the root copy.
-- Tests cover behaviour; typecheck covers `@types/react` 18 differences.
-- The **first** `check-dist-types.mjs` validates the React 19-emitted declarations
+- `--no-save` keeps `package.json`/lockfile untouched.
+- The guard resolves all four packages from **each workspace**, so a nested
+  React 19 that the workspace's tests would actually use fails the step instead
+  of hiding behind the root copy.
+- Tests cover behaviour; typecheck covers `@types/react` 18 differences;
+  `docs:snippets` covers the examples consumers copy.
+- The **first** `check-dist-types` validates the React 19-emitted declarations
   under React 18 types — the published path (`prepublishOnly` builds on the 19
   baseline) and the regression §7 names. The rebuild then proves declaration
   emit under 18 types, and the second run proves consumption of that emit.
-- The main gate also runs `check-dist-types.mjs` immediately after
+- The main gate also runs `check:dist-types` immediately after
   `Build components lib`, covering 19-emitted declarations under 19 types.
+- `release.yml` already claims to mirror `ci.yml`; before this, a release from
+  `main` could publish without either new gate. It now tees its unit-test log,
+  runs the dist check after the components build, and runs the compatibility
+  script before publishing.
 - The existing `verify` stays the single required context.
 
 `scripts/check-dist-types.mjs` (new) writes a throwaway consumer program plus a
@@ -135,7 +144,7 @@ Rationale:
 `packages/components/dist/index.d.ts`, and runs `tsc --noEmit` with
 `strict`, `jsx: react-jsx`, `moduleResolution: bundler`, `skipLibCheck: false`.
 The fixture imports representative public components and types (a form control,
-`Table` + `TableColumn`, an icon), so the emitted declarations are proven against
+`Table` + `Column`, an icon), so the emitted declarations are proven against
 the React version actually installed — React 18 in this step and React 19 in the
 main gate (same script, run after the React 19 build).
 
@@ -155,20 +164,32 @@ appears under the new major is a real defect signal. The bar:
   equal across majors.
 - Because React 19 dropped the `Warning:` prefix and renamed messages, the
   matcher also keys on the real React 19 heads: duplicate keys, list keys,
-  `Invalid value for prop`, `Invalid property`, invalid nesting (`In HTML, …
-cannot be a …`), non-boolean attributes, controlled/uncontrolled input changes,
-  `Cannot update a component`, update-depth and `getSnapshot` errors, invalid
-  hook calls, hook-count changes, hydration mismatches, and `validateDOMNesting`
-  for React 18.
+  `Invalid value for prop`, `Invalid DOM property`, `Invalid aria prop`, invalid
+  nesting (`In HTML, … cannot be a …`), non-boolean attributes,
+  controlled/uncontrolled input changes, `Cannot update a component`, update-depth
+  and `getSnapshot` errors, invalid hook calls, hook-count changes, hydration
+  mismatches, and `validateDOMNesting` for React 18. It also keys on the React 19
+  removals that only 19 can print — `Accessing element.ref was removed in React
+19`, `String refs are no longer supported`, the legacy `contextTypes` removal —
+  because the `cloneElement`/ref path in `Tooltip`/`Form` is exactly what §7
+  asks this gate to watch. Re-audit the head list against React's
+  `*.development.js` `console.error` calls on every major upgrade.
+- Normalisation maps React 18's `validateDOMNesting(...): X cannot appear as a
+descendant/child of Y.` onto React 19's `In HTML, X cannot be a
+descendant/child of Y.` (including React 18's `Text nodes` capitalisation), so
+  a warning both majors emit is not reported as new.
 - The React 18 compatibility run is the baseline. A line is acceptable only if
   the normalised line also appears there, or if it is listed in an allowlist in
   the check script with a comment naming the upstream package and version that
   emits it. Allowlist entries are removed when upstream fixes the warning.
 - The gate prints how many React 19 and baseline warning lines it inspected, so
-  a zero-match pass is visible rather than assumed.
+  a zero-match pass is visible rather than assumed. It sets `process.exitCode`
+  instead of calling `process.exit`, so a long unexpected-warning list is not
+  truncated on a piped stderr.
 - `scripts/check-react-warnings.test.mjs` pins detection and normalisation with
-  synthetic logs (duplicate key, nesting, ANSI-prefixed baseline, legacy URL,
-  missing arguments) and runs as part of the root `npm test`.
+  synthetic logs (duplicate key, nesting in both spellings, ANSI-prefixed
+  baseline, legacy URL, React 19 removals, DOM-property/aria warnings, missing
+  arguments) and runs as part of the root `npm test`.
 - Warnings that point into this repository are fixed, never allowlisted.
 - Clearing a warning never authorises upgrading a package outside the ranges in
   §5.1, nor adopting React 19-only APIs. If a warning cannot be cleared without
@@ -183,7 +204,9 @@ Update every public statement of the React requirement:
 - `apps/docs/src/content/docs/index.mdx`.
 - `apps/docs/src/content/docs/getting-started.mdx`.
 
-Wording: **React 18.3+ or React 19** — do not describe 19 as "experimental".
+Wording: **React 18.3 or React 19** — state the peer range `^18.3.0 || ^19.0.0`
+rather than "18.3 and later", which would imply 20; never describe 19 as
+"experimental".
 
 ### 5.5 Release
 
@@ -199,13 +222,14 @@ One `minor` changeset for `@enterpriseui/components` (the fixed group also bumps
 5. Three builds on React 19 (components, showcase, docs).
 6. Dist declaration check under React 19: `scripts/check-dist-types.mjs` against
    the React 19 build.
-7. React 18 compatibility step: components + demo-shared tests and typecheck
-   with React 18.3.1 / `@types/react` 18.3, `check-dist-types.mjs` against the
-   React 19 build (published path), then rebuild and rerun it against the React
-   18 build.
-8. `npm pack` inspection: published `peerDependencies` show
+7. React 18 compatibility step (`npm run check:react18`): components +
+   demo-shared tests and typecheck, `docs:snippets`, and `check-dist-types`
+   against the React 19 build (published path), then rebuild and rerun it
+   against the React 18 build; the script restores React 19 on exit.
+8. `release.yml` runs the same gates before `Publish`.
+9. `npm pack` inspection: published `peerDependencies` show
    `^18.3.0 || ^19.0.0`; no React copy is bundled.
-9. Manual smoke of showcase/docs under React 19 (dev server or built preview).
+10. Manual smoke of showcase/docs under React 19 (dev server or built preview).
 
 ## 7. Risks
 
