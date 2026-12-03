@@ -10,8 +10,8 @@
 # @types/prop-types/csstype/scheduler versions, because the React 18 graph is no
 # longer in package-lock.json and would otherwise float.
 #
-# The tree is restored to React 19 on exit, so a step appended afterwards (or a
-# release publish) still runs on the baseline.
+# The tree and packages/components/dist are restored to React 19 on exit, so a
+# step appended afterwards (or a release publish) still runs on the baseline.
 set -euo pipefail
 
 react19_log="${1:-/tmp/react19-tests.log}"
@@ -26,9 +26,17 @@ fi
 
 log_dir="$(mktemp -d)"
 restore() {
-  echo '==> Restoring the React 19 tree'
-  npm ci >/dev/null
+  status=$?
+  echo '==> Restoring the React 19 tree and its declarations'
+  if ! npm ci >/dev/null; then
+    echo 'failed to restore the React 19 dependencies' >&2
+    status=1
+  elif ! npm run build --workspace=@enterpriseui/components >/dev/null; then
+    echo 'failed to rebuild packages/components/dist with React 19 types' >&2
+    status=1
+  fi
   rm -rf "$log_dir"
+  exit "$status"
 }
 trap restore EXIT
 
@@ -37,11 +45,11 @@ before_manifest="$(git hash-object package.json package-lock.json)"
 npm install --no-save --workspaces=false \
   react@18.3.1 react-dom@18.3.1 \
   @types/react@18.3.31 @types/react-dom@18.3.7 \
-  @types/prop-types@15.7.15 csstype@3.1.3 scheduler@0.23.2
+  @types/prop-types@15.7.15 csstype@3.2.3 scheduler@0.23.2
 
 echo '==> Verifying every workspace resolves React 18'
 node -e "const v=require('react/package.json').version; if (!v.startsWith('18.')) { console.error('root react expected 18.x, got '+v); process.exit(1) }"
-for workspace in packages/components apps/shared; do
+for workspace in packages/components apps/shared apps/docs apps/showcase; do
   (
     cd "$workspace"
     node -e "for (const p of ['react','react-dom','@types/react','@types/react-dom']) { const v=require(p+'/package.json').version; if (!v.startsWith('18.')) { console.error(process.cwd()+' '+p+' expected 18.x, got '+v); process.exit(1) } }"

@@ -17,7 +17,7 @@ import Demo from '../../../components/Demo.astro';
 Đặt `name` trên `Field` trùng với khoá trong `errors`; không cần truyền `error` cho từng field. `Form` luôn đặt `noValidate`, nên hãy tự kiểm tra dữ liệu trong `onSubmit` rồi cập nhật `errors`.
 
 ```tsx
-import { useState, type FormEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import { Button, Field, Form, Input } from '@enterpriseui/components';
 
 export function LoginForm() {
@@ -25,7 +25,7 @@ export function LoginForm() {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const next: Record<string, string> = {};
 
@@ -87,12 +87,12 @@ export function AccountFields() {
 
 ### Form
 
-| Prop        | Kiểu                                          | Mặc định | Mô tả                                                                 |
-| ----------- | --------------------------------------------- | -------- | --------------------------------------------------------------------- |
-| `errors`    | `Record<string, string>`                      | `{}`     | Map lỗi theo `name` của Field; Field khớp sẽ tự hiển thị và gắn ARIA. |
-| `onSubmit`  | `(event: FormEvent<HTMLFormElement>) => void` | —        | Chuẩn HTML; gọi `preventDefault()` nếu không muốn tải lại trang.      |
-| `className` | `string`                                      | `''`     | Gộp vào class của `<form>` để đổi bố cục, ví dụ lưới nhiều cột.       |
-| `...rest`   | `FormHTMLAttributes<HTMLFormElement>`         | —        | Các thuộc tính form native khác (`action`, `method`, `aria-*`…).      |
+| Prop        | Kiểu                                               | Mặc định | Mô tả                                                                 |
+| ----------- | -------------------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `errors`    | `Record<string, string>`                           | `{}`     | Map lỗi theo `name` của Field; Field khớp sẽ tự hiển thị và gắn ARIA. |
+| `onSubmit`  | `(event: SyntheticEvent<HTMLFormElement>) => void` | —        | Chuẩn HTML; gọi `preventDefault()` nếu không muốn tải lại trang.      |
+| `className` | `string`                                           | `''`     | Gộp vào class của `<form>` để đổi bố cục, ví dụ lưới nhiều cột.       |
+| `...rest`   | `FormHTMLAttributes<HTMLFormElement>`              | —        | Các thuộc tính form native khác (`action`, `method`, `aria-*`…).      |
 
 ### Field
 

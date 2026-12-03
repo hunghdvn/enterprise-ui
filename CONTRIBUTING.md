@@ -32,7 +32,8 @@ Run the same commands CI runs:
 
 ```bash
 npm ci
-npm test 2>&1 | tee /tmp/react19-tests.log   # log feeds the React warning gate
+set -o pipefail                                  # a failed test must not look green through tee
+npm test 2>&1 | tee /tmp/react19-tests.log       # log feeds the React warning gate
 npm --workspaces run typecheck --if-present
 npm run docs:snippets
 npm run lint

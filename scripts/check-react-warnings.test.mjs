@@ -132,6 +132,25 @@ test('ignores Vitest reporter lines whose test name looks like a warning', () =>
   assert.match(result.stdout, /0 baseline line\(s\)/);
 });
 
+test('maps the whitespace text-node wording and the React 19 hydration suffix', () => {
+  const detail =
+    "Make sure you don't have any extra whitespace between tags on each line of your source code.";
+  const result = run(
+    `In HTML, whitespace text nodes cannot be a child of <table>. ${detail}\nThis will cause a hydration error.\n`,
+    `Warning: validateDOMNesting(...): Whitespace text nodes cannot appear as a child of <table>. ${detail}\n`,
+  );
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('ignores node --test TAP lines whose test name looks like a warning', () => {
+  const result = run(
+    'tests passed\n',
+    'TAP version 13\n# Subtest: treats a renamed validateDOMNesting warning as the same warning\nok 7 - treats a renamed validateDOMNesting warning as the same warning\n  ---\n  duration_ms: 1.234\n  ...\n# tests 13\n# pass 13\n',
+  );
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /0 baseline line\(s\)/);
+});
+
 test('passes when neither log has warnings', () => {
   const result = run('tests passed\n', 'tests passed\n');
   assert.equal(result.status, 0);

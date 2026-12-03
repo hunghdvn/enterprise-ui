@@ -165,7 +165,8 @@ This repository is an npm workspaces monorepo. Node 22.22.2+ is required (Node
 
 ```bash
 npm install                                      # install all workspaces
-npm test                                         # licenses, tokens, warning-gate tests, and every workspace suite
+set -o pipefail                                  # a failed test must not look green through tee
+npm test 2>&1 | tee /tmp/react19-tests.log       # log feeds the React warning gate
 npm run lint                                     # eslint flat config at the repo root
 npm run format:check                             # prettier check
 npm run docs:snippets                            # typecheck TSX snippets in docs and READMEs

@@ -75,8 +75,11 @@ function normalize(line) {
       .replace(/\s+/g, ' ')
       .replace(/^Warning:\s*/, '')
       .replace(/https:\/\/reactjs\.org/g, 'https://react.dev')
+      // React 19 appends this to hydration/nesting messages; React 18 does not.
+      .replace(/\s*This will cause a hydration error\./g, '')
       // React 18 capitalises "Text nodes"/"Whitespace text nodes"; 19 does not.
       .replace(/\bText nodes\b/g, 'text nodes')
+      .replace(/\bWhitespace text nodes\b/g, 'whitespace text nodes')
       // React 18: "validateDOMNesting(...): <div> cannot appear as a descendant
       // of <p>." / "... as a child of ...". React 19 renamed the message.
       .replace(
@@ -91,6 +94,15 @@ function isWarning(line) {
   // Vitest reporter lines can contain a warning-like test name and a duration
   // that differs between runs; they are output, not React console errors.
   if (/^\s*(?:[✔✓✗×]|FAIL|PASS)(?:\s|$)/.test(clean)) return false;
+  // `node --test` prints TAP when stdout is not a TTY (Node 22 local runs), e.g.
+  // "ok 7 - <test name>" / "not ok 7 - <test name>" / "# Subtest: <test name>".
+  // A test name containing a warning string must not become a baseline line.
+  if (/^\s*(?:not ok|ok)\s+\d+\s+-/.test(clean)) return false;
+  if (
+    /^\s*# (?:Subtest:|(?:tests|suites|pass|fail|cancelled|skipped|todo|duration_ms)\b)/.test(clean)
+  ) {
+    return false;
+  }
   return /(?:^|\s)Warning:/.test(clean) || WARNING_HEADS.some((pattern) => pattern.test(clean));
 }
 

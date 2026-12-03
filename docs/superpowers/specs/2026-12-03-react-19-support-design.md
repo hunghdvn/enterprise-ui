@@ -103,20 +103,29 @@ keeps the two workflows on one implementation so they cannot drift:
 
 1. `npm install --no-save --workspaces=false react@18.3.1 react-dom@18.3.1
 @types/react@18.3.31 @types/react-dom@18.3.7`, plus pinned
-   `@types/prop-types@15.7.15`, `csstype@3.1.3` and `scheduler@0.23.2`. Only the
+   `@types/prop-types@15.7.15`, `csstype@3.2.3` and `scheduler@0.23.2`. Only the
    four direct packages would otherwise be exact: the React 18 graph is no
    longer in `package-lock.json`, so those three transitives would float.
+   `csstype` stays on 3.2.x because `@types/react@18.3.31` requires `^3.2.2`; a
+   3.1.x pin would make npm nest the newer copy under the types package and the
+   types compiled against would float again.
 2. Assert `react`, `react-dom`, `@types/react` and `@types/react-dom` resolve to
-   18.x **from each workspace** (`packages/components`, `apps/shared`), then
-   `git diff --exit-code -- package.json package-lock.json`.
+   18.x **from each workspace** (`packages/components`, `apps/shared`,
+   `apps/docs`, `apps/showcase`), then verify `package.json` and the lockfile are
+   byte-identical to the pre-install snapshot (content hashes, so the check also
+   works on a locally dirty tree). `apps/docs` is included because
+   `docs:snippets` typechecks with its tsconfig; a nested React 19 types package
+   there would silently make that check meaningless.
 3. Run components and demo-shared tests (tee'd to a log for the warning gate),
    typecheck both workspaces, and run `docs:snippets` under the hoisted React 18
    types — the docs examples support 18.3 too.
 4. Run `check:dist-types` against the React 19-emitted declarations (the
    published path), rebuild with React 18 types, and run it again.
 5. Run `check:react-warnings` with the captured React 19 log as baseline.
-6. Restore React 19 with `npm ci`, from an `EXIT` trap, so any later step — and
-   the release `Publish` step — runs on the baseline.
+6. Restore React 19 with `npm ci` **and rebuild `packages/components/dist`
+   with 19 types**, from an `EXIT` trap, so any later step — and the release
+   `Publish` step — runs on the baseline. Without the rebuild, a second local run
+   would typecheck the React 18 dist as if it were the published artifact.
 
 Rationale:
 
@@ -176,8 +185,14 @@ appears under the new major is a real defect signal. The bar:
   `*.development.js` `console.error` calls on every major upgrade.
 - Normalisation maps React 18's `validateDOMNesting(...): X cannot appear as a
 descendant/child of Y.` onto React 19's `In HTML, X cannot be a
-descendant/child of Y.` (including React 18's `Text nodes` capitalisation), so
-  a warning both majors emit is not reported as new.
+descendant/child of Y.`, lowercases React 18's `Text nodes`/`Whitespace text
+nodes` capitalisation, and strips React 19's trailing `This will cause a
+hydration error.` (18 does not print it), so a warning both majors emit is not
+  reported as new.
+- Reporter output is not a warning. Lines that only print a warning-looking
+  _test name_ are filtered: Vitest's `✔/×/FAIL` lines and `node --test`'s TAP
+  (`ok N - …`, `not ok N - …`, `# Subtest: …`, `# tests …`), which Node 22 emits
+  when stdout is not a TTY.
 - The React 18 compatibility run is the baseline. A line is acceptable only if
   the normalised line also appears there, or if it is listed in an allowlist in
   the check script with a comment naming the upstream package and version that
@@ -187,8 +202,9 @@ descendant/child of Y.` (including React 18's `Text nodes` capitalisation), so
   instead of calling `process.exit`, so a long unexpected-warning list is not
   truncated on a piped stderr.
 - `scripts/check-react-warnings.test.mjs` pins detection and normalisation with
-  synthetic logs (duplicate key, nesting in both spellings, ANSI-prefixed
-  baseline, legacy URL, React 19 removals, DOM-property/aria warnings, missing
+  synthetic logs (duplicate key, nesting in both spellings, whitespace text
+  nodes with the hydration suffix, ANSI-prefixed baseline, legacy URL, React 19
+  removals, DOM-property/aria warnings, Vitest reporter lines, TAP lines, missing
   arguments) and runs as part of the root `npm test`.
 - Warnings that point into this repository are fixed, never allowlisted.
 - Clearing a warning never authorises upgrading a package outside the ranges in
@@ -207,6 +223,11 @@ Update every public statement of the React requirement:
 Wording: **React 18.3 or React 19** — state the peer range `^18.3.0 || ^19.0.0`
 rather than "18.3 and later", which would imply 20; never describe 19 as
 "experimental".
+
+Docs examples are typechecked under both majors (§5.2), so they must not import
+types that React 19 deprecates. `FormDemo` and the `form.mdx` snippet use
+`SyntheticEvent<HTMLFormElement>` instead of `FormEvent`, which `@types/react`
+19 marks as not existing.
 
 ### 5.5 Release
 
