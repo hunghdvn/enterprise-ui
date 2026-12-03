@@ -31,15 +31,24 @@ development.
 Run the same commands CI runs:
 
 ```bash
-npm test
+npm ci
+set -o pipefail                                  # a failed test must not look green through tee
+npm test 2>&1 | tee /tmp/react19-tests.log       # log feeds the React warning gate
 npm --workspaces run typecheck --if-present
 npm run docs:snippets
 npm run lint
 npm run format:check
 npm run build --workspace=@enterpriseui/components
+npm run check:dist-types
 npm run build --workspace=@enterpriseui/showcase
 npm run build --workspace=@enterpriseui/docs
+npm run check:react18 -- /tmp/react19-tests.log
 ```
+
+`check:react18` swaps `node_modules` to React 18.3, reruns the components and
+demo-shared suites plus typechecks and docs snippets, proves the React 19-built
+declarations under React 18 types, and restores React 19 with `npm ci`. Run it
+last.
 
 ## Code conventions
 

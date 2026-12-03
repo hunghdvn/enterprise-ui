@@ -1,7 +1,7 @@
 # AGENTS.md — enterprise-ui
 
 Monorepo npm workspaces: `packages/tokens` (pure CSS variables, tested with plain
-node) → `packages/components` (React 18 + TS strict component library, with
+node) → `packages/components` (React 18.3/19 + TS strict component library, with
 `@enterpriseui/tokens` as its only runtime dependency) → `apps/showcase` (Vite
 demo). Specs live in `docs/superpowers/specs/`,
 implementation plans in `docs/superpowers/plans/`. `.superpowers/` is gitignored
@@ -10,7 +10,7 @@ scratch (mockups, agent ledgers) — never commit it.
 ## Commands
 
 ```bash
-npm test                                   # full suite: licenses + tokens node test + all workspaces
+npm test                                   # full suite: licenses + tokens + warning-gate tests + all workspaces
 npm run test --workspace=@enterpriseui/components -- --run src/Table
                                            # focused vitest run (path = component folder)
 npm --workspaces run typecheck --if-present
@@ -21,9 +21,12 @@ npm run build --workspace=@enterpriseui/showcase
 npm run build --workspace=@enterpriseui/docs
 ```
 
-CI (`.github/workflows/ci.yml`, Node 24) runs in this order: `npm ci` → test →
-typecheck → docs:snippets → lint → format check → three builds. Mirror it
-before pushing.
+CI (`.github/workflows/ci.yml`, Node 24) runs in this order: `npm ci` → test
+(captured for the React warning gate) → typecheck → docs:snippets → lint →
+format check → components build → dist-declarations consumer check → showcase and
+docs builds → React 18 compatibility (`npm run check:react18`, which restores
+React 19 with `npm ci`). `release.yml` mirrors the same gates before publishing.
+Mirror it before pushing.
 
 ## Gotchas
 
