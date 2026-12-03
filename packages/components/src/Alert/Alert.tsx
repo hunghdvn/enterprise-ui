@@ -34,11 +34,12 @@ export function Alert({
   className = '',
   ...rest
 }: AlertProps) {
-  // `??` alone admits prototype keys ('constructor', …), which are not icons.
-  const ToneIcon = Object.prototype.hasOwnProperty.call(TONE_ICONS, tone)
-    ? TONE_ICONS[tone]
-    : InfoIcon;
-  const role = Object.prototype.hasOwnProperty.call(ROLES, tone) ? ROLES[tone] : 'status';
+  // Prototype keys ('constructor', …) are not entries in the tone maps; the icon
+  // and the role must fall back together so React never sees a function in
+  // `role`.
+  const hasTone = Object.prototype.hasOwnProperty.call(ROLES, tone);
+  const ToneIcon = hasTone ? TONE_ICONS[tone] : InfoIcon;
+  const role = hasTone ? ROLES[tone] : 'status';
 
   return (
     <div role={role} data-tone={tone} className={cx(styles.alert, className)} {...rest}>
