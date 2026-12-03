@@ -61,6 +61,21 @@ test('explicit error prop takes precedence over context', () => {
   expect(screen.queryByText('Lỗi context')).not.toBeInTheDocument();
 });
 
+test.each(['constructor', 'toString', 'hasOwnProperty'] as const)(
+  'does not treat a prototype key (%s) as a context error',
+  (name) => {
+    render(
+      <Form errors={{}}>
+        <Field label="Mã" name={name}>
+          <input aria-label="Mã" />
+        </Field>
+      </Form>,
+    );
+    expect(screen.getByLabelText('Mã')).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  },
+);
+
 test('merges existing aria-describedby and links label htmlFor to control id', () => {
   const { container } = render(
     <Form errors={{}}>
