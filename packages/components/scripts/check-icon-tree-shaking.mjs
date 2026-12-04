@@ -23,9 +23,9 @@ async function measure(exportName) {
     plugins: [react()],
     build: {
       write: false,
-      minify: 'esbuild',
+      minify: true,
       lib: { entry, formats: ['es'], fileName: () => 'out.js' },
-      rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
+      rolldownOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
       cssCodeSplit: false,
     },
   });

@@ -10,12 +10,13 @@ export default defineConfig({
       formats: ['es'],
       fileName: () => 'index.js',
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
       output: {
         assetFileNames: (assetInfo) => {
-          if (assetInfo.name?.endsWith('.css')) return 'style.css';
-          return assetInfo.name ?? '';
+          const name = assetInfo.names[0] ?? assetInfo.name ?? '';
+          if (name.endsWith('.css')) return 'style.css';
+          return name;
         },
       },
     },
