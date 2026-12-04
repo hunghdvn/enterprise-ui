@@ -49,7 +49,13 @@ export function RadioGroup({
   const errorId = useId();
   const generatedName = useId();
   const contextErrors = useContext(FormErrorsContext);
-  const resolvedError = error ?? (name !== undefined ? contextErrors[name] : undefined);
+  // `contextErrors[name]` also finds inherited members ('constructor', …), which
+  // React then refuses to render; only own keys are errors.
+  const resolvedError =
+    error ??
+    (name !== undefined && Object.prototype.hasOwnProperty.call(contextErrors, name)
+      ? contextErrors[name]
+      : undefined);
   // A truthy checked/defaultChecked anywhere in the tree means the caller is
   // choosing selections explicitly; seeding the group default as well can
   // select two radios, so the whole group default steps aside. Falsy values are

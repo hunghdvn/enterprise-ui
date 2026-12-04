@@ -20,7 +20,13 @@ export function Field({ label, error, hint, required, name, children }: FieldPro
   const hintId = useId();
   const controlId = useId();
   const contextErrors = useContext(FormErrorsContext);
-  const resolvedError = error ?? (name ? contextErrors[name] : undefined);
+  // `contextErrors[name]` also finds inherited members ('constructor', …), which
+  // React then refuses to render; only own keys are errors.
+  const resolvedError =
+    error ??
+    (name !== undefined && Object.prototype.hasOwnProperty.call(contextErrors, name)
+      ? contextErrors[name]
+      : undefined);
   const childProps = children.props as Record<string, unknown>;
   const existingDescribedBy = childProps['aria-describedby'] as string | undefined;
   const childId = (childProps.id as string | undefined) ?? controlId;

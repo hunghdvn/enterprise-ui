@@ -164,6 +164,21 @@ test('an explicit error wins over the Form map', () => {
   expect(screen.queryByText('Lỗi từ form')).not.toBeInTheDocument();
 });
 
+test.each(['constructor', 'toString', 'hasOwnProperty'] as const)(
+  'does not treat a prototype key (%s) as a context error',
+  (name) => {
+    render(
+      <Form errors={{}}>
+        <RadioGroup legend="Kênh" name={name}>
+          <Radio value="email">Email</Radio>
+        </RadioGroup>
+      </Form>,
+    );
+    expect(screen.getByRole('radiogroup')).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  },
+);
+
 test('required renders the marker and aria-required on the radiogroup', () => {
   render(
     <RadioGroup legend="Kênh" required>
