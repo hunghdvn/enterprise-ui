@@ -2,8 +2,11 @@ import type { ReactNode } from 'react';
 import { SvgIcon } from './SvgIcon';
 import type { IconComponentProps, IconName } from './types';
 
-// Icon geometry from Lucide 0.545.0 (ISC), including portions derived from
+// Icon geometry from Lucide 1.87.0 (ISC), including portions derived from
 // Feather (MIT). See THIRD_PARTY_NOTICES.md for the full license texts.
+//
+// `pocket` and `rail-symbol` were removed upstream; geometry is frozen at
+// 0.545.0 to keep the public IconName stable.
 
 const CheckPaths = <path d="M20 6 9 17l-5-5" />;
 
@@ -172,6 +175,8 @@ export function EditIcon(props: IconComponentProps) {
 
 const TrashPaths = (
   <>
+    <path d="M10 11v6" />
+    <path d="M14 11v6" />
     <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
     <path d="M3 6h18" />
     <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -292,7 +297,7 @@ export function AlertTriangleIcon(props: IconComponentProps) {
 const HelpCirclePaths = (
   <>
     <circle cx="12" cy="12" r="10" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
   </>
 );
@@ -304,7 +309,7 @@ export function HelpCircleIcon(props: IconComponentProps) {
 const CircleHelpPaths = (
   <>
     <circle cx="12" cy="12" r="10" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
   </>
 );
@@ -315,10 +320,10 @@ export function CircleHelpIcon(props: IconComponentProps) {
 
 const CalendarPaths = (
   <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M3 10h18" />
+    <path d="M8 2v3" />
+    <path d="M16 2v3" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18" />
   </>
 );
 
@@ -328,8 +333,8 @@ export function CalendarIcon(props: IconComponentProps) {
 
 const ClockPaths = (
   <>
-    <path d="M12 6v6l4 2" />
     <circle cx="12" cy="12" r="10" />
+    <path d="M12 6v6l4 2" />
   </>
 );
 
@@ -350,7 +355,7 @@ export function EyeIcon(props: IconComponentProps) {
 
 const EyeOffPaths = (
   <>
-    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
     <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
     <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
     <path d="m2 2 20 20" />
@@ -376,7 +381,7 @@ export function ExternalLinkIcon(props: IconComponentProps) {
 const InboxPaths = (
   <>
     <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" />
   </>
 );
 
@@ -637,9 +642,9 @@ export function PanelRightIcon(props: IconComponentProps) {
 const AppWindowPaths = (
   <>
     <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="M10 4v4" />
+    <path d="M14 4v4" />
+    <path d="M18 4v4" />
     <path d="M2 8h20" />
-    <path d="M6 4v4" />
   </>
 );
 
@@ -679,8 +684,8 @@ export function ShrinkIcon(props: IconComponentProps) {
 
 const FilePaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   </>
 );
 
@@ -690,8 +695,8 @@ export function FileIcon(props: IconComponentProps) {
 
 const FileTextPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M10 9H8" />
     <path d="M16 13H8" />
     <path d="M16 17H8" />
@@ -704,8 +709,8 @@ export function FileTextIcon(props: IconComponentProps) {
 
 const FilePlusPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M9 15h6" />
     <path d="M12 18v-6" />
   </>
@@ -717,8 +722,8 @@ export function FilePlusIcon(props: IconComponentProps) {
 
 const FileCheckPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m9 15 2 2 4-4" />
   </>
 );
@@ -789,8 +794,9 @@ export function PaperclipIcon(props: IconComponentProps) {
 
 const LinkPaths = (
   <>
-    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+    <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+    <path d="m9 15 6-6" />
   </>
 );
 
@@ -800,12 +806,12 @@ export function LinkIcon(props: IconComponentProps) {
 
 const UnlinkPaths = (
   <>
-    <path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71" />
-    <path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71" />
-    <line x1="8" x2="8" y1="2" y2="5" />
-    <line x1="2" x2="5" y1="8" y2="8" />
-    <line x1="16" x2="16" y1="19" y2="22" />
-    <line x1="19" x2="22" y1="16" y2="16" />
+    <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+    <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+    <path d="M17 20v2" />
+    <path d="M2 7h2" />
+    <path d="M20 17h2" />
+    <path d="M7 2v2" />
   </>
 );
 
@@ -816,8 +822,8 @@ export function UnlinkIcon(props: IconComponentProps) {
 const DatabasePaths = (
   <>
     <ellipse cx="12" cy="5" rx="9" ry="3" />
-    <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-    <path d="M3 12A9 3 0 0 0 21 12" />
+    <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+    <path d="M3 12a9 3 0 0 0 18 0" />
   </>
 );
 
@@ -840,10 +846,10 @@ export function ServerIcon(props: IconComponentProps) {
 
 const HardDrivePaths = (
   <>
-    <line x1="22" x2="2" y1="12" y2="12" />
-    <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
-    <line x1="6" x2="6.01" y1="16" y2="16" />
-    <line x1="10" x2="10.01" y1="16" y2="16" />
+    <path d="M10 16h.01" />
+    <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+    <path d="M21.946 12.013H2.054" />
+    <path d="M6 16h.01" />
   </>
 );
 
@@ -851,7 +857,7 @@ export function HardDriveIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{HardDrivePaths}</SvgIcon>;
 }
 
-const CloudPaths = <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />;
+const CloudPaths = <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />;
 
 export function CloudIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{CloudPaths}</SvgIcon>;
@@ -1099,10 +1105,10 @@ export function BriefcaseIcon(props: IconComponentProps) {
 
 const IdCardPaths = (
   <>
+    <path d="M13 19a4 4 0 0 0-8 0" />
     <path d="M16 10h2" />
     <path d="M16 14h2" />
-    <path d="M6.17 15a3 3 0 0 1 5.66 0" />
-    <circle cx="9" cy="11" r="2" />
+    <circle cx="9" cy="12" r="3" />
     <rect x="2" y="5" width="20" height="14" rx="2" />
   </>
 );
@@ -1144,9 +1150,9 @@ export function ShieldAlertIcon(props: IconComponentProps) {
 
 const KeyPaths = (
   <>
-    <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
-    <path d="m21 2-9.6 9.6" />
-    <circle cx="7.5" cy="15.5" r="5.5" />
+    <path d="m2 21 9.6-9.6" />
+    <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
+    <circle cx="15.5" cy="7.5" r="5.5" />
   </>
 );
 
@@ -1207,8 +1213,8 @@ export function MessageSquareIcon(props: IconComponentProps) {
 
 const SendPaths = (
   <>
-    <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
-    <path d="m21.854 2.147-10.94 10.939" />
+    <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+    <path d="M20.7 3.3 9.34 14.66" />
   </>
 );
 
@@ -1272,9 +1278,10 @@ export function MegaphoneIcon(props: IconComponentProps) {
 
 const ShoppingCartPaths = (
   <>
-    <circle cx="8" cy="21" r="1" />
-    <circle cx="19" cy="21" r="1" />
-    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+    <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+    <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+    <circle cx="18" cy="20" r="2" />
+    <circle cx="8" cy="20" r="2" />
   </>
 );
 
@@ -1298,6 +1305,7 @@ const CreditCardPaths = (
   <>
     <rect width="20" height="14" x="2" y="5" rx="2" />
     <line x1="2" x2="22" y1="10" y2="10" />
+    <path d="M6 14h2" />
   </>
 );
 
@@ -1307,8 +1315,8 @@ export function CreditCardIcon(props: IconComponentProps) {
 
 const DollarSignPaths = (
   <>
-    <line x1="12" x2="12" y1="2" y2="22" />
-    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    <path d="M12 3v18" />
+    <path d="M17 5H9.5a1 1 0 0 0 0 7h5a1 1 0 0 1 0 7H6" />
   </>
 );
 
@@ -1318,9 +1326,9 @@ export function DollarSignIcon(props: IconComponentProps) {
 
 const ReceiptPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-    <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
-    <path d="M12 17.5v-11" />
+    <path d="M12 17V7" />
+    <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
   </>
 );
 
@@ -1356,10 +1364,10 @@ export function PercentIcon(props: IconComponentProps) {
 
 const GiftPaths = (
   <>
-    <rect x="3" y="8" width="18" height="4" rx="1" />
-    <path d="M12 8v13" />
-    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
-    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+    <path d="M12 7v14" />
+    <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+    <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+    <rect x="3" y="7" width="18" height="4" rx="1" />
   </>
 );
 
@@ -1389,14 +1397,16 @@ export function TagIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{TagPaths}</SvgIcon>;
 }
 
-const BookmarkPaths = <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />;
+const BookmarkPaths = (
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+);
 
 export function BookmarkIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{BookmarkPaths}</SvgIcon>;
 }
 
 const StarPaths = (
-  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
 );
 
 export function StarIcon(props: IconComponentProps) {
@@ -1421,8 +1431,8 @@ export function FlagIcon(props: IconComponentProps) {
 
 const ThumbsUpPaths = (
   <>
+    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88" />
     <path d="M7 10v12" />
-    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
   </>
 );
 
@@ -1432,8 +1442,8 @@ export function ThumbsUpIcon(props: IconComponentProps) {
 
 const ThumbsDownPaths = (
   <>
+    <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88" />
     <path d="M17 14V2" />
-    <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
   </>
 );
 
@@ -1522,9 +1532,9 @@ export function VolumeIcon(props: IconComponentProps) {
 
 const VolumeXPaths = (
   <>
-    <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-    <line x1="22" x2="16" y1="9" y2="15" />
-    <line x1="16" x2="22" y1="9" y2="15" />
+    <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" />
+    <path d="m16.5 14.5 5-5" />
+    <path d="m16.5 9.5 5 5" />
   </>
 );
 
@@ -1610,7 +1620,7 @@ export function MonitorIcon(props: IconComponentProps) {
 
 const SmartphonePaths = (
   <>
-    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+    <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
     <path d="M12 18h.01" />
   </>
 );
@@ -1699,7 +1709,7 @@ export function MapIcon(props: IconComponentProps) {
 }
 
 const ZapPaths = (
-  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
 );
 
 export function ZapIcon(props: IconComponentProps) {
@@ -1766,10 +1776,9 @@ export function CodeIcon(props: IconComponentProps) {
 
 const GitBranchPaths = (
   <>
-    <line x1="6" x2="6" y1="3" y2="15" />
+    <path d="M15 6a9 9 0 0 0-9 9V3" />
     <circle cx="18" cy="6" r="3" />
     <circle cx="6" cy="18" r="3" />
-    <path d="M18 9a9 9 0 0 1-9 9" />
   </>
 );
 
@@ -2036,11 +2045,11 @@ export function ALargeSmallIcon(props: IconComponentProps) {
 
 const AccessibilityPaths = (
   <>
-    <circle cx="16" cy="4" r="1" />
-    <path d="m18 19 1-7-6 1" />
-    <path d="m5 8 3-3 5.5 3-2.36 3.5" />
-    <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
     <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+    <path d="M18 19v-5.78a1 1 0 0 0-1.196-.98L13 13" />
+    <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+    <path d="m5 8 2.527-2.527a1 1 0 0 1 1.091-.215l4.802 2a.5.5 0 0 1 .215.753L11.14 11.5" />
+    <circle cx="16" cy="4" r="1" fill="currentColor" />
   </>
 );
 
@@ -2416,8 +2425,8 @@ export function AlignVerticalSpaceBetweenIcon(props: IconComponentProps) {
 
 const AmpersandPaths = (
   <>
-    <path d="M17.5 12c0 4.4-3.6 8-8 8A4.5 4.5 0 0 1 5 15.5c0-6 8-4 8-8.5a3 3 0 1 0-6 0c0 3 2.5 8.5 12 13" />
     <path d="M16 12h3" />
+    <path d="M17.5 12a8 8 0 0 1-8 8A4.5 4.5 0 0 1 5 15.5c0-6 8-4 8-8.5a3 3 0 1 0-6 0c0 3 2.5 8.5 12 13" />
   </>
 );
 
@@ -2438,9 +2447,10 @@ export function AmpersandsIcon(props: IconComponentProps) {
 
 const AnchorPaths = (
   <>
-    <path d="M12 22V8" />
-    <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
-    <circle cx="12" cy="5" r="3" />
+    <path d="M12 6v16" />
+    <path d="m19 13 2-1a9 9 0 0 1-18 0l2 1" />
+    <path d="M9 11h6" />
+    <circle cx="12" cy="4" r="2" />
   </>
 );
 
@@ -2494,11 +2504,11 @@ export function AppWindowMacIcon(props: IconComponentProps) {
 
 const ArchiveRestorePaths = (
   <>
-    <rect width="20" height="5" x="2" y="3" rx="1" />
-    <path d="M4 8v11a2 2 0 0 0 2 2h2" />
+    <path d="M12 13v8" />
     <path d="M20 8v11a2 2 0 0 1-2 2h-2" />
-    <path d="m9 15 3-3 3 3" />
-    <path d="M12 12v9" />
+    <path d="M4 8v11a2 2 0 0 0 2 2h2" />
+    <path d="m9 16 3-3 3 3" />
+    <rect x="2" y="3" width="20" height="5" rx="1" />
   </>
 );
 
@@ -2520,7 +2530,7 @@ export function ArchiveXIcon(props: IconComponentProps) {
 }
 
 const ArrowBigDownPaths = (
-  <path d="M15 11a1 1 0 0 0 1 1h2.939a1 1 0 0 1 .75 1.811l-6.835 6.836a1.207 1.207 0 0 1-1.707 0L4.31 13.81a1 1 0 0 1 .75-1.811H8a1 1 0 0 0 1-1V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1z" />
+  <path d="M9 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6a1 1 0 0 0 1 1h3.293a.707.707 0 0 1 .5 1.207l-7.086 7.086a1 1 0 0 1-1.414 0l-7.086-7.086a.707.707 0 0 1 .5-1.207H8a1 1 0 0 0 1-1z" />
 );
 
 export function ArrowBigDownIcon(props: IconComponentProps) {
@@ -2529,7 +2539,7 @@ export function ArrowBigDownIcon(props: IconComponentProps) {
 
 const ArrowBigDownDashPaths = (
   <>
-    <path d="M15 11a1 1 0 0 0 1 1h2.939a1 1 0 0 1 .75 1.811l-6.835 6.836a1.207 1.207 0 0 1-1.707 0L4.31 13.81a1 1 0 0 1 .75-1.811H8a1 1 0 0 0 1-1V9a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1z" />
+    <path d="M14 8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1h3.293a.707.707 0 0 1 .5 1.207l-6.939 6.939a1.207 1.207 0 0 1-1.708 0l-6.94-6.94a.707.707 0 0 1 .5-1.206H8a1 1 0 0 0 1-1V9a1 1 0 0 1 1-1z" />
     <path d="M9 4h6" />
   </>
 );
@@ -2539,7 +2549,7 @@ export function ArrowBigDownDashIcon(props: IconComponentProps) {
 }
 
 const ArrowBigLeftPaths = (
-  <path d="M13 9a1 1 0 0 1-1-1V5.061a1 1 0 0 0-1.811-.75l-6.835 6.836a1.207 1.207 0 0 0 0 1.707l6.835 6.835a1 1 0 0 0 1.811-.75V16a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
+  <path d="M10.793 19.793a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-6a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707z" />
 );
 
 export function ArrowBigLeftIcon(props: IconComponentProps) {
@@ -2548,7 +2558,7 @@ export function ArrowBigLeftIcon(props: IconComponentProps) {
 
 const ArrowBigLeftDashPaths = (
   <>
-    <path d="M13 9a1 1 0 0 1-1-1V5.061a1 1 0 0 0-1.811-.75l-6.835 6.836a1.207 1.207 0 0 0 0 1.707l6.835 6.835a1 1 0 0 0 1.811-.75V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
+    <path d="M13 9a1 1 0 0 1-1-1V4.707a.707.707 0 0 0-1.207-.5l-6.94 6.94a1.207 1.207 0 0 0 0 1.707l6.94 6.94a.707.707 0 0 0 1.207-.5V16a1 1 0 0 1 1-1h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z" />
     <path d="M20 9v6" />
   </>
 );
@@ -2558,7 +2568,7 @@ export function ArrowBigLeftDashIcon(props: IconComponentProps) {
 }
 
 const ArrowBigRightPaths = (
-  <path d="M11 9a1 1 0 0 0 1-1V5.061a1 1 0 0 1 1.811-.75l6.836 6.836a1.207 1.207 0 0 1 0 1.707l-6.836 6.835a1 1 0 0 1-1.811-.75V16a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z" />
+  <path d="M13.207 19.793a.707.707 0 0 1-1.207-.5V16a1 1 0 0 0-1-1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h6a1 1 0 0 0 1-1V4.707a.707.707 0 0 1 1.207-.5l6.94 6.94a1.207 1.207 0 0 1 0 1.707z" />
 );
 
 export function ArrowBigRightIcon(props: IconComponentProps) {
@@ -2567,7 +2577,7 @@ export function ArrowBigRightIcon(props: IconComponentProps) {
 
 const ArrowBigRightDashPaths = (
   <>
-    <path d="M11 9a1 1 0 0 0 1-1V5.061a1 1 0 0 1 1.811-.75l6.836 6.836a1.207 1.207 0 0 1 0 1.707l-6.836 6.835a1 1 0 0 1-1.811-.75V16a1 1 0 0 0-1-1H9a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z" />
+    <path d="M11 9a1 1 0 0 0 1-1V4.707a.707.707 0 0 1 1.207-.5l6.94 6.94a1.207 1.207 0 0 1 0 1.707l-6.94 6.94a.707.707 0 0 1-1.207-.5V16a1 1 0 0 0-1-1H9a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z" />
     <path d="M4 9v6" />
   </>
 );
@@ -2577,7 +2587,7 @@ export function ArrowBigRightDashIcon(props: IconComponentProps) {
 }
 
 const ArrowBigUpPaths = (
-  <path d="M9 13a1 1 0 0 0-1-1H5.061a1 1 0 0 1-.75-1.811l6.836-6.835a1.207 1.207 0 0 1 1.707 0l6.835 6.835a1 1 0 0 1-.75 1.811H16a1 1 0 0 0-1 1v6a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" />
+  <path d="M9 19a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-7.086-7.086a1 1 0 0 0-1.414 0l-7.086 7.086a.707.707 0 0 0 .5 1.207H8a1 1 0 0 1 1 1z" />
 );
 
 export function ArrowBigUpIcon(props: IconComponentProps) {
@@ -2586,7 +2596,7 @@ export function ArrowBigUpIcon(props: IconComponentProps) {
 
 const ArrowBigUpDashPaths = (
   <>
-    <path d="M9 13a1 1 0 0 0-1-1H5.061a1 1 0 0 1-.75-1.811l6.836-6.835a1.207 1.207 0 0 1 1.707 0l6.835 6.835a1 1 0 0 1-.75 1.811H16a1 1 0 0 0-1 1v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" />
+    <path d="M14 16a1 1 0 0 0 1-1v-2a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-6.939-6.939a1.207 1.207 0 0 0-1.708 0l-6.94 6.94a.707.707 0 0 0 .5 1.206H8a1 1 0 0 1 1 1v2a1 1 0 0 0 1 1z" />
     <path d="M9 20h6" />
   </>
 );
@@ -2634,9 +2644,9 @@ export function ArrowDownLeftIcon(props: IconComponentProps) {
 
 const ArrowDownLeftSquarePaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="m16 8-8 8" />
-    <path d="M16 16H8V8" />
+    <path d="M15 15H9l6-6" />
+    <path d="M9 15V9" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -2646,9 +2656,9 @@ export function ArrowDownLeftSquareIcon(props: IconComponentProps) {
 
 const SquareArrowDownLeftPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="m16 8-8 8" />
-    <path d="M16 16H8V8" />
+    <path d="M15 15H9l6-6" />
+    <path d="M9 15V9" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -2683,9 +2693,9 @@ export function ArrowDownRightIcon(props: IconComponentProps) {
 
 const ArrowDownRightSquarePaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="m8 8 8 8" />
-    <path d="M16 8v8H8" />
+    <path d="M15 15 9 9" />
+    <path d="M9 15h6V9" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -2695,9 +2705,9 @@ export function ArrowDownRightSquareIcon(props: IconComponentProps) {
 
 const SquareArrowDownRightPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="m8 8 8 8" />
-    <path d="M16 8v8H8" />
+    <path d="M15 15 9 9" />
+    <path d="M9 15h6V9" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -3000,9 +3010,9 @@ export function ArrowsUpFromLineIcon(props: IconComponentProps) {
 
 const AsteriskPaths = (
   <>
-    <path d="M12 6v12" />
-    <path d="M17.196 9 6.804 15" />
-    <path d="m6.804 9 10.392 6" />
+    <path d="M12 5v14" />
+    <path d="m18.065 8.496-12.125 7" />
+    <path d="m5.94 8.504 12.125 7" />
   </>
 );
 
@@ -3024,7 +3034,7 @@ export function Axis3dIcon(props: IconComponentProps) {
 }
 
 const BadgePaths = (
-  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
 );
 
 export function BadgeIcon(props: IconComponentProps) {
@@ -3033,7 +3043,7 @@ export function BadgeIcon(props: IconComponentProps) {
 
 const BadgeAlertPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <line x1="12" x2="12" y1="8" y2="12" />
     <line x1="12" x2="12.01" y1="16" y2="16" />
   </>
@@ -3045,7 +3055,7 @@ export function BadgeAlertIcon(props: IconComponentProps) {
 
 const BadgeCentPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M12 7v10" />
     <path d="M15.4 10a4 4 0 1 0 0 4" />
   </>
@@ -3057,8 +3067,8 @@ export function BadgeCentIcon(props: IconComponentProps) {
 
 const BadgeCheckPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-    <path d="m9 12 2 2 4-4" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+    <path d="m16 9-5.5 5.5L8 12" />
   </>
 );
 
@@ -3068,7 +3078,7 @@ export function BadgeCheckIcon(props: IconComponentProps) {
 
 const BadgeDollarSignPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
     <path d="M12 18V6" />
   </>
@@ -3080,7 +3090,7 @@ export function BadgeDollarSignIcon(props: IconComponentProps) {
 
 const BadgeEuroPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M7 12h5" />
     <path d="M15 9.4a4 4 0 1 0 0 5.2" />
   </>
@@ -3092,7 +3102,7 @@ export function BadgeEuroIcon(props: IconComponentProps) {
 
 const BadgeIndianRupeePaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M8 8h8" />
     <path d="M8 12h8" />
     <path d="m13 17-5-1h1a4 4 0 0 0 0-8" />
@@ -3105,7 +3115,7 @@ export function BadgeIndianRupeeIcon(props: IconComponentProps) {
 
 const BadgeInfoPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <line x1="12" x2="12" y1="16" y2="12" />
     <line x1="12" x2="12.01" y1="8" y2="8" />
   </>
@@ -3117,7 +3127,7 @@ export function BadgeInfoIcon(props: IconComponentProps) {
 
 const BadgeJapaneseYenPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="m9 8 3 3v7" />
     <path d="m12 11 3-3" />
     <path d="M9 12h6" />
@@ -3131,7 +3141,7 @@ export function BadgeJapaneseYenIcon(props: IconComponentProps) {
 
 const BadgeMinusPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <line x1="8" x2="16" y1="12" y2="12" />
   </>
 );
@@ -3142,7 +3152,7 @@ export function BadgeMinusIcon(props: IconComponentProps) {
 
 const BadgePercentPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="m15 9-6 6" />
     <path d="M9 9h.01" />
     <path d="M15 15h.01" />
@@ -3155,7 +3165,7 @@ export function BadgePercentIcon(props: IconComponentProps) {
 
 const BadgePlusPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <line x1="12" x2="12" y1="8" y2="16" />
     <line x1="8" x2="16" y1="12" y2="12" />
   </>
@@ -3167,7 +3177,7 @@ export function BadgePlusIcon(props: IconComponentProps) {
 
 const BadgePoundSterlingPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M8 12h4" />
     <path d="M10 16V9.5a2.5 2.5 0 0 1 5 0" />
     <path d="M8 16h7" />
@@ -3180,9 +3190,9 @@ export function BadgePoundSterlingIcon(props: IconComponentProps) {
 
 const BadgeQuestionMarkPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-    <line x1="12" x2="12.01" y1="17" y2="17" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+    <path d="M12 17h.01" />
   </>
 );
 
@@ -3192,7 +3202,7 @@ export function BadgeQuestionMarkIcon(props: IconComponentProps) {
 
 const BadgeRussianRublePaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M9 16h5" />
     <path d="M9 12h5a2 2 0 1 0 0-4h-3v9" />
   </>
@@ -3204,7 +3214,7 @@ export function BadgeRussianRubleIcon(props: IconComponentProps) {
 
 const BadgeSwissFrancPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <path d="M11 17V8h4" />
     <path d="M11 12h3" />
     <path d="M9 16h4" />
@@ -3229,7 +3239,7 @@ export function BadgeTurkishLiraIcon(props: IconComponentProps) {
 
 const BadgeXPaths = (
   <>
-    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
     <line x1="15" x2="9" y1="9" y2="15" />
     <line x1="9" x2="15" y1="9" y2="15" />
   </>
@@ -3241,8 +3251,8 @@ export function BadgeXIcon(props: IconComponentProps) {
 
 const BanPaths = (
   <>
-    <path d="M4.929 4.929 19.07 19.071" />
     <circle cx="12" cy="12" r="10" />
+    <path d="M4.929 4.929 19.07 19.071" />
   </>
 );
 
@@ -3335,7 +3345,7 @@ export function BaselineIcon(props: IconComponentProps) {
 
 const BatteryPaths = (
   <>
-    <path d="M 22 14 L 22 10" />
+    <path d="M22 14v-4" />
     <rect x="2" y="6" width="16" height="12" rx="2" />
   </>
 );
@@ -3398,8 +3408,8 @@ export function BatteryPlusIcon(props: IconComponentProps) {
 
 const BatteryWarningPaths = (
   <>
-    <path d="M10 17h.01" />
-    <path d="M10 7v6" />
+    <path d="M10 16h.01" />
+    <path d="M10 8v4" />
     <path d="M14 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2" />
     <path d="M22 14v-4" />
     <path d="M6 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2" />
@@ -3413,8 +3423,8 @@ export function BatteryWarningIcon(props: IconComponentProps) {
 const BellDotPaths = (
   <>
     <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-    <path d="M13.916 2.314A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.74 7.327A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673 9 9 0 0 1-.585-.665" />
-    <circle cx="18" cy="8" r="3" />
+    <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348" />
+    <circle cx="18" cy="5" r="3" />
   </>
 );
 
@@ -3561,8 +3571,8 @@ export function BitcoinIcon(props: IconComponentProps) {
 
 const BlendPaths = (
   <>
-    <circle cx="9" cy="9" r="7" />
-    <circle cx="15" cy="15" r="7" />
+    <circle cx="15" cy="9" r="7" />
+    <circle cx="9" cy="15" r="7" />
   </>
 );
 
@@ -3619,7 +3629,7 @@ export function BluetoothSearchingIcon(props: IconComponentProps) {
 
 const BoltPaths = (
   <>
-    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16" />
     <circle cx="12" cy="12" r="4" />
   </>
 );
@@ -3752,11 +3762,11 @@ export function BookImageIcon(props: IconComponentProps) {
 
 const BookKeyPaths = (
   <>
-    <path d="m19 3 1 1" />
-    <path d="m20 2-4.5 4.5" />
-    <path d="M20 7.898V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2h7.844" />
-    <circle cx="14" cy="8" r="2" />
+    <path d="M13 2H6.5A2.5 2.5 0 0 0 4 4.5v15" />
+    <path d="M17 2v6" />
+    <path d="M17 4h2" />
+    <path d="M20 15.2V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+    <circle cx="17" cy="10" r="2" />
   </>
 );
 
@@ -3779,7 +3789,7 @@ export function BookLockIcon(props: IconComponentProps) {
 
 const BookMarkedPaths = (
   <>
-    <path d="M10 2v8l3-3 3 3V2" />
+    <path d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2" />
     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
   </>
 );
@@ -3801,8 +3811,8 @@ export function BookMinusIcon(props: IconComponentProps) {
 
 const BookOpenPaths = (
   <>
-    <path d="M12 7v14" />
-    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    <path d="M12 5v16" />
+    <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
   </>
 );
 
@@ -3812,9 +3822,9 @@ export function BookOpenIcon(props: IconComponentProps) {
 
 const BookOpenCheckPaths = (
   <>
-    <path d="M12 21V7" />
+    <path d="M12 5v16" />
     <path d="m16 12 2 2 4-4" />
-    <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3" />
+    <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
   </>
 );
 
@@ -3824,12 +3834,12 @@ export function BookOpenCheckIcon(props: IconComponentProps) {
 
 const BookOpenTextPaths = (
   <>
-    <path d="M12 7v14" />
-    <path d="M16 12h2" />
-    <path d="M16 8h2" />
-    <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
-    <path d="M6 12h2" />
-    <path d="M6 8h2" />
+    <path d="M12 5v16" />
+    <path d="M16 13h2" />
+    <path d="M16 9h2" />
+    <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+    <path d="M6 13h2" />
+    <path d="M6 9h2" />
   </>
 );
 
@@ -3900,9 +3910,9 @@ export function BookUserIcon(props: IconComponentProps) {
 
 const BookXPaths = (
   <>
-    <path d="m14.5 7-5 5" />
+    <path d="m14.5 7.5-5 5" />
     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-    <path d="m9.5 7 5 5" />
+    <path d="m9.5 7.5 5 5" />
   </>
 );
 
@@ -3912,7 +3922,7 @@ export function BookXIcon(props: IconComponentProps) {
 
 const BookmarkCheckPaths = (
   <>
-    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+    <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
     <path d="m9 10 2 2 4-4" />
   </>
 );
@@ -3923,8 +3933,8 @@ export function BookmarkCheckIcon(props: IconComponentProps) {
 
 const BookmarkMinusPaths = (
   <>
-    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-    <line x1="15" x2="9" y1="10" y2="10" />
+    <path d="M15 10H9" />
+    <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
   </>
 );
 
@@ -3934,9 +3944,9 @@ export function BookmarkMinusIcon(props: IconComponentProps) {
 
 const BookmarkPlusPaths = (
   <>
-    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-    <line x1="12" x2="12" y1="7" y2="13" />
-    <line x1="15" x2="9" y1="10" y2="10" />
+    <path d="M12 7v6" />
+    <path d="M15 10H9" />
+    <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
   </>
 );
 
@@ -3946,8 +3956,8 @@ export function BookmarkPlusIcon(props: IconComponentProps) {
 
 const BookmarkXPaths = (
   <>
-    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
     <path d="m14.5 7.5-5 5" />
+    <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
     <path d="m9.5 7.5 5 5" />
   </>
 );
@@ -4016,15 +4026,15 @@ export function BoxIcon(props: IconComponentProps) {
 
 const BoxesPaths = (
   <>
-    <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" />
+    <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />
     <path d="m7 16.5-4.74-2.85" />
     <path d="m7 16.5 5-3" />
     <path d="M7 16.5v5.17" />
-    <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" />
+    <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />
     <path d="m17 16.5-5-3" />
     <path d="m17 16.5 4.74-2.85" />
     <path d="M17 16.5v5.17" />
-    <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" />
+    <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />
     <path d="M12 8 7.26 5.15" />
     <path d="m12 8 4.74-2.85" />
     <path d="M12 13.5V8" />
@@ -4061,12 +4071,12 @@ const BrainPaths = (
   <>
     <path d="M12 18V5" />
     <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
-    <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
-    <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
-    <path d="M18 18a4 4 0 0 0 2-7.464" />
-    <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
-    <path d="M6 18a4 4 0 0 1-2-7.464" />
-    <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" />
+    <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" />
+    <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" />
+    <path d="M18 18a4 4 0 0 0 2-7.465" />
+    <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" />
+    <path d="M6 18a4 4 0 0 1-2-7.465" />
+    <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
   </>
 );
 
@@ -4076,19 +4086,18 @@ export function BrainIcon(props: IconComponentProps) {
 
 const BrainCircuitPaths = (
   <>
-    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
-    <path d="M9 13a4.5 4.5 0 0 0 3-4" />
-    <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
-    <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
-    <path d="M6 18a4 4 0 0 1-1.967-.516" />
     <path d="M12 13h4" />
     <path d="M12 18h6a2 2 0 0 1 2 2v1" />
     <path d="M12 8h8" />
+    <path d="M12 9a4.17 4.17 0 0 1-3 4" />
     <path d="M16 8V5a2 2 0 0 1 2-2" />
-    <circle cx="16" cy="13" r=".5" />
-    <circle cx="18" cy="3" r=".5" />
-    <circle cx="20" cy="21" r=".5" />
-    <circle cx="20" cy="8" r=".5" />
+    <path d="M6 18a4 4 0 0 1-2-7.465" />
+    <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />
+    <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" />
+    <circle cx="16" cy="13" r=".5" fill="currentColor" />
+    <circle cx="18" cy="3" r=".5" fill="currentColor" />
+    <circle cx="20" cy="21" r=".5" fill="currentColor" />
+    <circle cx="20" cy="8" r=".5" fill="currentColor" />
   </>
 );
 
@@ -4101,15 +4110,15 @@ const BrainCogPaths = (
     <path d="m10.852 14.772-.383.923" />
     <path d="m10.852 9.228-.383-.923" />
     <path d="m13.148 14.772.382.924" />
-    <path d="m13.531 8.305-.383.923" />
+    <path d="m13.53 8.305-.382.923" />
     <path d="m14.772 10.852.923-.383" />
     <path d="m14.772 13.148.923.383" />
-    <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 0 0-5.63-1.446 3 3 0 0 0-.368 1.571 4 4 0 0 0-2.525 5.771" />
-    <path d="M17.998 5.125a4 4 0 0 1 2.525 5.771" />
-    <path d="M19.505 10.294a4 4 0 0 1-1.5 7.706" />
-    <path d="M4.032 17.483A4 4 0 0 0 11.464 20c.18-.311.892-.311 1.072 0a4 4 0 0 0 7.432-2.516" />
-    <path d="M4.5 10.291A4 4 0 0 0 6 18" />
-    <path d="M6.002 5.125a3 3 0 0 0 .4 1.375" />
+    <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+    <path d="M18 18a4 4 0 0 0 2-7.464" />
+    <path d="M4.033 17.483A4 4 0 0 0 11.46 20c.184-.31.896-.31 1.076 0a4 4 0 0 0 7.43-2.517" />
+    <path d="M6 18a4 4 0 0 1-2-7.464" />
+    <path d="M6.002 5.125a4 4 0 0 0-2.525 5.77" />
+    <path d="M6.293 6.294a3 3 0 0 1-.287-1.098l-.004-.07a3 3 0 0 1 5.968-.543c.05.02.057.01.059 0a3 3 0 0 1 5.968.542l-.004.071a3 3 0 0 1-.287 1.098" />
     <path d="m9.228 10.852-.923-.383" />
     <path d="m9.228 13.148-.923.383" />
     <circle cx="12" cy="12" r="3" />
@@ -4226,8 +4235,8 @@ export function BrushIcon(props: IconComponentProps) {
 const BrushCleaningPaths = (
   <>
     <path d="m16 22-1-4" />
-    <path d="M19 13.99a1 1 0 0 0 1-1V12a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v.99a1 1 0 0 0 1 1" />
-    <path d="M5 14h14l1.973 6.767A1 1 0 0 1 20 22H4a1 1 0 0 1-.973-1.233z" />
+    <path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1" />
+    <path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z" />
     <path d="m8 22 1-4" />
   </>
 );
@@ -4293,12 +4302,12 @@ export function CalculatorIcon(props: IconComponentProps) {
 
 const CalendarArrowDownPaths = (
   <>
-    <path d="m14 18 4 4 4-4" />
-    <path d="M16 2v4" />
-    <path d="M18 14v8" />
-    <path d="M21 11.354V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.343" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="m15 18 3 3v-6" />
+    <path d="M16 2v3" />
+    <path d="m18 21 3-3" />
+    <path d="M21 12.343V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.37" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4308,12 +4317,12 @@ export function CalendarArrowDownIcon(props: IconComponentProps) {
 
 const CalendarArrowUpPaths = (
   <>
-    <path d="m14 18 4-4 4 4" />
-    <path d="M16 2v4" />
-    <path d="M18 22v-8" />
-    <path d="M21 11.343V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="m15 18 3-3 3 3" />
+    <path d="M16 2v3" />
+    <path d="M18 21v-6" />
+    <path d="M21 12.343V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4323,11 +4332,11 @@ export function CalendarArrowUpIcon(props: IconComponentProps) {
 
 const CalendarCheckPaths = (
   <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M3 10h18" />
-    <path d="m9 16 2 2 4-4" />
+    <path d="M8 2v3" />
+    <path d="M16 2v3" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18" />
+    <path d="m9 15 2 2 4-4" />
   </>
 );
 
@@ -4337,12 +4346,12 @@ export function CalendarCheckIcon(props: IconComponentProps) {
 
 const CalendarClockPaths = (
   <>
-    <path d="M16 14v2.2l1.6 1" />
-    <path d="M16 2v4" />
-    <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
-    <path d="M3 10h5" />
-    <path d="M8 2v4" />
-    <circle cx="16" cy="16" r="6" />
+    <path d="M16 2v3" />
+    <path d="M17 15.5v1.7l1 .625" />
+    <path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" />
+    <path d="M3 9h9.873" />
+    <path d="M8 2v3" />
+    <circle cx="17" cy="17" r="5" />
   </>
 );
 
@@ -4354,16 +4363,16 @@ const CalendarCogPaths = (
   <>
     <path d="m15.228 16.852-.923-.383" />
     <path d="m15.228 19.148-.923.383" />
-    <path d="M16 2v4" />
+    <path d="M16 2v3" />
     <path d="m16.47 14.305.382.923" />
     <path d="m16.852 20.772-.383.924" />
     <path d="m19.148 15.228.383-.923" />
     <path d="m19.53 21.696-.382-.924" />
-    <path d="m20.772 16.852.924-.383" />
-    <path d="m20.772 19.148.924.383" />
-    <path d="M21 10.592V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="m20.773 16.852.924-.383" />
+    <path d="m20.773 19.148.924.383" />
+    <path d="M21 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5.5" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
     <circle cx="18" cy="18" r="3" />
   </>
 );
@@ -4374,16 +4383,16 @@ export function CalendarCogIcon(props: IconComponentProps) {
 
 const CalendarDaysPaths = (
   <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M3 10h18" />
-    <path d="M8 14h.01" />
-    <path d="M12 14h.01" />
-    <path d="M16 14h.01" />
-    <path d="M8 18h.01" />
-    <path d="M12 18h.01" />
-    <path d="M16 18h.01" />
+    <path d="M8 2v3" />
+    <path d="M16 2v3" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18" />
+    <path d="M8 13h.01" />
+    <path d="M12 13h.01" />
+    <path d="M16 13h.01" />
+    <path d="M8 17h.01" />
+    <path d="M12 17h.01" />
+    <path d="M16 17h.01" />
   </>
 );
 
@@ -4393,11 +4402,10 @@ export function CalendarDaysIcon(props: IconComponentProps) {
 
 const CalendarFoldPaths = (
   <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <path d="M21 17V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11Z" />
-    <path d="M3 10h18" />
-    <path d="M15 22v-4a2 2 0 0 1 2-2h4" />
+    <path d="M16 2v3" />
+    <path d="M21 15V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10v-5a1 1 0 0 1 1-1za2.4 2.4 0 0 1-.706 1.706l-3.588 3.588A2.4 2.4 0 0 1 15 21" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4407,11 +4415,11 @@ export function CalendarFoldIcon(props: IconComponentProps) {
 
 const CalendarHeartPaths = (
   <>
-    <path d="M12.127 22H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" />
-    <path d="M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
-    <path d="M16 2v4" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" />
+    <path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
+    <path d="M16 2v3" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4421,11 +4429,11 @@ export function CalendarHeartIcon(props: IconComponentProps) {
 
 const CalendarMinusPaths = (
   <>
-    <path d="M16 19h6" />
-    <path d="M16 2v4" />
-    <path d="M21 15V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="M16 18h6" />
+    <path d="M16 2v3" />
+    <path d="M21 14V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4435,12 +4443,12 @@ export function CalendarMinusIcon(props: IconComponentProps) {
 
 const CalendarOffPaths = (
   <>
-    <path d="M4.2 4.2A2 2 0 0 0 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.82-1.18" />
-    <path d="M21 15.5V6a2 2 0 0 0-2-2H9.5" />
-    <path d="M16 2v4" />
-    <path d="M3 10h7" />
-    <path d="M21 10h-5.5" />
+    <path d="M16 2v3" />
     <path d="m2 2 20 20" />
+    <path d="M21 9h-5.5" />
+    <path d="M3 9h6" />
+    <path d="M3.586 3.586A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 1.414-.586" />
+    <path d="M8.656 3H19a2 2 0 0 1 2 2v10.344" />
   </>
 );
 
@@ -4450,12 +4458,12 @@ export function CalendarOffIcon(props: IconComponentProps) {
 
 const CalendarPlusPaths = (
   <>
-    <path d="M16 19h6" />
-    <path d="M16 2v4" />
-    <path d="M19 16v6" />
-    <path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
+    <path d="M16 18h6" />
+    <path d="M16 2v3" />
+    <path d="M19 15v6" />
+    <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4465,14 +4473,14 @@ export function CalendarPlusIcon(props: IconComponentProps) {
 
 const CalendarRangePaths = (
   <>
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M16 2v4" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
-    <path d="M17 14h-6" />
-    <path d="M13 18H7" />
-    <path d="M7 14h.01" />
-    <path d="M17 18h.01" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M16 2v3" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
+    <path d="M17 13h-6" />
+    <path d="M13 17H7" />
+    <path d="M7 13h.01" />
+    <path d="M17 17h.01" />
   </>
 );
 
@@ -4482,12 +4490,12 @@ export function CalendarRangeIcon(props: IconComponentProps) {
 
 const CalendarSearchPaths = (
   <>
-    <path d="M16 2v4" />
-    <path d="M21 11.75V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.25" />
-    <path d="m22 22-1.875-1.875" />
-    <path d="M3 10h18" />
-    <path d="M8 2v4" />
-    <circle cx="18" cy="18" r="3" />
+    <path d="M16 2v3" />
+    <path d="M21 10.69V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.25" />
+    <path d="m22 21-1.875-1.875" />
+    <path d="M3 9h18" />
+    <path d="M8 2v3" />
+    <circle cx="18" cy="17" r="3" />
   </>
 );
 
@@ -4499,12 +4507,12 @@ const CalendarSyncPaths = (
   <>
     <path d="M11 10v4h4" />
     <path d="m11 14 1.535-1.605a5 5 0 0 1 8 1.5" />
-    <path d="M16 2v4" />
+    <path d="M16 2v3" />
     <path d="m21 18-1.535 1.605a5 5 0 0 1-8-1.5" />
     <path d="M21 22v-4h-4" />
-    <path d="M21 8.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.3" />
-    <path d="M3 10h4" />
-    <path d="M8 2v4" />
+    <path d="M21 8.517V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.517" />
+    <path d="M3 9h4" />
+    <path d="M8 2v3" />
   </>
 );
 
@@ -4514,12 +4522,12 @@ export function CalendarSyncIcon(props: IconComponentProps) {
 
 const CalendarXPaths = (
   <>
-    <path d="M8 2v4" />
-    <path d="M16 2v4" />
-    <rect width="18" height="18" x="3" y="4" rx="2" />
-    <path d="M3 10h18" />
-    <path d="m14 14-4 4" />
-    <path d="m10 14 4 4" />
+    <path d="M8 2v3" />
+    <path d="M16 2v3" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M3 9h18" />
+    <path d="m14 13-4 4" />
+    <path d="m10 13 4 4" />
   </>
 );
 
@@ -4543,7 +4551,7 @@ export function CameraOffIcon(props: IconComponentProps) {
 const CaptionsPaths = (
   <>
     <rect width="18" height="14" x="3" y="5" rx="2" ry="2" />
-    <path d="M7 15h4M15 15h2M7 11h2M13 11h4" />
+    <path d="M7 15h4m4 0h2M7 11h2m4 0h4" />
   </>
 );
 
@@ -4571,7 +4579,7 @@ const CardSimPaths = (
     <path d="M12 14v4" />
     <path d="M14.172 2a2 2 0 0 1 1.414.586l3.828 3.828A2 2 0 0 1 20 7.828V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
     <path d="M8 14h8" />
-    <rect x="8" y="10" width="8" height="8" rx="1" />
+    <rect x="8" y="10" width="8" height="8" rx="2" />
   </>
 );
 
@@ -4844,11 +4852,11 @@ export function ChartNoAxesColumnDecreasingIcon(props: IconComponentProps) {
 const ChartNoAxesCombinedPaths = (
   <>
     <path d="M12 16v5" />
-    <path d="M16 14v7" />
-    <path d="M20 10v11" />
+    <path d="M16 14.639V21" />
+    <path d="M20 10.656V21" />
     <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />
-    <path d="M4 18v3" />
-    <path d="M8 14v7" />
+    <path d="M4 18.463V21" />
+    <path d="M8 14.656V21" />
   </>
 );
 
@@ -4907,9 +4915,9 @@ export function CheckCheckIcon(props: IconComponentProps) {
 
 const CheckLinePaths = (
   <>
-    <path d="M20 4L9 15" />
-    <path d="M21 19L3 19" />
-    <path d="M9 15L4 10" />
+    <path d="M20 4 9 15" />
+    <path d="M21 19H3" />
+    <path d="m9 15-5-5" />
   </>
 );
 
@@ -5116,7 +5124,7 @@ export function CircleArrowUpIcon(props: IconComponentProps) {
 const CircleCheckPaths = (
   <>
     <circle cx="12" cy="12" r="10" />
-    <path d="m9 12 2 2 4-4" />
+    <path d="m16 9-5.5 5.5L8 12" />
   </>
 );
 
@@ -5198,10 +5206,10 @@ export function CircleDashedIcon(props: IconComponentProps) {
 
 const CircleDividePaths = (
   <>
+    <circle cx="12" cy="12" r="10" />
     <line x1="8" x2="16" y1="12" y2="12" />
     <line x1="12" x2="12" y1="16" y2="16" />
     <line x1="12" x2="12" y1="8" y2="8" />
-    <circle cx="12" cy="12" r="10" />
   </>
 );
 
@@ -5223,8 +5231,8 @@ export function CircleDollarSignIcon(props: IconComponentProps) {
 
 const CircleDotPaths = (
   <>
-    <circle cx="12" cy="12" r="10" />
     <circle cx="12" cy="12" r="1" />
+    <circle cx="12" cy="12" r="10" />
   </>
 );
 
@@ -5234,14 +5242,14 @@ export function CircleDotIcon(props: IconComponentProps) {
 
 const CircleDotDashedPaths = (
   <>
-    <path d="M10.1 2.18a9.93 9.93 0 0 1 3.8 0" />
-    <path d="M17.6 3.71a9.95 9.95 0 0 1 2.69 2.7" />
-    <path d="M21.82 10.1a9.93 9.93 0 0 1 0 3.8" />
-    <path d="M20.29 17.6a9.95 9.95 0 0 1-2.7 2.69" />
-    <path d="M13.9 21.82a9.94 9.94 0 0 1-3.8 0" />
-    <path d="M6.4 20.29a9.95 9.95 0 0 1-2.69-2.7" />
-    <path d="M2.18 13.9a9.93 9.93 0 0 1 0-3.8" />
-    <path d="M3.71 6.4a9.95 9.95 0 0 1 2.7-2.69" />
+    <path d="M10.1 2.18a9.9 9.9 0 0 1 3.8 0" />
+    <path d="M17.6 3.71a10 10 0 0 1 2.69 2.7" />
+    <path d="M21.82 10.1a9.9 9.9 0 0 1 0 3.8" />
+    <path d="M20.29 17.6a10 10 0 0 1-2.7 2.69" />
+    <path d="M13.9 21.82a9.9 9.9 0 0 1-3.8 0" />
+    <path d="M6.4 20.29a10 10 0 0 1-2.69-2.7" />
+    <path d="M2.18 13.9a9.9 9.9 0 0 1 0-3.8" />
+    <path d="M3.71 6.4a10 10 0 0 1 2.7-2.69" />
     <circle cx="12" cy="12" r="1" />
   </>
 );
@@ -5265,9 +5273,9 @@ export function CircleEllipsisIcon(props: IconComponentProps) {
 
 const CircleEqualPaths = (
   <>
+    <circle cx="12" cy="12" r="10" />
     <path d="M7 10h10" />
     <path d="M7 14h10" />
-    <circle cx="12" cy="12" r="10" />
   </>
 );
 
@@ -5332,8 +5340,8 @@ export function CircleOffIcon(props: IconComponentProps) {
 
 const CircleParkingPaths = (
   <>
+    <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
     <circle cx="12" cy="12" r="10" />
-    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
   </>
 );
 
@@ -5343,12 +5351,11 @@ export function CircleParkingIcon(props: IconComponentProps) {
 
 const CircleParkingOffPaths = (
   <>
-    <path d="M12.656 7H13a3 3 0 0 1 2.984 3.307" />
-    <path d="M13 13H9" />
-    <path d="M19.071 19.071A1 1 0 0 1 4.93 4.93" />
-    <path d="m2 2 20 20" />
-    <path d="M8.357 2.687a10 10 0 0 1 12.956 12.956" />
-    <path d="M9 17V9" />
+    <path d="M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9" />
+    <path d="M15.652 21.31A10 10 0 0 1 2.691 8.348" />
+    <path d="M22 22 2 2" />
+    <path d="M4.929 4.929a10 10 0 0 1 16.729 4.483 10 10 0 0 1-2.588 9.658" />
+    <path d="M9 14.657V16" />
   </>
 );
 
@@ -5406,10 +5413,10 @@ export function CirclePlusIcon(props: IconComponentProps) {
 
 const CirclePoundSterlingPaths = (
   <>
+    <circle cx="12" cy="12" r="10" />
     <path d="M10 16V9.5a1 1 0 0 1 5 0" />
     <path d="M8 12h4" />
     <path d="M8 16h7" />
-    <circle cx="12" cy="12" r="10" />
   </>
 );
 
@@ -5419,9 +5426,9 @@ export function CirclePoundSterlingIcon(props: IconComponentProps) {
 
 const CirclePowerPaths = (
   <>
+    <circle cx="12" cy="12" r="10" />
     <path d="M12 7v4" />
     <path d="M7.998 9.003a5 5 0 1 0 8-.005" />
-    <circle cx="12" cy="12" r="10" />
   </>
 );
 
@@ -5432,7 +5439,7 @@ export function CirclePowerIcon(props: IconComponentProps) {
 const CircleQuestionMarkPaths = (
   <>
     <circle cx="12" cy="12" r="10" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
   </>
 );
@@ -5454,8 +5461,8 @@ export function CircleSlashIcon(props: IconComponentProps) {
 
 const CircleSlashedPaths = (
   <>
-    <path d="M22 2 2 22" />
     <circle cx="12" cy="12" r="10" />
+    <path d="M22 2 2 22" />
   </>
 );
 
@@ -5471,8 +5478,8 @@ export function CircleSmallIcon(props: IconComponentProps) {
 
 const CircleStarPaths = (
   <>
-    <path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
     <circle cx="12" cy="12" r="10" />
+    <path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
   </>
 );
 
@@ -5493,8 +5500,8 @@ export function CircleStopIcon(props: IconComponentProps) {
 
 const CircleUserRoundPaths = (
   <>
-    <path d="M18 20a6 6 0 0 0-12 0" />
-    <circle cx="12" cy="10" r="4" />
+    <path d="M17.925 20.056a6 6 0 0 0-11.851.001" />
+    <circle cx="12" cy="11" r="4" />
     <circle cx="12" cy="12" r="10" />
   </>
 );
@@ -5554,10 +5561,10 @@ export function ClipboardCheckIcon(props: IconComponentProps) {
 
 const ClipboardClockPaths = (
   <>
-    <path d="M16 14v2.2l1.6 1" />
-    <path d="M16 4h2a2 2 0 0 1 2 2v.832" />
-    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2" />
-    <circle cx="16" cy="16" r="6" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v2.512" />
+    <path d="M17 15.5v1.7l1 .625" />
+    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.516" />
+    <circle cx="17" cy="17" r="5" />
     <rect x="8" y="2" width="8" height="4" rx="1" />
   </>
 );
@@ -5568,11 +5575,11 @@ export function ClipboardClockIcon(props: IconComponentProps) {
 
 const ClipboardCopyPaths = (
   <>
-    <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
-    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    <path d="m15 11-3 3 3 3" />
     <path d="M16 4h2a2 2 0 0 1 2 2v4" />
-    <path d="M21 14H11" />
-    <path d="m15 10-4 4 4 4" />
+    <path d="M20 14h-8" />
+    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    <rect x="8" y="2" width="8" height="4" rx="1" />
   </>
 );
 
@@ -5609,10 +5616,10 @@ export function ClipboardMinusIcon(props: IconComponentProps) {
 
 const ClipboardPastePaths = (
   <>
-    <path d="M11 14h10" />
-    <path d="M16 4h2a2 2 0 0 1 2 2v1.344" />
-    <path d="m17 18 4-4-4-4" />
-    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113" />
+    <path d="M12 14h8" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />
+    <path d="m17 17 3-3-3-3" />
+    <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />
     <rect x="8" y="2" width="8" height="4" rx="1" />
   </>
 );
@@ -5623,10 +5630,10 @@ export function ClipboardPasteIcon(props: IconComponentProps) {
 
 const ClipboardPenPaths = (
   <>
-    <rect width="8" height="4" x="8" y="2" rx="1" />
-    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5.5" />
-    <path d="M4 13.5V6a2 2 0 0 1 2-2h2" />
-    <path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+    <path d="M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+    <path d="M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+    <rect x="8" y="2" width="8" height="4" rx="1" />
   </>
 );
 
@@ -5679,8 +5686,8 @@ const ClipboardXPaths = (
   <>
     <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
     <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-    <path d="m15 11-6 6" />
-    <path d="m9 11 6 6" />
+    <path d="m14.5 11.5-5 5" />
+    <path d="m9.5 11.5 5 5" />
   </>
 );
 
@@ -5703,10 +5710,10 @@ export function ClockAlertIcon(props: IconComponentProps) {
 
 const ClockArrowDownPaths = (
   <>
-    <path d="M12 6v6l2 1" />
-    <path d="M12.337 21.994a10 10 0 1 1 9.588-8.767" />
-    <path d="m14 18 4 4 4-4" />
-    <path d="M18 14v8" />
+    <path d="M12 6v6l2.422 1.211" />
+    <path d="m18 21-3-3" />
+    <path d="m21 18-3 3v-6" />
+    <path d="M21.83 13.849a10 10 0 1 0-8.565 8.073" />
   </>
 );
 
@@ -5716,10 +5723,10 @@ export function ClockArrowDownIcon(props: IconComponentProps) {
 
 const ClockArrowUpPaths = (
   <>
-    <path d="M12 6v6l1.56.78" />
-    <path d="M13.227 21.925a10 10 0 1 1 8.767-9.588" />
-    <path d="m14 18 4-4 4 4" />
-    <path d="M18 22v-8" />
+    <path d="M12 6v6l2.229 1.114" />
+    <path d="M18 15v6" />
+    <path d="m21 18-3-3-3 3" />
+    <path d="M21.92 13.265a10 10 0 1 0-8.073 8.565" />
   </>
 );
 
@@ -5771,7 +5778,7 @@ const CloudAlertPaths = (
   <>
     <path d="M12 12v4" />
     <path d="M12 20h.01" />
-    <path d="M17 18h.5a1 1 0 0 0 0-9h-1.79A7 7 0 1 0 7 17.708" />
+    <path d="M8.128 16.949A7 7 0 1 1 15.71 8h1.79a1 1 0 0 1 0 9h-1.642" />
   </>
 );
 
@@ -5782,7 +5789,7 @@ export function CloudAlertIcon(props: IconComponentProps) {
 const CloudCheckPaths = (
   <>
     <path d="m17 15-5.5 5.5L9 18" />
-    <path d="M5 17.743A7 7 0 1 1 15.71 10h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+    <path d="M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327" />
   </>
 );
 
@@ -5810,9 +5817,9 @@ export function CloudCogIcon(props: IconComponentProps) {
 
 const CloudDownloadPaths = (
   <>
-    <path d="M12 13v8l-4-4" />
-    <path d="m12 21 4-4" />
-    <path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284" />
+    <path d="M12 21v-8" />
+    <path d="M5 16.748A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+    <path d="m9 18 3 3 3-3" />
   </>
 );
 
@@ -5823,8 +5830,8 @@ export function CloudDownloadIcon(props: IconComponentProps) {
 const CloudUploadPaths = (
   <>
     <path d="M12 13v8" />
-    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-    <path d="m8 17 4-4 4 4" />
+    <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" />
+    <path d="m9 16 3-3 3 3" />
   </>
 );
 
@@ -5869,10 +5876,10 @@ export function CogIcon(props: IconComponentProps) {
 
 const CoinsPaths = (
   <>
-    <circle cx="8" cy="8" r="6" />
-    <path d="M18.09 10.37A6 6 0 1 1 10.34 18" />
-    <path d="M7 6h1v4" />
-    <path d="m16.71 13.88.7.71-2.82 2.82" />
+    <path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" />
+    <path d="M15 6h1v4" />
+    <path d="m6.134 14.768.866-.5 2 3.464" />
+    <circle cx="16" cy="8" r="6" />
   </>
 );
 
@@ -5882,16 +5889,16 @@ export function CoinsIcon(props: IconComponentProps) {
 
 const Columns3CogPaths = (
   <>
-    <path d="M10.5 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.5" />
-    <path d="m14.3 19.6 1-.4" />
-    <path d="M15 3v7.5" />
-    <path d="m15.2 16.9-.9-.3" />
-    <path d="m16.6 21.7.3-.9" />
-    <path d="m16.8 15.3-.4-1" />
-    <path d="m19.1 15.2.3-.9" />
-    <path d="m19.6 21.7-.4-1" />
-    <path d="m20.7 16.8 1-.4" />
-    <path d="m21.7 19.4-.9-.3" />
+    <path d="M10.6 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.6" />
+    <path d="m14.305 19.53.923-.382" />
+    <path d="M15 3v7.6" />
+    <path d="m15.229 16.852-.924-.383" />
+    <path d="m16.852 15.228-.383-.923" />
+    <path d="m16.852 20.772-.383.924" />
+    <path d="m19.148 15.228.383-.923" />
+    <path d="m19.53 21.696-.382-.924" />
+    <path d="m20.773 16.852.922-.383" />
+    <path d="m20.773 19.148.922.383" />
     <path d="M9 3v18" />
     <circle cx="18" cy="18" r="3" />
   </>
@@ -5926,8 +5933,8 @@ export function CommandIcon(props: IconComponentProps) {
 
 const CompassPaths = (
   <>
-    <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
     <circle cx="12" cy="12" r="10" />
+    <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
   </>
 );
 
@@ -5950,10 +5957,11 @@ export function ComponentIcon(props: IconComponentProps) {
 
 const ComputerPaths = (
   <>
-    <rect width="14" height="8" x="5" y="2" rx="2" />
-    <rect width="20" height="8" x="2" y="14" rx="2" />
-    <path d="M6 18h2" />
     <path d="M12 18h6" />
+    <path d="M6 18h.01" />
+    <path d="M8 6h1" />
+    <rect x="2" y="14" width="20" height="8" rx="2" />
+    <rect x="4" y="2" width="16" height="12" rx="2" />
   </>
 );
 
@@ -6005,10 +6013,10 @@ export function ConstructionIcon(props: IconComponentProps) {
 const ContactPaths = (
   <>
     <path d="M16 2v2" />
-    <path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
+    <path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" />
     <path d="M8 2v2" />
-    <circle cx="12" cy="11" r="3" />
-    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <circle cx="12" cy="10" r="3" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -6019,10 +6027,10 @@ export function ContactIcon(props: IconComponentProps) {
 const ContactRoundPaths = (
   <>
     <path d="M16 2v2" />
-    <path d="M17.915 22a6 6 0 0 0-12 0" />
+    <path d="M17.915 21a6 6 0 1 0-12 0" />
     <path d="M8 2v2" />
-    <circle cx="12" cy="12" r="4" />
-    <rect x="3" y="4" width="18" height="18" rx="2" />
+    <circle cx="12" cy="11" r="4" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -6047,7 +6055,7 @@ export function ContainerIcon(props: IconComponentProps) {
 const ContrastPaths = (
   <>
     <circle cx="12" cy="12" r="10" />
-    <path d="M12 18a6 6 0 0 0 0-12v12z" />
+    <path d="M12 18a6 6 0 0 0 0-12z" />
   </>
 );
 
@@ -6106,10 +6114,10 @@ export function CopySlashIcon(props: IconComponentProps) {
 
 const CopyXPaths = (
   <>
-    <line x1="12" x2="18" y1="12" y2="18" />
-    <line x1="12" x2="18" y1="18" y2="12" />
-    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+    <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2" />
+    <rect x="8" y="8" width="14" height="14" rx="2" />
+    <path d="m12.5 12.5 5 5" />
+    <path d="m12.5 17.5 5-5" />
   </>
 );
 
@@ -6130,8 +6138,8 @@ export function CopyleftIcon(props: IconComponentProps) {
 
 const CopyrightPaths = (
   <>
+    <path d="M15 9.354a4 4 0 1 0 0 5.292" />
     <circle cx="12" cy="12" r="10" />
-    <path d="M14.83 14.83a4 4 0 1 1 0-5.66" />
   </>
 );
 
@@ -6331,10 +6339,10 @@ export function DatabaseBackupIcon(props: IconComponentProps) {
 const DatabaseZapPaths = (
   <>
     <ellipse cx="12" cy="5" rx="9" ry="3" />
-    <path d="M3 5V19A9 3 0 0 0 15 21.84" />
-    <path d="M21 5V8" />
-    <path d="M21 12L18 17H22L19 22" />
-    <path d="M3 12A9 3 0 0 0 14.59 14.87" />
+    <path d="M3 5v14a9 3 0 0 0 12 2.84" />
+    <path d="M21 5v3" />
+    <path d="m21 12-3 5h4l-3 5" />
+    <path d="M3 12a9 3 0 0 0 11.59 2.87" />
   </>
 );
 
@@ -6469,9 +6477,9 @@ export function DockIcon(props: IconComponentProps) {
 
 const DoorClosedPaths = (
   <>
-    <path d="M10 12h.01" />
-    <path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14" />
-    <path d="M2 20h20" />
+    <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16" />
+    <path d="M2 21h20" />
+    <path d="M9 12h.01" />
   </>
 );
 
@@ -6481,11 +6489,11 @@ export function DoorClosedIcon(props: IconComponentProps) {
 
 const DoorClosedLockedPaths = (
   <>
-    <path d="M10 12h.01" />
-    <path d="M18 9V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14" />
-    <path d="M2 20h8" />
-    <path d="M20 17v-2a2 2 0 1 0-4 0v2" />
-    <rect x="14" y="17" width="8" height="5" rx="1" />
+    <path d="M19 8V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16" />
+    <path d="M2 21h8" />
+    <path d="M20 16v-2a2 2 0 0 0-4 0v2" />
+    <path d="M9 12h.01" />
+    <rect x="14" y="16" width="8" height="5" rx="1" />
   </>
 );
 
@@ -6495,11 +6503,11 @@ export function DoorClosedLockedIcon(props: IconComponentProps) {
 
 const DoorOpenPaths = (
   <>
-    <path d="M11 20H2" />
-    <path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z" />
-    <path d="M11 4H8a2 2 0 0 0-2 2v14" />
+    <path d="M10 21H2" />
+    <path d="M10 3H7a2 2 0 0 0-2 2v16" />
     <path d="M14 12h.01" />
-    <path d="M22 20h-3" />
+    <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" />
+    <path d="M22 21h-3" />
   </>
 );
 
@@ -6507,7 +6515,7 @@ export function DoorOpenIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{DoorOpenPaths}</SvgIcon>;
 }
 
-const DotPaths = <circle cx="12.1" cy="12.1" r="1" />;
+const DotPaths = <circle cx="12" cy="12" r="1" />;
 
 export function DotIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{DotPaths}</SvgIcon>;
@@ -6563,8 +6571,8 @@ export function DroneIcon(props: IconComponentProps) {
 const EarthPaths = (
   <>
     <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" />
-    <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
-    <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" />
+    <path d="M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
+    <path d="M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" />
     <circle cx="12" cy="12" r="10" />
   </>
 );
@@ -6647,11 +6655,11 @@ export function EraserIcon(props: IconComponentProps) {
 
 const EthernetPortPaths = (
   <>
-    <path d="m15 20 3-3h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2l3 3z" />
-    <path d="M6 8v1" />
     <path d="M10 8v1" />
     <path d="M14 8v1" />
     <path d="M18 8v1" />
+    <path d="M19 17a2 2 0 0 0-1.765 1.059l-.47.882A2 2 0 0 1 15 20H9a2 2 0 0 1-1.765-1.059l-.47-.882A2 2 0 0 0 5 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2z" />
+    <path d="M6 8v1" />
   </>
 );
 
@@ -6741,12 +6749,12 @@ export function FenceIcon(props: IconComponentProps) {
 
 const FileArchivePaths = (
   <>
-    <path d="M10 12v-1" />
-    <path d="M10 18v-2" />
-    <path d="M10 7V6" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01" />
-    <circle cx="10" cy="20" r="2" />
+    <path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M8 12v-1" />
+    <path d="M8 18v-2" />
+    <path d="M8 7V6" />
+    <circle cx="8" cy="20" r="2" />
   </>
 );
 
@@ -6756,9 +6764,9 @@ export function FileArchiveIcon(props: IconComponentProps) {
 
 const FileAudioPaths = (
   <>
-    <path d="M17.5 22h.5a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M2 19a2 2 0 1 1 4 0v1a2 2 0 1 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 1 1-4 0v-1a2 2 0 1 1 4 0" />
+    <path d="M4 6.835V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-.343" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M2 19a2 2 0 0 1 4 0v1a2 2 0 0 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 0 1-4 0v-1a2 2 0 0 1 4 0" />
   </>
 );
 
@@ -6768,8 +6776,8 @@ export function FileAudioIcon(props: IconComponentProps) {
 
 const FileAxis3dPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m8 18 4-4" />
     <path d="M8 10v8h8" />
   </>
@@ -6781,10 +6789,10 @@ export function FileAxis3dIcon(props: IconComponentProps) {
 
 const FileBadgePaths = (
   <>
-    <path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3.072" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="m6.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.88.001l-1.846.85a.5.5 0 0 1-.693-.593l1.29-4.88" />
-    <circle cx="5" cy="14" r="3" />
+    <path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88" />
+    <circle cx="6" cy="14" r="3" />
   </>
 );
 
@@ -6794,11 +6802,11 @@ export function FileBadgeIcon(props: IconComponentProps) {
 
 const FileBoxPaths = (
   <>
-    <path d="M14.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M3 13.1a2 2 0 0 0-1 1.76v3.24a2 2 0 0 0 .97 1.78L6 21.7a2 2 0 0 0 2.03.01L11 19.9a2 2 0 0 0 1-1.76V14.9a2 2 0 0 0-.97-1.78L8 11.3a2 2 0 0 0-2.03-.01Z" />
-    <path d="M7 17v5" />
-    <path d="M11.7 14.2 7 17l-4.7-2.8" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M14.692 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.804" />
+    <path d="M2.264 13.752 7 16.5l4.737-2.748" />
+    <path d="M2.995 13.014A2 2 0 0 0 2 14.744v3.516a2 2 0 0 0 .996 1.73l3 1.74a2 2 0 0 0 2.008 0l3-1.74A2 2 0 0 0 12 18.26v-3.517a2 2 0 0 0-.995-1.73l-3-1.742a2 2 0 0 0-1.892-.064z" />
+    <path d="M7 16.5V22" />
   </>
 );
 
@@ -6808,8 +6816,8 @@ export function FileBoxIcon(props: IconComponentProps) {
 
 const FileChartColumnPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M8 18v-1" />
     <path d="M12 18v-6" />
     <path d="M16 18v-3" />
@@ -6822,8 +6830,8 @@ export function FileChartColumnIcon(props: IconComponentProps) {
 
 const FileChartColumnIncreasingPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M8 18v-2" />
     <path d="M12 18v-4" />
     <path d="M16 18v-6" />
@@ -6836,8 +6844,8 @@ export function FileChartColumnIncreasingIcon(props: IconComponentProps) {
 
 const FileChartLinePaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m16 13-3.5 3.5-2-2L8 17" />
   </>
 );
@@ -6848,8 +6856,8 @@ export function FileChartLineIcon(props: IconComponentProps) {
 
 const FileChartPiePaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3.5" />
+    <path d="M15.941 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.704l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.512" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M4.017 11.512a6 6 0 1 0 8.466 8.475" />
     <path d="M9 16a1 1 0 0 1-1-1v-4c0-.552.45-1.008.995-.917a6 6 0 0 1 4.922 4.922c.091.544-.365.995-.917.995z" />
   </>
@@ -6861,10 +6869,10 @@ export function FileChartPieIcon(props: IconComponentProps) {
 
 const FileClockPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
-    <path d="M8 14v2.2l1.6 1" />
-    <circle cx="8" cy="16" r="6" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4.512" />
+    <path d="M7 15.5v1.7l1 .625" />
+    <circle cx="7" cy="17" r="5" />
   </>
 );
 
@@ -6874,10 +6882,10 @@ export function FileClockIcon(props: IconComponentProps) {
 
 const FileCodePaths = (
   <>
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M10 12.5 8 15l2 2.5" />
     <path d="m14 12.5 2 2.5-2 2.5" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
   </>
 );
 
@@ -6887,17 +6895,18 @@ export function FileCodeIcon(props: IconComponentProps) {
 
 const FileCogPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="m2.305 15.53.923-.382" />
-    <path d="m3.228 12.852-.924-.383" />
-    <path d="M4.677 21.5a2 2 0 0 0 1.313.5H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v2.5" />
-    <path d="m4.852 11.228-.383-.923" />
-    <path d="m4.852 16.772-.383.924" />
-    <path d="m7.148 11.228.383-.923" />
-    <path d="m7.53 17.696-.382-.924" />
-    <path d="m8.772 12.852.923-.383" />
-    <path d="m8.772 15.148.923.383" />
-    <circle cx="6" cy="14" r="3" />
+    <path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z" />
+    <path d="M20 8v12a2 2 0 0 1-2 2h-4.182" />
+    <path d="m3.305 19.53.923-.382" />
+    <path d="M4 10.592V4a2 2 0 0 1 2-2h8" />
+    <path d="m4.228 16.852-.924-.383" />
+    <path d="m5.852 15.228-.383-.923" />
+    <path d="m5.852 20.772-.383.924" />
+    <path d="m8.148 15.228.383-.923" />
+    <path d="m8.53 21.696-.382-.924" />
+    <path d="m9.773 16.852.922-.383" />
+    <path d="m9.773 19.148.922.383" />
+    <circle cx="7" cy="18" r="3" />
   </>
 );
 
@@ -6907,7 +6916,7 @@ export function FileCogIcon(props: IconComponentProps) {
 
 const FileDiffPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
     <path d="M9 10h6" />
     <path d="M12 13V7" />
     <path d="M9 17h6" />
@@ -6920,11 +6929,11 @@ export function FileDiffIcon(props: IconComponentProps) {
 
 const FileDigitPaths = (
   <>
-    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <rect width="4" height="6" x="2" y="12" rx="2" />
-    <path d="M10 12h2v6" />
-    <path d="M10 18h4" />
+    <path d="M4 12V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M10 16h2v6" />
+    <path d="M10 22h4" />
+    <rect x="2" y="16" width="4" height="6" rx="2" />
   </>
 );
 
@@ -6934,8 +6943,8 @@ export function FileDigitIcon(props: IconComponentProps) {
 
 const FileDownPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M12 18v-6" />
     <path d="m9 15 3 3 3-3" />
   </>
@@ -6947,9 +6956,9 @@ export function FileDownIcon(props: IconComponentProps) {
 
 const FileHeartPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M2.62 13.8A2.25 2.25 0 1 1 6 10.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" />
-    <path d="M4 6.005V4a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-1.9-1.376" />
+    <path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v7" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M3.62 18.8A2.25 2.25 0 1 1 7 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a1 1 0 0 1-1.507 0z" />
   </>
 );
 
@@ -6959,8 +6968,8 @@ export function FileHeartIcon(props: IconComponentProps) {
 
 const FileImagePaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <circle cx="10" cy="12" r="2" />
     <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" />
   </>
@@ -6972,9 +6981,9 @@ export function FileImageIcon(props: IconComponentProps) {
 
 const FileInputPaths = (
   <>
-    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M2 15h10" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1" />
+    <path d="M4 15h8" />
     <path d="m9 18 3-3-3-3" />
   </>
 );
@@ -6985,8 +6994,8 @@ export function FileInputIcon(props: IconComponentProps) {
 
 const FileJsonPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1" />
     <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1" />
   </>
@@ -6998,10 +7007,11 @@ export function FileJsonIcon(props: IconComponentProps) {
 
 const FileKeyPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <circle cx="10" cy="16" r="2" />
-    <path d="m16 10-4.5 4.5" />
-    <path d="m15 11 1 1" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M4 12v6" />
+    <path d="M4 14h2" />
+    <path d="M9.65 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v4" />
+    <circle cx="4" cy="20" r="2" />
   </>
 );
 
@@ -7011,9 +7021,10 @@ export function FileKeyIcon(props: IconComponentProps) {
 
 const FileLockPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <rect width="8" height="6" x="8" y="12" rx="1" />
-    <path d="M10 12v-2a2 2 0 1 1 4 0v2" />
+    <path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M9 17v-2a2 2 0 0 0-4 0v2" />
+    <rect width="8" height="5" x="3" y="17" rx="1" />
   </>
 );
 
@@ -7023,8 +7034,8 @@ export function FileLockIcon(props: IconComponentProps) {
 
 const FileMinusPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M9 15h6" />
   </>
 );
@@ -7035,11 +7046,10 @@ export function FileMinusIcon(props: IconComponentProps) {
 
 const FileOutputPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M4 7V4a2 2 0 0 1 2-2 2 2 0 0 0-2 2" />
-    <path d="M4.063 20.999a2 2 0 0 0 2 1L18 22a2 2 0 0 0 2-2V7l-5-5H6" />
-    <path d="m5 11-3 3" />
-    <path d="m5 17-3-3h10" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M4 9.344V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-1.821-1.172" />
+    <path d="m7 12-3 3" />
+    <path d="m7 18-3-3h8" />
   </>
 );
 
@@ -7049,9 +7059,9 @@ export function FileOutputIcon(props: IconComponentProps) {
 
 const FilePenPaths = (
   <>
-    <path d="M12.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v9.5" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M13.378 15.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+    <path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" />
   </>
 );
 
@@ -7061,8 +7071,9 @@ export function FilePenIcon(props: IconComponentProps) {
 
 const FilePenLinePaths = (
   <>
-    <path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2" />
-    <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+    <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" />
+    <path d="M14.487 7.858A1 1 0 0 1 14 7V2" />
+    <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" />
     <path d="M8 18h1" />
   </>
 );
@@ -7073,8 +7084,8 @@ export function FilePenLineIcon(props: IconComponentProps) {
 
 const FilePlayPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M15.033 13.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56v-4.704a.645.645 0 0 1 .967-.56z" />
   </>
 );
@@ -7085,9 +7096,9 @@ export function FilePlayIcon(props: IconComponentProps) {
 
 const FileQuestionMarkPaths = (
   <>
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
-    <path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3" />
   </>
 );
 
@@ -7097,12 +7108,12 @@ export function FileQuestionMarkIcon(props: IconComponentProps) {
 
 const FileScanPaths = (
   <>
-    <path d="M20 10V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M20 10V8a2.4 2.4 0 0 0-.706-1.704l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.35" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M16 14a2 2 0 0 0-2 2" />
+    <path d="M16 22a2 2 0 0 1-2-2" />
     <path d="M20 14a2 2 0 0 1 2 2" />
     <path d="M20 22a2 2 0 0 0 2-2" />
-    <path d="M16 22a2 2 0 0 1-2-2" />
   </>
 );
 
@@ -7112,10 +7123,10 @@ export function FileScanIcon(props: IconComponentProps) {
 
 const FileSearchPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
-    <path d="m9 18-1.5-1.5" />
-    <circle cx="5" cy="14" r="3" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <circle cx="11.5" cy="14.5" r="2.5" />
+    <path d="M13.3 16.3 15 18" />
   </>
 );
 
@@ -7125,8 +7136,8 @@ export function FileSearchIcon(props: IconComponentProps) {
 
 const FileSlidersPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M8 12h8" />
     <path d="M10 11v2" />
     <path d="M8 17h8" />
@@ -7140,8 +7151,8 @@ export function FileSlidersIcon(props: IconComponentProps) {
 
 const FileSpreadsheetPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M8 13h2" />
     <path d="M14 13h2" />
     <path d="M8 17h2" />
@@ -7167,9 +7178,9 @@ export function FileStackIcon(props: IconComponentProps) {
 
 const FileSymlinkPaths = (
   <>
+    <path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m10 18 3-3-3-3" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M4 11V4a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h7" />
   </>
 );
 
@@ -7179,8 +7190,8 @@ export function FileSymlinkIcon(props: IconComponentProps) {
 
 const FileTerminalPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m8 16 2-2-2-2" />
     <path d="M12 18h4" />
   </>
@@ -7192,11 +7203,11 @@ export function FileTerminalIcon(props: IconComponentProps) {
 
 const FileTypePaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M9 13v-1h6v1" />
-    <path d="M12 12v6" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M11 18h2" />
+    <path d="M12 12v6" />
+    <path d="M9 13v-.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v.5" />
   </>
 );
 
@@ -7206,8 +7217,8 @@ export function FileTypeIcon(props: IconComponentProps) {
 
 const FileUpPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M12 12v6" />
     <path d="m15 15-3-3-3 3" />
   </>
@@ -7219,10 +7230,10 @@ export function FileUpIcon(props: IconComponentProps) {
 
 const FileUserPaths = (
   <>
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M15 18a3 3 0 1 0-6 0" />
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
-    <circle cx="12" cy="13" r="2" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M16 22a4 4 0 0 0-8 0" />
+    <circle cx="12" cy="15" r="3" />
   </>
 );
 
@@ -7232,10 +7243,10 @@ export function FileUserIcon(props: IconComponentProps) {
 
 const FileVideoCameraPaths = (
   <>
-    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <rect width="8" height="6" x="2" y="12" rx="1" />
-    <path d="m10 13.843 3.033-1.755a.645.645 0 0 1 .967.56v4.704a.645.645 0 0 1-.967.56L10 16.157" />
+    <path d="M4 12V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="m10 17.843 3.033-1.755a.64.64 0 0 1 .967.56v4.704a.65.65 0 0 1-.967.56L10 20.157" />
+    <rect width="7" height="6" x="3" y="16" rx="1" />
   </>
 );
 
@@ -7245,10 +7256,10 @@ export function FileVideoCameraIcon(props: IconComponentProps) {
 
 const FileVolumePaths = (
   <>
-    <path d="M11 11a5 5 0 0 1 0 6" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-    <path d="M4 6.765V4a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-.93-.23" />
-    <path d="M7 10.51a.5.5 0 0 0-.826-.38l-1.893 1.628A1 1 0 0 1 3.63 12H2.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h1.129a1 1 0 0 1 .652.242l1.893 1.63a.5.5 0 0 0 .826-.38z" />
+    <path d="M4 11.55V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-1.95" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="M12 15a5 5 0 0 1 0 6" />
+    <path d="M8 14.502a.5.5 0 0 0-.826-.381l-1.893 1.631a1 1 0 0 1-.651.243H3.5a.5.5 0 0 0-.5.501v3.006a.5.5 0 0 0 .5.501h1.129a1 1 0 0 1 .652.243l1.893 1.633a.5.5 0 0 0 .826-.38z" />
   </>
 );
 
@@ -7258,7 +7269,7 @@ export function FileVolumeIcon(props: IconComponentProps) {
 
 const FileWarningPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
     <path d="M12 9v4" />
     <path d="M12 17h.01" />
   </>
@@ -7270,8 +7281,8 @@ export function FileWarningIcon(props: IconComponentProps) {
 
 const FileXPaths = (
   <>
-    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="m14.5 12.5-5 5" />
     <path d="m9.5 12.5 5 5" />
   </>
@@ -7283,8 +7294,8 @@ export function FileXIcon(props: IconComponentProps) {
 
 const FilesPaths = (
   <>
-    <path d="M15 2a2 2 0 0 1 1.414.586l4 4A2 2 0 0 1 21 8v7a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
-    <path d="M15 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+    <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
     <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
   </>
 );
@@ -7357,9 +7368,9 @@ export function FlagTriangleRightIcon(props: IconComponentProps) {
 
 const FlashlightPaths = (
   <>
-    <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z" />
-    <line x1="6" x2="18" y1="6" y2="6" />
-    <line x1="12" x2="12" y1="12" y2="12" />
+    <path d="M12 13v1" />
+    <path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z" />
+    <path d="M6 6h12" />
   </>
 );
 
@@ -7369,10 +7380,11 @@ export function FlashlightIcon(props: IconComponentProps) {
 
 const FlashlightOffPaths = (
   <>
-    <path d="M16 16v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4" />
-    <path d="M7 2h11v4c0 2-2 2-2 4v1" />
-    <line x1="11" x2="18" y1="6" y2="6" />
-    <line x1="2" x2="22" y1="2" y2="22" />
+    <path d="M11.652 6H18" />
+    <path d="M12 13v1" />
+    <path d="M16 16v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V6" />
+    <path d="m2 2 20 20" />
+    <path d="M7.649 2H17a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8a4 4 0 0 0-.55 1.007" />
   </>
 );
 
@@ -7382,12 +7394,12 @@ export function FlashlightOffIcon(props: IconComponentProps) {
 
 const FlipHorizontalPaths = (
   <>
-    <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3" />
-    <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
-    <path d="M12 20v2" />
     <path d="M12 14v2" />
-    <path d="M12 8v2" />
+    <path d="M12 20v2" />
     <path d="M12 2v2" />
+    <path d="M12 8v2" />
+    <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+    <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
   </>
 );
 
@@ -7397,12 +7409,12 @@ export function FlipHorizontalIcon(props: IconComponentProps) {
 
 const FlipVerticalPaths = (
   <>
-    <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
-    <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
-    <path d="M4 12H2" />
     <path d="M10 12H8" />
     <path d="M16 12h-2" />
+    <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
+    <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
     <path d="M22 12h-2" />
+    <path d="M4 12H2" />
   </>
 );
 
@@ -7426,13 +7438,13 @@ export function FocusIcon(props: IconComponentProps) {
 
 const FoldHorizontalPaths = (
   <>
+    <path d="M12 10V8" />
+    <path d="M12 16v-2" />
+    <path d="M12 22v-2" />
+    <path d="M12 4V2" />
+    <path d="M16 12h6" />
+    <path d="m19 15-3-3 3-3" />
     <path d="M2 12h6" />
-    <path d="M22 12h-6" />
-    <path d="M12 2v2" />
-    <path d="M12 8v2" />
-    <path d="M12 14v2" />
-    <path d="M12 20v2" />
-    <path d="m19 9-3 3 3 3" />
     <path d="m5 15 3-3-3-3" />
   </>
 );
@@ -7443,14 +7455,14 @@ export function FoldHorizontalIcon(props: IconComponentProps) {
 
 const FoldVerticalPaths = (
   <>
+    <path d="M10 12H8" />
     <path d="M12 22v-6" />
     <path d="M12 8V2" />
-    <path d="M4 12H2" />
-    <path d="M10 12H8" />
-    <path d="M16 12h-2" />
-    <path d="M22 12h-2" />
     <path d="m15 19-3-3-3 3" />
     <path d="m15 5-3 3-3-3" />
+    <path d="M16 12h-2" />
+    <path d="M22 12h-2" />
+    <path d="M4 12H2" />
   </>
 );
 
@@ -7484,9 +7496,9 @@ export function FolderCheckIcon(props: IconComponentProps) {
 
 const FolderClockPaths = (
   <>
-    <path d="M16 14v2.2l1.6 1" />
-    <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" />
-    <circle cx="16" cy="16" r="6" />
+    <path d="M17 15.5v1.7l1 .625" />
+    <path d="M8.512 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.516" />
+    <circle cx="17" cy="17" r="5" />
   </>
 );
 
@@ -7538,7 +7550,7 @@ export function FolderCogIcon(props: IconComponentProps) {
 
 const FolderDotPaths = (
   <>
-    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
     <circle cx="12" cy="13" r="1" />
   </>
 );
@@ -7585,9 +7597,9 @@ export function FolderHeartIcon(props: IconComponentProps) {
 
 const FolderInputPaths = (
   <>
+    <path d="M2 13h8" />
     <path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1" />
-    <path d="M2 13h10" />
-    <path d="m9 16 3-3-3-3" />
+    <path d="m7 16 3-3-3-3" />
   </>
 );
 
@@ -7597,7 +7609,7 @@ export function FolderInputIcon(props: IconComponentProps) {
 
 const FolderKanbanPaths = (
   <>
-    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
     <path d="M8 10v4" />
     <path d="M12 10v2" />
     <path d="M16 10v6" />
@@ -7610,10 +7622,10 @@ export function FolderKanbanIcon(props: IconComponentProps) {
 
 const FolderKeyPaths = (
   <>
-    <circle cx="16" cy="20" r="2" />
-    <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2" />
-    <path d="m22 14-4.5 4.5" />
-    <path d="m21 15 1 1" />
+    <path d="M13 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.36" />
+    <path d="M19 12v6" />
+    <path d="M19 14h2" />
+    <circle cx="19" cy="20" r="2" />
   </>
 );
 
@@ -7657,8 +7669,8 @@ export function FolderOpenDotIcon(props: IconComponentProps) {
 
 const FolderOutputPaths = (
   <>
-    <path d="M2 7.5V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-1.5" />
-    <path d="M2 13h10" />
+    <path d="M2 13h8" />
+    <path d="M2 7.37V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-1.796-1" />
     <path d="m5 10-3 3 3 3" />
   </>
 );
@@ -7680,7 +7692,7 @@ export function FolderPenIcon(props: IconComponentProps) {
 
 const FolderRootPaths = (
   <>
-    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+    <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
     <circle cx="12" cy="13" r="2" />
     <path d="M12 15v5" />
   </>
@@ -7777,8 +7789,8 @@ export function FoldersIcon(props: IconComponentProps) {
 
 const FootprintsPaths = (
   <>
-    <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" />
-    <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" />
+    <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" />
+    <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />
     <path d="M16 17h4" />
     <path d="M4 13h4" />
   </>
@@ -7791,9 +7803,12 @@ export function FootprintsIcon(props: IconComponentProps) {
 const ForkliftPaths = (
   <>
     <path d="M12 12H5a2 2 0 0 0-2 2v5" />
+    <path d="M15 19h7" />
+    <path d="M16 19V2" />
+    <path d="M6 12V7a2 2 0 0 1 2-2h2.172a2 2 0 0 1 1.414.586l3.828 3.828A2 2 0 0 1 16 10.828" />
+    <path d="M7 19h4" />
     <circle cx="13" cy="19" r="2" />
     <circle cx="5" cy="19" r="2" />
-    <path d="M8 19h3m5-17v17h6M6 12V7c0-1.1.9-2 2-2h3l5 5" />
   </>
 );
 
@@ -7986,10 +8001,10 @@ export function GavelIcon(props: IconComponentProps) {
 
 const GeorgianLariPaths = (
   <>
-    <path d="M11.5 21a7.5 7.5 0 1 1 7.35-9" />
-    <path d="M13 12V3" />
-    <path d="M4 21h16" />
-    <path d="M9 12V3" />
+    <path d="M10 10V3" />
+    <path d="M14 10V3" />
+    <path d="M19 13a7 7 0 1 0-7 7" />
+    <path d="M5 20h14" />
   </>
 );
 
@@ -8000,8 +8015,8 @@ export function GeorgianLariIcon(props: IconComponentProps) {
 const GitBranchPlusPaths = (
   <>
     <path d="M6 3v12" />
-    <path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
-    <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+    <path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+    <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
     <path d="M15 6a9 9 0 0 0-9 9" />
     <path d="M18 15v6" />
     <path d="M21 18h-6" />
@@ -8134,12 +8149,12 @@ export function GitPullRequestArrowIcon(props: IconComponentProps) {
 
 const GitPullRequestClosedPaths = (
   <>
-    <circle cx="6" cy="6" r="3" />
+    <path d="m15.5 3.5 5 5" />
+    <path d="m15.5 8.5 5-5" />
+    <path d="M18 11.62V15" />
     <path d="M6 9v12" />
-    <path d="m21 3-6 6" />
-    <path d="m21 9-6-6" />
-    <path d="M18 11.5V15" />
     <circle cx="18" cy="18" r="3" />
+    <circle cx="6" cy="6" r="3" />
   </>
 );
 
@@ -8219,8 +8234,8 @@ export function GlobeLockIcon(props: IconComponentProps) {
 
 const GpuPaths = (
   <>
+    <path d="M2 17h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H2" />
     <path d="M2 21V3" />
-    <path d="M2 5h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2.26" />
     <path d="M7 17v3a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-3" />
     <circle cx="16" cy="11" r="2" />
     <circle cx="8" cy="11" r="2" />
@@ -8281,8 +8296,8 @@ export function Grid2x2PlusIcon(props: IconComponentProps) {
 const Grid2x2XPaths = (
   <>
     <path d="M12 3v17a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1H3" />
-    <path d="m16 16 5 5" />
-    <path d="m16 21 5-5" />
+    <path d="m16.5 16.5 5 5" />
+    <path d="m16.5 21.5 5-5" />
   </>
 );
 
@@ -8394,9 +8409,9 @@ export function HammerIcon(props: IconComponentProps) {
 
 const HandPaths = (
   <>
-    <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
-    <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
-    <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+    <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+    <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+    <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
     <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
   </>
 );
@@ -8421,10 +8436,10 @@ export function HandCoinsIcon(props: IconComponentProps) {
 
 const HandGrabPaths = (
   <>
-    <path d="M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4" />
-    <path d="M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
-    <path d="M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5" />
-    <path d="M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+    <path d="M18 11.5V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4" />
+    <path d="M14 10V8a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" />
+    <path d="M10 9.9V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5" />
+    <path d="M6 14a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
     <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0" />
   </>
 );
@@ -8473,11 +8488,11 @@ export function HandshakeIcon(props: IconComponentProps) {
 
 const HardDriveDownloadPaths = (
   <>
-    <path d="M12 2v8" />
-    <path d="m16 6-4 4-4-4" />
-    <rect width="20" height="8" x="2" y="14" rx="2" />
-    <path d="M6 18h.01" />
     <path d="M10 18h.01" />
+    <path d="M12 2v8" />
+    <path d="m15 7-3 3-3-3" />
+    <path d="M6 18h.01" />
+    <rect x="2" y="14" width="20" height="8" rx="2" />
   </>
 );
 
@@ -8487,11 +8502,11 @@ export function HardDriveDownloadIcon(props: IconComponentProps) {
 
 const HardDriveUploadPaths = (
   <>
-    <path d="m16 6-4-4-4 4" />
-    <path d="M12 2v8" />
-    <rect width="20" height="8" x="2" y="14" rx="2" />
-    <path d="M6 18h.01" />
     <path d="M10 18h.01" />
+    <path d="M12 2v8" />
+    <rect x="2" y="14" width="20" height="8" rx="2" />
+    <path d="M6 18h.01" />
+    <path d="m15 5-3-3-3 3" />
   </>
 );
 
@@ -8541,8 +8556,8 @@ export function HatGlassesIcon(props: IconComponentProps) {
 
 const HdmiPortPaths = (
   <>
-    <path d="M22 9a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1l2 2h12l2-2h1a1 1 0 0 0 1-1Z" />
-    <path d="M7.5 12h9" />
+    <path d="M22 9a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h.5a2 2 0 0 1 1.6.8l.3.4A2 2 0 0 0 7 16h10a2 2 0 0 0 1.6-.8l.3-.4a2 2 0 0 1 1.6-.8h.5a1 1 0 0 0 1-1z" />
+    <path d="M8 12h8" />
   </>
 );
 
@@ -8552,9 +8567,9 @@ export function HdmiPortIcon(props: IconComponentProps) {
 
 const HeadingPaths = (
   <>
+    <path d="M18 20V4" />
     <path d="M6 12h12" />
     <path d="M6 20V4" />
-    <path d="M18 20V4" />
   </>
 );
 
@@ -8586,7 +8601,7 @@ export function HeadphonesIcon(props: IconComponentProps) {
 
 const HeadsetPaths = (
   <>
-    <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
+    <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" />
     <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
   </>
 );
@@ -8663,7 +8678,7 @@ export function HandHelpingIcon(props: IconComponentProps) {
 }
 
 const HexagonPaths = (
-  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16" />
 );
 
 export function HexagonIcon(props: IconComponentProps) {
@@ -8722,7 +8737,7 @@ const IdCardLanyardPaths = (
   <>
     <path d="M13.5 8h-3" />
     <path d="m15 2-1 2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3" />
-    <path d="M16.899 22A5 5 0 0 0 7.1 22" />
+    <path d="M16 22a4 4 0 0 0-8 0" />
     <path d="m9 2 3 6" />
     <circle cx="12" cy="15" r="3" />
   </>
@@ -8764,7 +8779,7 @@ const ImageOffPaths = (
     <path d="M10.41 10.41a2 2 0 1 1-2.83-2.83" />
     <line x1="13.5" x2="6" y1="13.5" y2="21" />
     <line x1="18" x2="21" y1="12" y2="15" />
-    <path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" />
+    <path d="M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59" />
     <path d="M21 15V5a2 2 0 0 0-2-2H9" />
   </>
 );
@@ -8857,11 +8872,9 @@ export function ImportIcon(props: IconComponentProps) {
 
 const IndianRupeePaths = (
   <>
-    <path d="M6 3h12" />
+    <path d="m14 20-8-8h4c5.333 0 5.333-8 0-8" />
+    <path d="M6 4h12" />
     <path d="M6 8h12" />
-    <path d="m6 13 8.5 8" />
-    <path d="M6 13h3" />
-    <path d="M9 13c6.667 0 6.667-10 0-10" />
   </>
 );
 
@@ -8913,9 +8926,10 @@ export function IterationCwIcon(props: IconComponentProps) {
 
 const JapaneseYenPaths = (
   <>
-    <path d="M12 9.5V21m0-11.5L6 3m6 6.5L18 3" />
-    <path d="M6 15h12" />
-    <path d="M6 11h12" />
+    <path d="M12 12v8" />
+    <path d="m6 4 6 8 6-8" />
+    <path d="M8 13h8" />
+    <path d="M8 17h8" />
   </>
 );
 
@@ -8978,10 +8992,10 @@ export function KeyboardIcon(props: IconComponentProps) {
 
 const KeyboardOffPaths = (
   <>
-    <path d="M 20 4 A2 2 0 0 1 22 6" />
-    <path d="M 22 6 L 22 16.41" />
-    <path d="M 7 16 L 16 16" />
-    <path d="M 9.69 4 L 20 4" />
+    <path d="M20 4a2 2 0 0 1 2 2" />
+    <path d="M22 6v10.41" />
+    <path d="M7 16h9" />
+    <path d="M9.69 4H20" />
     <path d="M14 8h.01" />
     <path d="M18 8h.01" />
     <path d="m2 2 20 20" />
@@ -9011,7 +9025,7 @@ export function LandPlotIcon(props: IconComponentProps) {
 const LandmarkPaths = (
   <>
     <path d="M10 18v-7" />
-    <path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" />
+    <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
     <path d="M14 18v-7" />
     <path d="M18 18v-7" />
     <path d="M3 22h18" />
@@ -9063,7 +9077,7 @@ export function LaptopMinimalCheckIcon(props: IconComponentProps) {
 
 const LassoPaths = (
   <>
-    <path d="M3.704 14.467A10 8 0 0 1 2 10a10 8 0 0 1 20 0 10 8 0 0 1-10 8 10 8 0 0 1-5.181-1.158" />
+    <path d="M3.704 14.467a10 8 0 1 1 3.115 2.375" />
     <path d="M7 22a5 5 0 0 1-2-3.994" />
     <circle cx="5" cy="16" r="2" />
   </>
@@ -9077,9 +9091,9 @@ const LassoSelectPaths = (
   <>
     <path d="M7 22a5 5 0 0 1-2-4" />
     <path d="M7 16.93c.96.43 1.96.74 2.99.91" />
-    <path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.19 7.19 0 0 1-.33 2" />
-    <path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-    <path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14z" />
+    <path d="M3.34 14A6.8 6.8 0 0 1 2 10c0-4.42 4.48-8 10-8s10 3.58 10 8a7.2 7.2 0 0 1-.33 2" />
+    <path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4" />
+    <path d="M14.33 22h-.09a.35.35 0 0 1-.24-.32v-10a.34.34 0 0 1 .33-.34c.08 0 .15.03.21.08l7.34 6a.33.33 0 0 1-.21.59h-4.49l-2.57 3.85a.35.35 0 0 1-.28.14" />
   </>
 );
 
@@ -9138,9 +9152,10 @@ export function LayoutTemplateIcon(props: IconComponentProps) {
 
 const LecternPaths = (
   <>
-    <path d="M16 12h3a2 2 0 0 0 1.902-1.38l1.056-3.333A1 1 0 0 0 21 6H3a1 1 0 0 0-.958 1.287l1.056 3.334A2 2 0 0 0 5 12h3" />
+    <path d="M15 13h4a2 2 0 0 0 1.901-1.38l1.057-4.333A1 1 0 0 0 21 6H3a1 1 0 0 0-.958 1.287L3.1 11.621A2 2 0 0 0 5.001 13h4" />
+    <path d="M15 22V11a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11" />
+    <path d="M18 22H6" />
     <path d="M18 6V3a1 1 0 0 0-1-1h-3" />
-    <rect width="8" height="12" x="8" y="10" rx="1" />
   </>
 );
 
@@ -9549,9 +9564,9 @@ export function LoaderCircleIcon(props: IconComponentProps) {
 
 const LoaderPinwheelPaths = (
   <>
-    <path d="M22 12a1 1 0 0 1-10 0 1 1 0 0 0-10 0" />
-    <path d="M7 20.7a1 1 0 1 1 5-8.7 1 1 0 1 0 5-8.6" />
-    <path d="M7 3.3a1 1 0 1 1 5 8.6 1 1 0 1 0 5 8.6" />
+    <path d="M17 3.34A5 5 0 1 1 12 12a5 5 0 1 0-5 8.66" />
+    <path d="M22 12a5 5 0 0 1-10 0 5 5 0 0 0-10 0" />
+    <path d="M7 3.34A5 5 0 1 1 12 12a5 5 0 1 0 5 8.66" />
     <circle cx="12" cy="12" r="10" />
   </>
 );
@@ -9649,8 +9664,8 @@ export function LogsIcon(props: IconComponentProps) {
 
 const MSquarePaths = (
   <>
-    <path d="M8 16V8.5a.5.5 0 0 1 .9-.3l2.7 3.599a.5.5 0 0 0 .8 0l2.7-3.6a.5.5 0 0 1 .9.3V16" />
-    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M8 16.001v-7.5a.5.5 0 0 1 .9-.3l2.7 3.599a.5.5 0 0 0 .8 0l2.7-3.6a.5.5 0 0 1 .9.3v7.501" />
+    <rect width="18" height="18" x="3" y="3" rx="2" />
   </>
 );
 
@@ -9660,8 +9675,8 @@ export function MSquareIcon(props: IconComponentProps) {
 
 const SquareMPaths = (
   <>
-    <path d="M8 16V8.5a.5.5 0 0 1 .9-.3l2.7 3.599a.5.5 0 0 0 .8 0l2.7-3.6a.5.5 0 0 1 .9.3V16" />
-    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M8 16.001v-7.5a.5.5 0 0 1 .9-.3l2.7 3.599a.5.5 0 0 0 .8 0l2.7-3.6a.5.5 0 0 1 .9.3v7.501" />
+    <rect width="18" height="18" x="3" y="3" rx="2" />
   </>
 );
 
@@ -9707,7 +9722,7 @@ export function MailMinusIcon(props: IconComponentProps) {
 
 const MailOpenPaths = (
   <>
-    <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z" />
+    <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z" />
     <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" />
   </>
 );
@@ -9731,10 +9746,10 @@ export function MailPlusIcon(props: IconComponentProps) {
 
 const MailQuestionMarkPaths = (
   <>
-    <path d="M22 10.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12.5" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    <path d="M18 15.28c.2-.4.5-.8.9-1a2.1 2.1 0 0 1 2.6.4c.3.4.5.8.5 1.3 0 1.3-2 2-2 2" />
-    <path d="M20 22v.01" />
+    <path d="M22 10.35V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12.3" />
+    <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7" />
+    <path d="M20 18.5c.5-1 2-1 2-2.5a2 2 0 0 0-2-2 2.5 2.5 0 0 0-2 1" />
+    <path d="M20 22h.01" />
   </>
 );
 
@@ -9746,7 +9761,7 @@ const MailSearchPaths = (
   <>
     <path d="M22 12.5V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h7.5" />
     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+    <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
     <circle cx="18" cy="18" r="3" />
     <path d="m22 22-1.5-1.5" />
   </>
@@ -9771,10 +9786,10 @@ export function MailWarningIcon(props: IconComponentProps) {
 
 const MailXPaths = (
   <>
-    <path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h9" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    <path d="m17 17 4 4" />
-    <path d="m21 17-4 4" />
+    <path d="M22 12.532V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8.792" />
+    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+    <path d="m16.5 16.5 5 5" />
+    <path d="m21.5 16.5-5 5" />
   </>
 );
 
@@ -9784,7 +9799,7 @@ export function MailXIcon(props: IconComponentProps) {
 
 const MailboxPaths = (
   <>
-    <path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z" />
+    <path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4z" />
     <polyline points="15,9 18,9 18,11" />
     <path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2" />
     <line x1="6" x2="7" y1="10" y2="10" />
@@ -9822,7 +9837,7 @@ export function MapMinusIcon(props: IconComponentProps) {
 
 const MapPinCheckPaths = (
   <>
-    <path d="M19.43 12.935c.357-.967.57-1.955.57-2.935a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32.197 32.197 0 0 0 .813-.728" />
+    <path d="M19.43 12.935c.357-.967.57-1.955.57-2.935a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .813-.728" />
     <circle cx="12" cy="10" r="3" />
     <path d="m16 18 2 2 4-4" />
   </>
@@ -9907,7 +9922,7 @@ export function MapPinPenIcon(props: IconComponentProps) {
 
 const MapPinPlusPaths = (
   <>
-    <path d="M19.914 11.105A7.298 7.298 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738" />
+    <path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738" />
     <circle cx="12" cy="10" r="3" />
     <path d="M16 18h6" />
     <path d="M19 15v6" />
@@ -9932,7 +9947,7 @@ export function MapPinPlusInsideIcon(props: IconComponentProps) {
 
 const MapPinXPaths = (
   <>
-    <path d="M19.752 11.901A7.78 7.78 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 19 19 0 0 0 .09-.077" />
+    <path d="M19.752 11.901A7.8 7.8 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0l.09-.077" />
     <circle cx="12" cy="10" r="3" />
     <path d="m21.5 15.5-5 5" />
     <path d="m21.5 20.5-5-5" />
@@ -9958,8 +9973,8 @@ export function MapPinXInsideIcon(props: IconComponentProps) {
 const MapPinnedPaths = (
   <>
     <path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" />
+    <path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" />
     <circle cx="12" cy="8" r="2" />
-    <path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712" />
   </>
 );
 
@@ -9997,15 +10012,17 @@ export function MegaphoneOffIcon(props: IconComponentProps) {
 
 const MemoryStickPaths = (
   <>
-    <path d="M6 19v-3" />
-    <path d="M10 19v-3" />
-    <path d="M14 19v-3" />
-    <path d="M18 19v-3" />
-    <path d="M8 11V9" />
-    <path d="M16 11V9" />
-    <path d="M12 11V9" />
-    <path d="M2 15h20" />
-    <path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.1a2 2 0 0 0 0 3.837V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5.1a2 2 0 0 0 0-3.837Z" />
+    <path d="M12 12v-2" />
+    <path d="M12 18v-2" />
+    <path d="M16 12v-2" />
+    <path d="M16 18v-2" />
+    <path d="M2 11h1.5" />
+    <path d="M20 18v-2" />
+    <path d="M20.5 11H22" />
+    <path d="M4 18v-2" />
+    <path d="M8 12v-2" />
+    <path d="M8 18v-2" />
+    <rect x="2" y="6" width="20" height="10" rx="2" />
   </>
 );
 
@@ -10105,7 +10122,7 @@ export function MessageCirclePlusIcon(props: IconComponentProps) {
 const MessageCircleQuestionMarkPaths = (
   <>
     <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
   </>
 );
@@ -10117,8 +10134,8 @@ export function MessageCircleQuestionMarkIcon(props: IconComponentProps) {
 const MessageCircleReplyPaths = (
   <>
     <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-    <path d="m10 15-3-3 3-3" />
-    <path d="M7 12h8a2 2 0 0 1 2 2v1" />
+    <path d="M8 12h6a2 2 0 0 1 2 2v1" />
+    <path d="m11 15-3-3 3-3" />
   </>
 );
 
@@ -10164,19 +10181,16 @@ export function MessageSquareCodeIcon(props: IconComponentProps) {
 
 const MessageSquareDashedPaths = (
   <>
-    <path d="M12 19h.01" />
-    <path d="M12 3h.01" />
-    <path d="M16 19h.01" />
-    <path d="M16 3h.01" />
-    <path d="M2 13h.01" />
-    <path d="M2 17v4.286a.71.71 0 0 0 1.212.502l2.202-2.202A2 2 0 0 1 6.828 19H8" />
-    <path d="M2 5a2 2 0 0 1 2-2" />
-    <path d="M2 9h.01" />
-    <path d="M20 3a2 2 0 0 1 2 2" />
-    <path d="M22 13h.01" />
-    <path d="M22 17a2 2 0 0 1-2 2" />
-    <path d="M22 9h.01" />
-    <path d="M8 3h.01" />
+    <path d="M14 3h2" />
+    <path d="M16 19h-2" />
+    <path d="M2 12v-2" />
+    <path d="M2 16v5.286a.71.71 0 0 0 1.212.502l1.149-1.149" />
+    <path d="M20 19a2 2 0 0 0 2-2v-1" />
+    <path d="M22 10v2" />
+    <path d="M22 6V5a2 2 0 0 0-2-2" />
+    <path d="M4 3a2 2 0 0 0-2 2v1" />
+    <path d="M8 19h2" />
+    <path d="M8 3h2" />
   </>
 );
 
@@ -10282,9 +10296,9 @@ export function MessageSquareQuoteIcon(props: IconComponentProps) {
 
 const MessageSquareReplyPaths = (
   <>
-    <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-    <path d="m10 8-3 3 3 3" />
-    <path d="M17 14v-1a2 2 0 0 0-2-2H7" />
+    <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.7.7 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+    <path d="M16 14v-1a2 2 0 0 0-2-2H8" />
+    <path d="m11 8-3 3 3 3" />
   </>
 );
 
@@ -10354,17 +10368,16 @@ export function MessagesSquareIcon(props: IconComponentProps) {
 
 const MicrochipPaths = (
   <>
+    <path d="M10 12h4" />
+    <path d="M10 17h4" />
+    <path d="M10 7h4" />
     <path d="M18 12h2" />
-    <path d="M18 16h2" />
-    <path d="M18 20h2" />
-    <path d="M18 4h2" />
-    <path d="M18 8h2" />
+    <path d="M18 18h2" />
+    <path d="M18 6h2" />
     <path d="M4 12h2" />
-    <path d="M4 16h2" />
-    <path d="M4 20h2" />
-    <path d="M4 4h2" />
-    <path d="M4 8h2" />
-    <path d="M8 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-1.5c-.276 0-.494.227-.562.495a2 2 0 0 1-3.876 0C9.994 2.227 9.776 2 9.5 2z" />
+    <path d="M4 18h2" />
+    <path d="M4 6h2" />
+    <rect x="6" y="2" width="12" height="20" rx="2" />
   </>
 );
 
@@ -10376,7 +10389,7 @@ const MilestonePaths = (
   <>
     <path d="M12 13v8" />
     <path d="M12 3v3" />
-    <path d="M4 6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h13a2 2 0 0 0 1.152-.365l3.424-2.317a1 1 0 0 0 0-1.635l-3.424-2.318A2 2 0 0 0 17 6z" />
+    <path d="M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />
   </>
 );
 
@@ -10447,11 +10460,11 @@ export function MonitorDownIcon(props: IconComponentProps) {
 
 const MonitorOffPaths = (
   <>
-    <path d="M17 17H4a2 2 0 0 1-2-2V5c0-1.5 1-2 1-2" />
-    <path d="M22 15V5a2 2 0 0 0-2-2H9" />
-    <path d="M8 21h8" />
     <path d="M12 17v4" />
+    <path d="M17 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 1.184-1.826" />
     <path d="m2 2 20 20" />
+    <path d="M8 21h8" />
+    <path d="M8.656 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-.293 1.042" />
   </>
 );
 
@@ -10488,10 +10501,10 @@ export function MonitorPlayIcon(props: IconComponentProps) {
 
 const MonitorSmartphonePaths = (
   <>
-    <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
-    <path d="M10 19v-3.96 3.15" />
-    <path d="M7 19h5" />
-    <rect width="6" height="10" x="16" y="12" rx="2" />
+    <path d="M10 14v4" />
+    <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />
+    <path d="M7 18h4" />
+    <rect x="15" y="9" width="7" height="12" rx="2" />
   </>
 );
 
@@ -10580,8 +10593,8 @@ export function MouseOffIcon(props: IconComponentProps) {
 
 const MousePointerPaths = (
   <>
-    <path d="M12.586 12.586 19 19" />
-    <path d="M3.688 3.037a.497.497 0 0 0-.651.651l6.5 15.999a.501.501 0 0 0 .947-.062l1.569-6.083a2 2 0 0 1 1.448-1.479l6.124-1.579a.5.5 0 0 0 .063-.947z" />
+    <path d="M12.79 14.52a3 3 0 0 1 1.73-1.73l4.98-1.92a1 1 0 0 0-.13-1.8l-15-6a1 1 0 0 0-1.3 1.3l6 15a1 1 0 0 0 1.86-.01z" />
+    <path d="M13.47 13.47 21 21" />
   </>
 );
 
@@ -10642,8 +10655,8 @@ export function MoveDiagonalIcon(props: IconComponentProps) {
 
 const MoveDownPaths = (
   <>
-    <path d="M8 18L12 22L16 18" />
-    <path d="M12 2V22" />
+    <path d="m8 18 4 4 4-4" />
+    <path d="M12 2v20" />
   </>
 );
 
@@ -10653,8 +10666,8 @@ export function MoveDownIcon(props: IconComponentProps) {
 
 const MoveDownLeftPaths = (
   <>
-    <path d="M11 19H5V13" />
-    <path d="M19 5L5 19" />
+    <path d="M11 19H5v-6" />
+    <path d="M19 5 5 19" />
   </>
 );
 
@@ -10664,8 +10677,8 @@ export function MoveDownLeftIcon(props: IconComponentProps) {
 
 const MoveDownRightPaths = (
   <>
-    <path d="M19 13V19H13" />
-    <path d="M5 5L19 19" />
+    <path d="M19 13v6h-6" />
+    <path d="m5 5 14 14" />
   </>
 );
 
@@ -10687,8 +10700,8 @@ export function MoveHorizontalIcon(props: IconComponentProps) {
 
 const MoveLeftPaths = (
   <>
-    <path d="M6 8L2 12L6 16" />
-    <path d="M2 12H22" />
+    <path d="m6 8-4 4 4 4" />
+    <path d="M2 12h20" />
   </>
 );
 
@@ -10698,8 +10711,8 @@ export function MoveLeftIcon(props: IconComponentProps) {
 
 const MoveRightPaths = (
   <>
-    <path d="M18 8L22 12L18 16" />
-    <path d="M2 12H22" />
+    <path d="m18 8 4 4-4 4" />
+    <path d="M2 12h20" />
   </>
 );
 
@@ -10709,8 +10722,8 @@ export function MoveRightIcon(props: IconComponentProps) {
 
 const MoveUpPaths = (
   <>
-    <path d="M8 6L12 2L16 6" />
-    <path d="M12 2V22" />
+    <path d="m8 6 4-4 4 4" />
+    <path d="M12 2v20" />
   </>
 );
 
@@ -10720,8 +10733,8 @@ export function MoveUpIcon(props: IconComponentProps) {
 
 const MoveUpLeftPaths = (
   <>
-    <path d="M5 11V5H11" />
-    <path d="M5 5L19 19" />
+    <path d="M5 11V5h6" />
+    <path d="m5 5 14 14" />
   </>
 );
 
@@ -10731,8 +10744,8 @@ export function MoveUpLeftIcon(props: IconComponentProps) {
 
 const MoveUpRightPaths = (
   <>
-    <path d="M13 5H19V11" />
-    <path d="M19 5L5 19" />
+    <path d="M13 5h6v6" />
+    <path d="M19 5 5 19" />
   </>
 );
 
@@ -10752,7 +10765,9 @@ export function MoveVerticalIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{MoveVerticalPaths}</SvgIcon>;
 }
 
-const NavigationPaths = <polygon points="3 11 22 2 13 21 11 13 3 11" />;
+const NavigationPaths = (
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+);
 
 export function NavigationIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{NavigationPaths}</SvgIcon>;
@@ -10760,9 +10775,9 @@ export function NavigationIcon(props: IconComponentProps) {
 
 const Navigation2OffPaths = (
   <>
-    <path d="M9.31 9.31 5 21l7-4 7 4-1.17-3.17" />
-    <path d="M14.53 8.88 12 2l-1.17 3.17" />
-    <line x1="2" x2="22" y1="2" y2="22" />
+    <path d="m10.26 4.6.81-1.98a1 1 0 0 1 1.86 0l3.25 7.9" />
+    <path d="m2 2 20 20" />
+    <path d="M20 19.97a1 1 0 0 1-1.43.93l-5.28-2.5a3 3 0 0 0-2.58 0l-5.28 2.5a1 1 0 0 1-1.36-1.28L8.61 8.61" />
   </>
 );
 
@@ -10772,9 +10787,9 @@ export function Navigation2OffIcon(props: IconComponentProps) {
 
 const NavigationOffPaths = (
   <>
-    <path d="M8.43 8.43 3 11l8 2 2 8 2.57-5.43" />
-    <path d="M17.39 11.73 22 2l-9.73 4.61" />
-    <line x1="2" x2="22" y1="2" y2="22" />
+    <path d="m11.9 6.25 7.72-3.18a1 1 0 0 1 1.3 1.31l-3.17 7.71" />
+    <path d="m16.1 16.1-2.17 5.28a1 1 0 0 1-1.87-.04l-2.03-5.58a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8L7.9 7.9" />
+    <path d="m2 2 20 20" />
   </>
 );
 
@@ -10982,8 +10997,8 @@ export function OctagonXIcon(props: IconComponentProps) {
 
 const OptionPaths = (
   <>
-    <path d="M3 3h6l6 18h6" />
     <path d="M14 3h7" />
+    <path d="M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21" />
   </>
 );
 
@@ -10993,11 +11008,11 @@ export function OptionIcon(props: IconComponentProps) {
 
 const PackageCheckPaths = (
   <>
-    <path d="m16 16 2 2 4-4" />
-    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
-    <path d="m7.5 4.27 9 5.15" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" x2="12" y1="22" y2="12" />
+    <path d="M12 22V12" />
+    <path d="m16 17 2 2 4-4" />
+    <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+    <path d="M3.29 7 12 12l8.71-5" />
+    <path d="m7.5 4.27 8.997 5.148" />
   </>
 );
 
@@ -11007,11 +11022,11 @@ export function PackageCheckIcon(props: IconComponentProps) {
 
 const PackageMinusPaths = (
   <>
-    <path d="M16 16h6" />
-    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
-    <path d="m7.5 4.27 9 5.15" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" x2="12" y1="22" y2="12" />
+    <path d="M12 22V12" />
+    <path d="M16 17h6" />
+    <path d="M21 13V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" />
+    <path d="M3.29 7 12 12l8.71-5" />
+    <path d="m7.5 4.27 8.997 5.148" />
   </>
 );
 
@@ -11022,9 +11037,9 @@ export function PackageMinusIcon(props: IconComponentProps) {
 const PackageOpenPaths = (
   <>
     <path d="M12 22v-9" />
-    <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
+    <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />
     <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />
-    <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z" />
+    <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" />
   </>
 );
 
@@ -11034,12 +11049,12 @@ export function PackageOpenIcon(props: IconComponentProps) {
 
 const PackagePlusPaths = (
   <>
-    <path d="M16 16h6" />
-    <path d="M19 13v6" />
-    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
-    <path d="m7.5 4.27 9 5.15" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" x2="12" y1="22" y2="12" />
+    <path d="M12 22V12" />
+    <path d="M16 17h6" />
+    <path d="M19 14v6" />
+    <path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955" />
+    <path d="M3.29 7 12 12l8.71-5" />
+    <path d="m7.5 4.27 8.997 5.148" />
   </>
 );
 
@@ -11049,12 +11064,12 @@ export function PackagePlusIcon(props: IconComponentProps) {
 
 const PackageSearchPaths = (
   <>
-    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
-    <path d="m7.5 4.27 9 5.15" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" x2="12" y1="22" y2="12" />
-    <circle cx="18.5" cy="15.5" r="2.5" />
-    <path d="M20.27 17.27 22 19" />
+    <path d="M12 22V12" />
+    <path d="M20.27 18.27 22 20" />
+    <path d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559" />
+    <path d="M3.29 7 12 12l8.71-5" />
+    <path d="m7.5 4.27 8.997 5.148" />
+    <circle cx="18.5" cy="16.5" r="2.5" />
   </>
 );
 
@@ -11064,11 +11079,12 @@ export function PackageSearchIcon(props: IconComponentProps) {
 
 const PackageXPaths = (
   <>
-    <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14" />
-    <path d="m7.5 4.27 9 5.15" />
-    <polyline points="3.29 7 12 12 20.71 7" />
-    <line x1="12" x2="12" y1="22" y2="12" />
-    <path d="m17 13 5 5m-5 0 5-5" />
+    <path d="M12 22V12" />
+    <path d="m16.5 14.5 5 5" />
+    <path d="m16.5 19.5 5-5" />
+    <path d="M21 10.5V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.13-.074" />
+    <path d="M3.29 7 12 12l8.71-5" />
+    <path d="m7.5 4.27 8.997 5.148" />
   </>
 );
 
@@ -11078,10 +11094,10 @@ export function PackageXIcon(props: IconComponentProps) {
 
 const PaintBucketPaths = (
   <>
-    <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z" />
-    <path d="m5 2 5 5" />
-    <path d="M2 13h15" />
-    <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z" />
+    <path d="M11 7 6 2" />
+    <path d="M18.992 12H2.041" />
+    <path d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595" />
+    <path d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33" />
   </>
 );
 
@@ -11399,8 +11415,8 @@ export function ParkingMeterIcon(props: IconComponentProps) {
 
 const ParkingSquarePaths = (
   <>
+    <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
     <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
   </>
 );
 
@@ -11410,8 +11426,8 @@ export function ParkingSquareIcon(props: IconComponentProps) {
 
 const SquareParkingPaths = (
   <>
+    <path d="M9 12h4a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V16" />
     <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
   </>
 );
 
@@ -11421,11 +11437,11 @@ export function SquareParkingIcon(props: IconComponentProps) {
 
 const ParkingSquareOffPaths = (
   <>
-    <path d="M3.6 3.6A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.59 1.41" />
-    <path d="M3 8.7V19a2 2 0 0 0 2 2h10.3" />
-    <path d="m2 2 20 20" />
-    <path d="M13 13a3 3 0 1 0 0-6H9v2" />
-    <path d="M9 17v-2.3" />
+    <path d="M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9" />
+    <path d="M15.343 21H5a2 2 0 0 1-2-2V8.657" />
+    <path d="M22 22 2 2" />
+    <path d="M3.586 3.586A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.586 1.414" />
+    <path d="M9 14.657V16" />
   </>
 );
 
@@ -11435,11 +11451,11 @@ export function ParkingSquareOffIcon(props: IconComponentProps) {
 
 const SquareParkingOffPaths = (
   <>
-    <path d="M3.6 3.6A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.59 1.41" />
-    <path d="M3 8.7V19a2 2 0 0 0 2 2h10.3" />
-    <path d="m2 2 20 20" />
-    <path d="M13 13a3 3 0 1 0 0-6H9v2" />
-    <path d="M9 17v-2.3" />
+    <path d="M12 12h1a2 2 0 0 0 0-4H9.5a.5.5 0 0 0-.5.5V9" />
+    <path d="M15.343 21H5a2 2 0 0 1-2-2V8.657" />
+    <path d="M22 22 2 2" />
+    <path d="M3.586 3.586A2 2 0 0 1 5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-.586 1.414" />
+    <path d="M9 14.657V16" />
   </>
 );
 
@@ -11493,9 +11509,9 @@ export function PenOffIcon(props: IconComponentProps) {
 
 const PenToolPaths = (
   <>
-    <path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" />
-    <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" />
-    <path d="m2.3 2.3 7.286 7.286" />
+    <path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18" />
+    <path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z" />
+    <path d="m3 3 6.586 6.586" />
     <circle cx="11" cy="11" r="2" />
   </>
 );
@@ -11565,10 +11581,10 @@ export function PentagonIcon(props: IconComponentProps) {
 
 const PersonStandingPaths = (
   <>
-    <circle cx="12" cy="5" r="1" />
-    <path d="m9 20 3-6 3 6" />
-    <path d="m6 8 6 2 6-2" />
-    <path d="M12 10v4" />
+    <path d="M12 8v6" />
+    <path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21" />
+    <path d="M5 6s3.5 2 7 2 7-2 7-2" />
+    <circle cx="12" cy="4" r="1" fill="currentColor" />
   </>
 );
 
@@ -11578,9 +11594,9 @@ export function PersonStandingIcon(props: IconComponentProps) {
 
 const PhilippinePesoPaths = (
   <>
-    <path d="M20 11H4" />
-    <path d="M20 7H4" />
-    <path d="M7 21V4a1 1 0 0 1 1-1h4a1 1 0 0 1 0 12H7" />
+    <path d="M4 12h16" />
+    <path d="M4 8h16" />
+    <path d="M6 20V5a1 1 0 0 1 1-1h5a6 6 0 0 1 0 12H6" />
   </>
 );
 
@@ -11763,7 +11779,7 @@ export function PinOffIcon(props: IconComponentProps) {
 }
 
 const PlanePaths = (
-  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" />
 );
 
 export function PlaneIcon(props: IconComponentProps) {
@@ -11773,7 +11789,7 @@ export function PlaneIcon(props: IconComponentProps) {
 const PlaneLandingPaths = (
   <>
     <path d="M2 22h20" />
-    <path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z" />
+    <path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38" />
   </>
 );
 
@@ -11784,7 +11800,7 @@ export function PlaneLandingIcon(props: IconComponentProps) {
 const PlaneTakeoffPaths = (
   <>
     <path d="M2 22h20" />
-    <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" />
+    <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" />
   </>
 );
 
@@ -11795,9 +11811,9 @@ export function PlaneTakeoffIcon(props: IconComponentProps) {
 const PlugPaths = (
   <>
     <path d="M12 22v-5" />
-    <path d="M9 8V2" />
     <path d="M15 8V2" />
-    <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+    <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" />
+    <path d="M9 8V2" />
   </>
 );
 
@@ -11846,10 +11862,13 @@ export function PocketKnifeIcon(props: IconComponentProps) {
 
 const PodcastPaths = (
   <>
-    <path d="M13 17a1 1 0 1 0-2 0l.5 4.5a0.5 0.5 0 0 0 1 0z" fill="currentColor" />
-    <path d="M16.85 18.58a9 9 0 1 0-9.7 0" />
-    <path d="M8 14a5 5 0 1 1 8 0" />
-    <circle cx="12" cy="11" r="1" fill="currentColor" />
+    <path d="M12 17v4" />
+    <path d="M18 11a6 6 0 0 0-3-5.197" />
+    <path d="M2 11a10 10 0 0 1 5-8.662" />
+    <path d="M22 11a10 10 0 0 0-5-8.662" />
+    <path d="M6 11a6 6 0 0 1 3-5.197" />
+    <path d="M9 21h6" />
+    <rect x="10" y="9" width="4" height="8" rx="2" />
   </>
 );
 
@@ -11860,9 +11879,9 @@ export function PodcastIcon(props: IconComponentProps) {
 const PointerPaths = (
   <>
     <path d="M22 14a8 8 0 0 1-8 8" />
-    <path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
-    <path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1" />
-    <path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10" />
+    <path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+    <path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1" />
+    <path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10" />
     <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
   </>
 );
@@ -11888,10 +11907,8 @@ export function PointerOffIcon(props: IconComponentProps) {
 
 const PoundSterlingPaths = (
   <>
-    <path d="M18 7c0-5.333-8-5.333-8 0" />
-    <path d="M10 7v14" />
-    <path d="M6 21h12" />
-    <path d="M6 13h10" />
+    <path d="M17 18a2 2 0 0 1-2 2H5a3 3 0 0 0 3-3V8a4 4 0 0 1 8 0" />
+    <path d="M6 12h7" />
   </>
 );
 
@@ -12034,10 +12051,10 @@ const RadarPaths = (
   <>
     <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
     <path d="M4 6h.01" />
-    <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" />
-    <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" />
+    <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" />
+    <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" />
     <path d="M12 18h.01" />
-    <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" />
+    <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" />
     <circle cx="12" cy="12" r="2" />
     <path d="m13.41 10.59 5.66-5.66" />
   </>
@@ -12109,9 +12126,9 @@ export function RatioIcon(props: IconComponentProps) {
 
 const ReceiptCentPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-    <path d="M12 6.5v11" />
-    <path d="M15 9.4a4 4 0 1 0 0 5.2" />
+    <path d="M12 7v10" />
+    <path d="M14.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
   </>
 );
 
@@ -12121,9 +12138,9 @@ export function ReceiptCentIcon(props: IconComponentProps) {
 
 const ReceiptEuroPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <path d="M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
     <path d="M8 12h5" />
-    <path d="M16 9.5a4 4 0 1 0 0 5.2" />
   </>
 );
 
@@ -12133,10 +12150,10 @@ export function ReceiptEuroIcon(props: IconComponentProps) {
 
 const ReceiptIndianRupeePaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-    <path d="M8 7h8" />
-    <path d="M12 17.5 8 15h1a4 4 0 0 0 0-8" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
     <path d="M8 11h8" />
+    <path d="M8 7h8" />
+    <path d="M9 7a4 4 0 0 1 0 8H8l3 2" />
   </>
 );
 
@@ -12146,11 +12163,11 @@ export function ReceiptIndianRupeeIcon(props: IconComponentProps) {
 
 const ReceiptJapaneseYenPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
     <path d="m12 10 3-3" />
-    <path d="m9 7 3 3v7.5" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
     <path d="M9 11h6" />
     <path d="M9 15h6" />
+    <path d="m9 7 3 3v7" />
   </>
 );
 
@@ -12160,9 +12177,9 @@ export function ReceiptJapaneseYenIcon(props: IconComponentProps) {
 
 const ReceiptPoundSterlingPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <path d="M10 17V9.5a1 1 0 0 1 5 0" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
     <path d="M8 13h5" />
-    <path d="M10 17V9.5a2.5 2.5 0 0 1 5 0" />
     <path d="M8 17h7" />
   </>
 );
@@ -12173,9 +12190,9 @@ export function ReceiptPoundSterlingIcon(props: IconComponentProps) {
 
 const ReceiptRussianRublePaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+    <path d="M8 11h5a2 2 0 0 0 0-4h-3v10" />
     <path d="M8 15h5" />
-    <path d="M8 11h5a2 2 0 1 0 0-4h-3v10" />
   </>
 );
 
@@ -12185,9 +12202,9 @@ export function ReceiptRussianRubleIcon(props: IconComponentProps) {
 
 const ReceiptSwissFrancPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
-    <path d="M10 17V7h5" />
     <path d="M10 11h4" />
+    <path d="M10 17V7h5" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
     <path d="M8 15h5" />
   </>
 );
@@ -12198,10 +12215,10 @@ export function ReceiptSwissFrancIcon(props: IconComponentProps) {
 
 const ReceiptTextPaths = (
   <>
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <path d="M13 16H8" />
     <path d="M14 8H8" />
     <path d="M16 12H8" />
-    <path d="M13 16H8" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
   </>
 );
 
@@ -12211,9 +12228,9 @@ export function ReceiptTextIcon(props: IconComponentProps) {
 
 const ReceiptTurkishLiraPaths = (
   <>
-    <path d="M10 6.5v11a5.5 5.5 0 0 0 5.5-5.5" />
+    <path d="M10 7v10a5 5 0 0 0 5-5" />
     <path d="m14 8-6 3" />
-    <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z" />
+    <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
   </>
 );
 
@@ -12245,13 +12262,13 @@ export function RectangleEllipsisIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{RectangleEllipsisPaths}</SvgIcon>;
 }
 
-const RectangleHorizontalPaths = <rect width="20" height="12" x="2" y="6" rx="2" />;
+const RectangleHorizontalPaths = <rect x="2" y="5" width="20" height="14" rx="2" />;
 
 export function RectangleHorizontalIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{RectangleHorizontalPaths}</SvgIcon>;
 }
 
-const RectangleVerticalPaths = <rect width="12" height="20" x="6" y="2" rx="2" />;
+const RectangleVerticalPaths = <rect width="14" height="20" x="5" y="2" rx="2" />;
 
 export function RectangleVerticalIcon(props: IconComponentProps) {
   return <SvgIcon {...props}>{RectangleVerticalPaths}</SvgIcon>;
@@ -12259,11 +12276,11 @@ export function RectangleVerticalIcon(props: IconComponentProps) {
 
 const RecyclePaths = (
   <>
-    <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5" />
-    <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12" />
+    <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5" />
+    <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12" />
     <path d="m14 16-3 3 3 3" />
     <path d="M8.293 13.596 7.196 9.5 3.1 10.598" />
-    <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843" />
+    <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843" />
     <path d="m13.378 9.633 4.096 1.098 1.097-4.096" />
   </>
 );
@@ -12326,9 +12343,9 @@ export function RefreshCwIcon(props: IconComponentProps) {
 
 const RefreshCwOffPaths = (
   <>
-    <path d="M21 8L18.74 5.74A9.75 9.75 0 0 0 12 3C11 3 10.03 3.16 9.13 3.47" />
+    <path d="m21 8-2.26-2.26A9.75 9.75 0 0 0 12 3c-1 0-1.97.16-2.87.47" />
     <path d="M8 16H3v5" />
-    <path d="M3 12C3 9.51 4 7.26 5.64 5.64" />
+    <path d="M3 12c0-2.49 1-4.74 2.64-6.36" />
     <path d="m3 16 2.26 2.26A9.75 9.75 0 0 0 12 21c2.49 0 4.74-1 6.36-2.64" />
     <path d="M21 12c0 1-.16 1.97-.47 2.87" />
     <path d="M21 3v5h-5" />
@@ -12345,7 +12362,7 @@ const RegexPaths = (
     <path d="M17 3v10" />
     <path d="m12.67 5.5 8.66 5" />
     <path d="m12.67 10.5 8.66-5" />
-    <path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z" />
+    <path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2z" />
   </>
 );
 
@@ -12450,9 +12467,9 @@ export function RewindIcon(props: IconComponentProps) {
 
 const Rotate3dPaths = (
   <>
-    <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2" />
     <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
-    <path d="M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4" />
+    <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
+    <path d="M21.798 11A10 5 0 1 0 19 15.57" />
   </>
 );
 
@@ -12473,11 +12490,11 @@ export function RotateCcwIcon(props: IconComponentProps) {
 
 const RotateCcwKeyPaths = (
   <>
-    <path d="m14.5 9.5 1 1" />
-    <path d="m15.5 8.5-4 4" />
+    <path d="M12 7v6" />
+    <path d="M12 9h2" />
     <path d="M3 12a9 9 0 1 0 9-9 9.74 9.74 0 0 0-6.74 2.74L3 8" />
     <path d="M3 3v5h5" />
-    <circle cx="10" cy="14" r="2" />
+    <circle cx="12" cy="15" r="2" />
   </>
 );
 
@@ -12522,9 +12539,9 @@ export function RotateCwSquareIcon(props: IconComponentProps) {
 
 const RoutePaths = (
   <>
-    <circle cx="6" cy="19" r="3" />
-    <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
-    <circle cx="18" cy="5" r="3" />
+    <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+    <circle cx="18" cy="19" r="3" />
+    <circle cx="6" cy="5" r="3" />
   </>
 );
 
@@ -12591,13 +12608,14 @@ export function RulerIcon(props: IconComponentProps) {
 
 const RulerDimensionLinePaths = (
   <>
-    <path d="M12 15v-3.014" />
-    <path d="M16 15v-3.014" />
-    <path d="M20 6H4" />
-    <path d="M20 8V4" />
-    <path d="M4 8V4" />
-    <path d="M8 15v-3.014" />
-    <rect x="3" y="12" width="18" height="7" rx="1" />
+    <path d="M10 15v-3" />
+    <path d="M14 15v-3" />
+    <path d="M18 15v-3" />
+    <path d="M2 8V4" />
+    <path d="M22 6H2" />
+    <path d="M22 8V4" />
+    <path d="M6 15v-3" />
+    <rect x="2" y="12" width="20" height="8" rx="2" />
   </>
 );
 
@@ -12607,8 +12625,8 @@ export function RulerDimensionLineIcon(props: IconComponentProps) {
 
 const RussianRublePaths = (
   <>
-    <path d="M6 11h8a4 4 0 0 0 0-8H9v18" />
-    <path d="M6 15h8" />
+    <path d="M4 16h6" />
+    <path d="M7 20V5a1 1 0 0 1 1-1h6a4 4 0 0 1 0 8H4" />
   </>
 );
 
@@ -12618,10 +12636,10 @@ export function RussianRubleIcon(props: IconComponentProps) {
 
 const SatelliteDishPaths = (
   <>
-    <path d="M4 10a7.31 7.31 0 0 0 10 10Z" />
-    <path d="m9 15 3-3" />
-    <path d="M17 13a6 6 0 0 0-6-6" />
-    <path d="M21 13A10 10 0 0 0 11 3" />
+    <path d="M18 12a6 6 0 0 0-6-6" />
+    <path d="M2.824 10.459a8 8 0 0 0 10.717 10.717c.558-.276.623-1.012.183-1.452l-9.448-9.448c-.44-.44-1.176-.375-1.452.183" />
+    <path d="M22 12A10 10 0 0 0 12 2" />
+    <path d="m9 15 4-4" />
   </>
 );
 
@@ -12631,10 +12649,10 @@ export function SatelliteDishIcon(props: IconComponentProps) {
 
 const SaudiRiyalPaths = (
   <>
-    <path d="m20 19.5-5.5 1.2" />
-    <path d="M14.5 4v11.22a1 1 0 0 0 1.242.97L20 15.2" />
-    <path d="m2.978 19.351 5.549-1.363A2 2 0 0 0 10 16V2" />
-    <path d="M20 10 4 13.5" />
+    <path d="M10 2.977v13.19a2 2 0 0 1-1.23 1.846L4 19.999" />
+    <path d="M14 4v9.523a1 1 0 0 0 1.371.928L19 13" />
+    <path d="m19 18-5 2" />
+    <path d="M19 8 4 14" />
   </>
 );
 
@@ -12662,7 +12680,6 @@ const SaveOffPaths = (
     <path d="M17 21v-4" />
     <path d="m2 2 20 20" />
     <path d="M20.41 20.41A2 2 0 0 1 19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 .59-1.41" />
-    <path d="M29.5 11.5s5 5 4 5" />
     <path d="M9 3h6.2a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V15" />
   </>
 );
@@ -12673,11 +12690,11 @@ export function SaveOffIcon(props: IconComponentProps) {
 
 const ScalePaths = (
   <>
-    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
-    <path d="M7 21h10" />
     <path d="M12 3v18" />
-    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+    <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+    <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+    <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+    <path d="M7 21h10" />
   </>
 );
 
@@ -12836,10 +12853,10 @@ export function ScanTextIcon(props: IconComponentProps) {
 const SchoolPaths = (
   <>
     <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
-    <path d="M18 5v16" />
+    <path d="M18 4.933V21" />
     <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" />
     <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11" />
-    <path d="M6 5v16" />
+    <path d="M6 4.933V21" />
     <circle cx="12" cy="9" r="2" />
   </>
 );
@@ -12979,8 +12996,8 @@ export function SectionIcon(props: IconComponentProps) {
 
 const SendHorizontalPaths = (
   <>
-    <path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z" />
-    <path d="M6 12h16" />
+    <path d="M22 12H6" />
+    <path d="M3.1 5.43a1 1 0 0 1 1.28-1.35l17 7a1 1 0 0 1 0 1.84l-17 7a1 1 0 0 1-1.28-1.35l2.5-5.28a3 3 0 0 0 0-2.58z" />
   </>
 );
 
@@ -13063,9 +13080,9 @@ export function ServerCrashIcon(props: IconComponentProps) {
 const ServerOffPaths = (
   <>
     <path d="M7 2h13a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5" />
-    <path d="M10 10 2.5 2.5C2 2 2 2.5 2 5v3a2 2 0 0 0 2 2h6z" />
+    <path d="M10 10 2.5 2.5C2 2 2 2.5 2 5v3a2 2 0 0 0 2 2z" />
     <path d="M22 17v-1a2 2 0 0 0-2-2h-1" />
-    <path d="M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16.5l1-.5.5.5-8-8H4z" />
+    <path d="M4 14a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16.5l1-.5.5.5-8-8z" />
     <path d="M6 18h.01" />
     <path d="m2 2 20 20" />
   </>
@@ -13151,7 +13168,7 @@ const ShieldOffPaths = (
   <>
     <path d="m2 2 20 20" />
     <path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71" />
-    <path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264" />
+    <path d="M9.309 3.652A12.3 12.3 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a10 10 0 0 1-.08 1.264" />
   </>
 );
 
@@ -13174,7 +13191,7 @@ export function ShieldPlusIcon(props: IconComponentProps) {
 const ShieldQuestionMarkPaths = (
   <>
     <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-    <path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3" />
+    <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
     <path d="M12 17h.01" />
   </>
 );
@@ -13209,11 +13226,11 @@ export function ShieldXIcon(props: IconComponentProps) {
 
 const ShipPaths = (
   <>
-    <path d="M12 10.189V14" />
-    <path d="M12 2v3" />
-    <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
-    <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" />
-    <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+    <path d="M12 2v2" />
+    <path d="M12 9.189V13" />
+    <path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" />
+    <path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76" />
+    <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
   </>
 );
 
@@ -13222,7 +13239,7 @@ export function ShipIcon(props: IconComponentProps) {
 }
 
 const ShirtPaths = (
-  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23" />
 );
 
 export function ShirtIcon(props: IconComponentProps) {
@@ -13247,12 +13264,12 @@ export function ShoppingBasketIcon(props: IconComponentProps) {
 
 const ShredderPaths = (
   <>
+    <path d="M4 13V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
     <path d="M10 22v-5" />
     <path d="M14 19v-2" />
-    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
     <path d="M18 20v-3" />
     <path d="M2 13h20" />
-    <path d="M20 13V7l-5-5H6a2 2 0 0 0-2 2v9" />
     <path d="M6 20v-3" />
   </>
 );
@@ -13346,7 +13363,7 @@ const SignpostPaths = (
   <>
     <path d="M12 13v8" />
     <path d="M12 3v3" />
-    <path d="M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z" />
+    <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" />
   </>
 );
 
@@ -13440,8 +13457,8 @@ export function SlidersVerticalIcon(props: IconComponentProps) {
 
 const SmartphoneChargingPaths = (
   <>
-    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
     <path d="M12.667 8 10 12h4l-2.667 4" />
+    <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
   </>
 );
 
@@ -13451,7 +13468,7 @@ export function SmartphoneChargingIcon(props: IconComponentProps) {
 
 const SmartphoneNfcPaths = (
   <>
-    <rect width="7" height="12" x="2" y="6" rx="1" />
+    <rect width="7" height="12" x="2" y="6" rx="2" />
     <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
     <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
     <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
@@ -13491,7 +13508,7 @@ export function SpeakerIcon(props: IconComponentProps) {
 
 const SpeechPaths = (
   <>
-    <path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.77 5.77 0 0 1 .029 2.758L2 20" />
+    <path d="M8.8 20v-4.1l1.9.2a2.3 2.3 0 0 0 2.164-2.1V8.3A5.37 5.37 0 0 0 2 8.25c0 2.8.656 3.054 1 4.55a5.8 5.8 0 0 1 .029 2.758L2 20" />
     <path d="M19.8 17.8a7.5 7.5 0 0 0 .003-10.603" />
     <path d="M17 15a3.5 3.5 0 0 0-.025-4.975" />
   </>
@@ -13503,9 +13520,9 @@ export function SpeechIcon(props: IconComponentProps) {
 
 const SpellCheckPaths = (
   <>
-    <path d="m6 16 6-12 6 12" />
-    <path d="M8 12h8" />
-    <path d="m16 20 2 2 4-4" />
+    <path d="m20 15-5.5 5.5L12 18" />
+    <path d="m4 16 6-12 5.115 10.23" />
+    <path d="M6 12h8" />
   </>
 );
 
@@ -13578,16 +13595,16 @@ export function SpotlightIcon(props: IconComponentProps) {
 
 const SprayCanPaths = (
   <>
-    <path d="M3 3h.01" />
-    <path d="M7 5h.01" />
-    <path d="M11 7h.01" />
-    <path d="M3 7h.01" />
-    <path d="M7 9h.01" />
-    <path d="M3 11h.01" />
-    <rect width="4" height="4" x="15" y="5" />
-    <path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2" />
-    <path d="m13 14 8-2" />
-    <path d="m13 19 8-2" />
+    <path d="m12 19 8-3" />
+    <path d="M14 6h-2" />
+    <path d="M18 8.172V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3.172" />
+    <path d="m20 11-8 3" />
+    <path d="M20 20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z" />
+    <path d="M4 10h.01" />
+    <path d="M4 2h.01" />
+    <path d="M4 6h.01" />
+    <path d="M8 4h.01" />
+    <path d="M8 8h.01" />
   </>
 );
 
@@ -13698,9 +13715,9 @@ export function SquareArrowUpIcon(props: IconComponentProps) {
 
 const SquareArrowUpLeftPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M8 16V8h8" />
-    <path d="M16 16 8 8" />
+    <path d="M15 15 9 9" />
+    <path d="M9 15V9h6" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -13710,9 +13727,9 @@ export function SquareArrowUpLeftIcon(props: IconComponentProps) {
 
 const SquareArrowUpRightPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M8 8h8v8" />
-    <path d="m8 16 8-8" />
+    <path d="M15 15V9H9" />
+    <path d="m9 15 6-6" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -13735,14 +13752,14 @@ export function SquareAsteriskIcon(props: IconComponentProps) {
 
 const SquareBottomDashedScissorsPaths = (
   <>
-    <path d="M4 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2" />
-    <path d="M10 22H8" />
-    <path d="M16 22h-2" />
-    <circle cx="8" cy="8" r="2" />
-    <path d="M9.414 9.414 12 12" />
-    <path d="M14.8 14.8 18 18" />
-    <circle cx="8" cy="16" r="2" />
-    <path d="m18 6-8.586 8.586" />
+    <path d="M14 21h1" />
+    <path d="m17 17-2.18-2.18" />
+    <path d="M5 21a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2" />
+    <path d="M9 21h1" />
+    <path d="M9.56 14.44 17 7" />
+    <path d="M9.56 9.56 12 12" />
+    <circle cx="8.5" cy="15.5" r="1.5" />
+    <circle cx="8.5" cy="8.5" r="1.5" />
   </>
 );
 
@@ -13766,7 +13783,7 @@ export function SquareChartGanttIcon(props: IconComponentProps) {
 const SquareCheckPaths = (
   <>
     <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="m9 12 2 2 4-4" />
+    <path d="m16 9-5.5 5.5L8 12" />
   </>
 );
 
@@ -14179,12 +14196,12 @@ export function SquareRoundCornerIcon(props: IconComponentProps) {
 
 const SquareScissorsPaths = (
   <>
-    <rect width="20" height="20" x="2" y="2" rx="2" />
-    <circle cx="8" cy="8" r="2" />
-    <path d="M9.414 9.414 12 12" />
-    <path d="M14.8 14.8 18 18" />
-    <circle cx="8" cy="16" r="2" />
-    <path d="m18 6-8.586 8.586" />
+    <path d="m17 17-2.18-2.18" />
+    <path d="M9.56 14.44 17 7" />
+    <path d="M9.56 9.56 12 12" />
+    <circle cx="8.5" cy="15.5" r="1.5" />
+    <circle cx="8.5" cy="8.5" r="1.5" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -14194,8 +14211,8 @@ export function SquareScissorsIcon(props: IconComponentProps) {
 
 const SquareSigmaPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M16 8.9V7H8l4 5-4 5h8v-1.9" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
+    <path d="M15 9a1 1 0 0 0-.999-1H9.499a.5.5 0 0 0-.416.777l1.774 2.67a1 1 0 0 1 0 1.107l-1.774 2.67a.5.5 0 0 0 .416.776h4.602a.9.9 0 0 0 .9-.9" />
   </>
 );
 
@@ -14216,9 +14233,9 @@ export function SquareSlashIcon(props: IconComponentProps) {
 
 const SquareSplitHorizontalPaths = (
   <>
-    <path d="M8 19H5c-1 0-2-1-2-2V7c0-1 1-2 2-2h3" />
-    <path d="M16 5h3c1 0 2 1 2 2v10c0 1-1 2-2 2h-3" />
-    <line x1="12" x2="12" y1="4" y2="20" />
+    <path d="M12 2v20" />
+    <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+    <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
   </>
 );
 
@@ -14228,9 +14245,9 @@ export function SquareSplitHorizontalIcon(props: IconComponentProps) {
 
 const SquareSplitVerticalPaths = (
   <>
-    <path d="M5 8V5c0-1 1-2 2-2h10c1 0 2 1 2 2v3" />
-    <path d="M19 16v3c0 1-1 2-2 2H7c-1 0-2-1-2-2v-3" />
-    <line x1="4" x2="20" y1="12" y2="12" />
+    <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
+    <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
+    <path d="M22 12H2" />
   </>
 );
 
@@ -14333,7 +14350,7 @@ export function SquareXIcon(props: IconComponentProps) {
 
 const SquaresExcludePaths = (
   <>
-    <path d="M16 12v2a2 2 0 0 1-2 2H9a1 1 0 0 0-1 1v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h0" />
+    <path d="M16 12v2a2 2 0 0 1-2 2H9a1 1 0 0 0-1 1v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2" />
     <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1h-5a2 2 0 0 0-2 2v2" />
   </>
 );
@@ -14430,9 +14447,9 @@ export function StarHalfIcon(props: IconComponentProps) {
 
 const StarOffPaths = (
   <>
-    <path d="M8.34 8.34 2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-.59-3.43" />
-    <path d="M18.42 12.76 22 9.27l-6.91-1L12 2l-1.44 2.91" />
-    <line x1="2" x2="22" y1="2" y2="22" />
+    <path d="m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152" />
+    <path d="m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099" />
+    <path d="m2 2 20 20" />
   </>
 );
 
@@ -14464,8 +14481,8 @@ export function StepForwardIcon(props: IconComponentProps) {
 
 const StickerPaths = (
   <>
-    <path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z" />
-    <path d="M14 3v4a2 2 0 0 0 2 2h4" />
+    <path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+    <path d="M15 3v5a1 1 0 0 0 1 1h5" />
     <path d="M8 13h.01" />
     <path d="M16 13h.01" />
     <path d="M10 16s.8 1 2 1c1.3 0 2-1 2-1" />
@@ -14478,8 +14495,8 @@ export function StickerIcon(props: IconComponentProps) {
 
 const StickyNotePaths = (
   <>
-    <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
-    <path d="M15 3v4a2 2 0 0 0 2 2h4" />
+    <path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z" />
+    <path d="M15 3v5a1 1 0 0 0 1 1h5" />
   </>
 );
 
@@ -14575,7 +14592,7 @@ const SwatchBookPaths = (
   <>
     <path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z" />
     <path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7" />
-    <path d="M 7 17h.01" />
+    <path d="M7 17h.01" />
     <path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8" />
   </>
 );
@@ -14586,9 +14603,9 @@ export function SwatchBookIcon(props: IconComponentProps) {
 
 const SwissFrancPaths = (
   <>
-    <path d="M10 21V3h8" />
+    <path d="M10 10h7" />
+    <path d="M10 20V5a1 1 0 0 1 1-1h7" />
     <path d="M6 16h9" />
-    <path d="M10 9.5h7" />
   </>
 );
 
@@ -14718,9 +14735,9 @@ export function TabletIcon(props: IconComponentProps) {
 
 const TabletSmartphonePaths = (
   <>
-    <rect width="10" height="14" x="3" y="8" rx="2" />
-    <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4" />
-    <path d="M8 18h.01" />
+    <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-4.4" />
+    <path d="M7 18h.01" />
+    <rect x="3" y="8" width="8" height="14" rx="2" />
   </>
 );
 
@@ -14768,8 +14785,8 @@ export function TextAlignJustifyIcon(props: IconComponentProps) {
 const TextCursorPaths = (
   <>
     <path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1" />
-    <path d="M7 22h1a4 4 0 0 0 4-4v-1" />
-    <path d="M7 2h1a4 4 0 0 1 4 4v1" />
+    <path d="M7 22h1a4 4 0 0 0 4-4" />
+    <path d="M7 2h1a4 4 0 0 1 4 4" />
   </>
 );
 
@@ -14954,7 +14971,7 @@ export function TicketXIcon(props: IconComponentProps) {
 
 const TicketsPaths = (
   <>
-    <path d="m4.5 8 10.58-5.06a1 1 0 0 1 1.342.488L18.5 8" />
+    <path d="m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8" />
     <path d="M6 10V8" />
     <path d="M6 14v1" />
     <path d="M6 19v2" />
@@ -15018,8 +15035,8 @@ export function ToggleRightIcon(props: IconComponentProps) {
 const ToolCasePaths = (
   <>
     <path d="M10 15h4" />
-    <path d="m14.817 10.995-.971-1.45 1.034-1.232a2 2 0 0 0-2.025-3.238l-1.82.364L9.91 3.885a2 2 0 0 0-3.625.748L6.141 6.55l-1.725.426a2 2 0 0 0-.19 3.756l.657.27" />
-    <path d="m18.822 10.995 2.26-5.38a1 1 0 0 0-.557-1.318L16.954 2.9a1 1 0 0 0-1.281.533l-.924 2.122" />
+    <path d="m14.5 4.058.571-1.429a1 1 0 0 1 1.3-.558l5 2a1 1 0 0 1 .549.534.88.88 0 0 1 .01.765l-2.332 5.83" />
+    <path d="M15.634 11a2 2 0 0 0-.186-.34l-1.17-1.757 1.31-1.656a2 2 0 0 0-2.109-3.165l-2.032.57-1.17-1.758a2 2 0 0 0-3.664 1.028l-.086 2.11-2.032.568a2 2 0 0 0-.155 3.8l1.617.6" />
     <path d="M4 12.006A1 1 0 0 1 4.994 11H19a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
   </>
 );
@@ -15192,9 +15209,9 @@ export function TruckElectricIcon(props: IconComponentProps) {
 
 const TurkishLiraPaths = (
   <>
-    <path d="M15 4 5 9" />
-    <path d="m15 8.5-10 5" />
-    <path d="M18 12a9 9 0 0 1-9 9V3" />
+    <path d="m14 10-8 4" />
+    <path d="M14 5 6 9" />
+    <path d="M18 12a8 8 0 0 1-7.003 7.937c-.547.07-.997-.385-.997-.937V4" />
   </>
 );
 
@@ -15258,14 +15275,14 @@ export function UndoDotIcon(props: IconComponentProps) {
 
 const UnfoldHorizontalPaths = (
   <>
-    <path d="M16 12h6" />
-    <path d="M8 12H2" />
-    <path d="M12 2v2" />
-    <path d="M12 8v2" />
-    <path d="M12 14v2" />
-    <path d="M12 20v2" />
+    <path d="M12 10V8" />
+    <path d="M12 16v-2" />
+    <path d="M12 22v-2" />
+    <path d="M12 4V2" />
     <path d="m19 15 3-3-3-3" />
-    <path d="m5 9-3 3 3 3" />
+    <path d="M22 12h-6" />
+    <path d="m5 15-3-3 3-3" />
+    <path d="M8 12H2" />
   </>
 );
 
@@ -15275,14 +15292,14 @@ export function UnfoldHorizontalIcon(props: IconComponentProps) {
 
 const UnfoldVerticalPaths = (
   <>
-    <path d="M12 22v-6" />
-    <path d="M12 8V2" />
-    <path d="M4 12H2" />
     <path d="M10 12H8" />
+    <path d="M12 16v6" />
+    <path d="M12 2v6" />
     <path d="M16 12h-2" />
     <path d="M22 12h-2" />
-    <path d="m15 19-3 3-3-3" />
-    <path d="m15 5-3-3-3 3" />
+    <path d="M4 12H2" />
+    <path d="m9 19 3 3 3-3" />
+    <path d="m9 5 3-3 3 3" />
   </>
 );
 
@@ -15292,8 +15309,8 @@ export function UnfoldVerticalIcon(props: IconComponentProps) {
 
 const UngroupPaths = (
   <>
-    <rect width="8" height="6" x="5" y="4" rx="1" />
-    <rect width="8" height="6" x="11" y="14" rx="1" />
+    <rect x="11" y="14" width="10" height="7" rx="2" />
+    <rect x="3" y="3" width="10" height="7" rx="2" />
   </>
 );
 
@@ -15370,10 +15387,10 @@ export function UserCogIcon(props: IconComponentProps) {
 
 const UserLockPaths = (
   <>
+    <path d="M19 16v-2a2 2 0 0 0-4 0v2" />
+    <path d="M9.5 15H7a4 4 0 0 0-4 4v2" />
     <circle cx="10" cy="7" r="4" />
-    <path d="M10.3 15H7a4 4 0 0 0-4 4v2" />
-    <path d="M15 15.5V14a2 2 0 0 1 4 0v1.5" />
-    <rect width="8" height="5" x="13" y="16" rx=".899" />
+    <rect x="13" y="16" width="8" height="5" rx=".899" />
   </>
 );
 
@@ -15500,10 +15517,10 @@ export function UserRoundSearchIcon(props: IconComponentProps) {
 
 const UserRoundXPaths = (
   <>
-    <path d="M2 21a8 8 0 0 1 11.873-7" />
+    <path d="m16.5 16.5 5 5" />
+    <path d="M2 21a8 8 0 0 1 11.531-7.18" />
+    <path d="m21.5 16.5-5 5" />
     <circle cx="10" cy="8" r="5" />
-    <path d="m17 17 5 5" />
-    <path d="m22 17-5 5" />
   </>
 );
 
@@ -15611,14 +15628,14 @@ export function VaultIcon(props: IconComponentProps) {
 
 const VectorSquarePaths = (
   <>
-    <path d="M19.5 7a24 24 0 0 1 0 10" />
-    <path d="M4.5 7a24 24 0 0 0 0 10" />
-    <path d="M7 19.5a24 24 0 0 0 10 0" />
-    <path d="M7 4.5a24 24 0 0 1 10 0" />
-    <rect x="17" y="17" width="5" height="5" rx="1" />
-    <rect x="17" y="2" width="5" height="5" rx="1" />
-    <rect x="2" y="17" width="5" height="5" rx="1" />
-    <rect x="2" y="2" width="5" height="5" rx="1" />
+    <path d="M17.055 4.533a24 24 0 0 0-10.11 0" />
+    <path d="M19.467 17.055a24 24 0 0 0 0-10.11" />
+    <path d="M4.533 6.945a24 24 0 0 0 0 10.11" />
+    <path d="M6.945 19.467a24 24 0 0 0 10.11 0" />
+    <circle cx="19" cy="19" r="2" />
+    <circle cx="19" cy="5" r="2" />
+    <circle cx="5" cy="19" r="2" />
+    <circle cx="5" cy="5" r="2" />
   </>
 );
 
@@ -15630,7 +15647,7 @@ const VibratePaths = (
   <>
     <path d="m2 8 2 2-2 2 2 2-2 2" />
     <path d="m22 8-2 2 2 2-2 2 2 2" />
-    <rect width="8" height="14" x="8" y="5" rx="1" />
+    <rect x="8" y="5" width="8" height="14" rx="2" />
   </>
 );
 
@@ -15640,11 +15657,11 @@ export function VibrateIcon(props: IconComponentProps) {
 
 const VibrateOffPaths = (
   <>
+    <path d="M10.657 5H14a2 2 0 0 1 2 2v3.343" />
+    <path d="M16 16v1a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8" />
+    <path d="m2 2 20 20" />
     <path d="m2 8 2 2-2 2 2 2-2 2" />
     <path d="m22 8-2 2 2 2-2 2 2 2" />
-    <path d="M8 8v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2" />
-    <path d="M16 10.34V6c0-.55-.45-1-1-1h-4.34" />
-    <line x1="2" x2="22" y1="2" y2="22" />
   </>
 );
 
@@ -15706,7 +15723,7 @@ export function VolumeOffIcon(props: IconComponentProps) {
 const VotePaths = (
   <>
     <path d="m9 12 2 2 4-4" />
-    <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z" />
+    <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z" />
     <path d="M22 19H2" />
   </>
 );
@@ -15717,9 +15734,9 @@ export function VoteIcon(props: IconComponentProps) {
 
 const WalletCardsPaths = (
   <>
-    <rect width="18" height="18" x="3" y="3" rx="2" />
-    <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2" />
-    <path d="M3 11h3c.8 0 1.6.3 2.1.9l1.1.9c1.6 1.6 4.1 1.6 5.7 0l1.1-.9c.5-.5 1.3-.9 2.1-.9H21" />
+    <path d="M3 11h3.75a2 2 0 0 1 1.6.8l.45.6a4 4 0 0 0 6.4 0l.45-.6a2 2 0 0 1 1.6-.8H21" />
+    <path d="M3 7h18" />
+    <rect x="3" y="3" width="18" height="18" rx="2" />
   </>
 );
 
@@ -15780,9 +15797,9 @@ export function WatchIcon(props: IconComponentProps) {
 
 const WavesPaths = (
   <>
-    <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-    <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-    <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+    <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+    <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+    <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
   </>
 );
 
@@ -15792,13 +15809,13 @@ export function WavesIcon(props: IconComponentProps) {
 
 const WaypointsPaths = (
   <>
-    <circle cx="12" cy="4.5" r="2.5" />
-    <path d="m10.2 6.3-3.9 3.9" />
-    <circle cx="4.5" cy="12" r="2.5" />
-    <path d="M7 12h10" />
-    <circle cx="19.5" cy="12" r="2.5" />
-    <path d="m13.8 17.7 3.9-3.9" />
-    <circle cx="12" cy="19.5" r="2.5" />
+    <path d="m10.586 5.414-5.172 5.172" />
+    <path d="m18.586 13.414-5.172 5.172" />
+    <path d="M6 12h12" />
+    <circle cx="12" cy="20" r="2" />
+    <circle cx="12" cy="4" r="2" />
+    <circle cx="20" cy="12" r="2" />
+    <circle cx="4" cy="12" r="2" />
   </>
 );
 
@@ -15880,11 +15897,11 @@ const WifiCogPaths = (
     <path d="m16.852 20.772-.383.924" />
     <path d="m19.148 15.228.383-.923" />
     <path d="m19.53 21.696-.382-.924" />
-    <path d="M2 7.82a15 15 0 0 1 20 0" />
+    <path d="M2 8.82a15 15 0 0 1 20 0" />
     <path d="m20.772 16.852.924-.383" />
     <path d="m20.772 19.148.924.383" />
-    <path d="M5 11.858a10 10 0 0 1 11.5-1.785" />
-    <path d="M8.5 15.429a5 5 0 0 1 2.413-1.31" />
+    <path d="M5 12.859a10 10 0 0 1 10.18-2.342" />
+    <path d="M8.5 16.429a5 5 0 0 1 1.998-1.2" />
     <circle cx="18" cy="18" r="3" />
   </>
 );
