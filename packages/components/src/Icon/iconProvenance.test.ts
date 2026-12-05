@@ -8,6 +8,7 @@ import {
   checkIconProvenance,
   parseIconRegistry,
   parseSvgChildren,
+  planIconSync,
   svgInnerMarkup,
 } from '../../scripts/icon-provenance.mjs';
 
@@ -72,6 +73,24 @@ export const ICONS: Record<IconName, ReactNode> = {
 };
 `;
 
+const bOnlyRegistry = `const BPaths = <path d="M1 1" />;
+
+export const ICONS: Record<IconName, ReactNode> = {
+  b: BPaths,
+};
+`;
+
+const wrappedRegistry = `const APaths = (
+  <g transform="translate(3 0)">
+    <path d="M1 1" />
+  </g>
+);
+
+export const ICONS: Record<IconName, ReactNode> = {
+  a: APaths,
+};
+`;
+
 const svgFor = (d: string) => `<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}" /></svg>`;
 
 const aHash = createHash('sha256').update(canonicalIconMarkup('<path d="M1 1" />')).digest('hex');
@@ -99,6 +118,36 @@ test('rejects wrapper elements the flat parser cannot represent', () => {
   );
   expect(() => parseSvgChildren('<svg><defs><path d="M1 1" /></defs></svg>')).toThrow(
     /unsupported SVG markup/,
+  );
+});
+
+test.each([
+  '<linearGradient id="g" />',
+  '<radialGradient id="g" />',
+  '<clipPath id="c" />',
+  '<svg:path d="M1 1" />',
+])('rejects mixed-case or namespaced element %s', (element) => {
+  expect(() => parseSvgChildren(`<svg>${element}</svg>`)).toThrow(/unsupported SVG markup/);
+});
+
+test('rejects a self-closing element outside the leaf allowlist', () => {
+  expect(() => parseSvgChildren('<svg><image href="x" /></svg>')).toThrow(
+    /unsupported element <image>/,
+  );
+});
+
+test('keeps quoted attribute values containing >', () => {
+  expect(parseSvgChildren('<svg><path data-x="a>b" d="M1 1" /></svg>')).toEqual([
+    '<path dataX="a>b" d="M1 1" />',
+  ]);
+});
+
+test('rejects a wrapper in registry geometry instead of ignoring it', () => {
+  expect(() => canonicalIconMarkup('<g transform="translate(3 0)"><path d="M1 1" /></g>')).toThrow(
+    /unsupported icon markup/,
+  );
+  expect(() => canonicalIconMarkup('(\n  <>\n    <g><path d="M1 1" /></g>\n  </>\n)')).toThrow(
+    /unsupported icon markup/,
   );
 });
 
@@ -176,8 +225,94 @@ test('accepts an alias whose target is frozen', () => {
     });
     expect(result.errors).toEqual([]);
     expect(result.upstream).toBe(0);
+    expect(result.aliasedFrozen).toBe(1);
     expect(result.frozen).toBe(1);
   });
+});
+
+test('does not add an alias mismatch when the frozen target is not registered', () => {
+  withLucide({}, (dir) => {
+    const frozen = {
+      a: { frozenAt: '0.545.0', geometrySha256: aHash, reason: 'test freeze' },
+    };
+    const { errors } = checkIconProvenance({
+      source: bOnlyRegistry,
+      lucideDir: dir,
+      version: 'test',
+      aliases: { b: 'a' },
+      frozen,
+    });
+    expect(errors).toEqual(['frozen icon a is not registered in icons.tsx (test freeze)']);
+  });
+});
+
+test('reports a frozen icon whose registry block gained a wrapper', () => {
+  withLucide({}, (dir) => {
+    const frozen = {
+      a: { frozenAt: '0.545.0', geometrySha256: aHash, reason: 'test freeze' },
+    };
+    const { errors } = checkIconProvenance({
+      source: wrappedRegistry,
+      lucideDir: dir,
+      version: 'test',
+      frozen,
+    });
+    expect(errors.join('\n')).toMatch(/a: invalid registry geometry.*unsupported icon markup/);
+  });
+});
+
+test('treats an alias whose target is frozen as frozen during sync', async () => {
+  const plan = await planIconSync({
+    entries: [{ name: 'b', pathsName: 'BPaths' }],
+    paths: new Map([['BPaths', '<path d="M1 1" />']]),
+    aliases: { b: 'a' },
+    frozen: { a: { frozenAt: '0.545.0', geometrySha256: aHash, reason: 'test freeze' } },
+    readSvg: () => {
+      throw new Error('a frozen target has no upstream file');
+    },
+  });
+  expect(plan).toEqual({
+    updates: new Map(),
+    missing: [],
+    updated: 0,
+    unchanged: 0,
+    frozen: 1,
+  });
+});
+
+test('plans rewritten, unchanged and missing icons', async () => {
+  const svg = (d: string) => `<svg><path d="${d}" /></svg>`;
+  const plan = await planIconSync({
+    entries: [
+      { name: 'changed', pathsName: 'ChangedPaths' },
+      { name: 'same', pathsName: 'SamePaths' },
+      { name: 'gone', pathsName: 'GonePaths' },
+    ],
+    paths: new Map([
+      ['ChangedPaths', '<path d="M1 1" />'],
+      ['SamePaths', '<path d="M2 2" />'],
+      ['GonePaths', '<path d="M3 3" />'],
+    ]),
+    readSvg: (name) => {
+      if (name === 'gone') throw new Error('missing');
+      return name === 'changed' ? svg('M9 9') : svg('M2 2');
+    },
+  });
+  expect(plan.updated).toBe(1);
+  expect(plan.unchanged).toBe(1);
+  expect(plan.missing).toEqual(['gone']);
+  expect(plan.frozen).toBe(0);
+  expect(plan.updates.get('ChangedPaths')).toBe('<path d="M9 9" />');
+});
+
+test('fails sync planning on an invalid registry block', async () => {
+  await expect(
+    planIconSync({
+      entries: [{ name: 'a', pathsName: 'APaths' }],
+      paths: new Map([['APaths', '<g><path d="M1 1" /></g>']]),
+      readSvg: () => '<svg><path d="M1 1" /></svg>',
+    }),
+  ).rejects.toThrow(/invalid geometry for a .*unsupported icon markup/);
 });
 
 test('reports an alias whose geometry differs from its frozen target', () => {

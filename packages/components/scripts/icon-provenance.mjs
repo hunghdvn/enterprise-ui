@@ -37,28 +37,53 @@ export function parseIconRegistry(source) {
 const camel = (attr) => attr.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 const normalize = (value) => value.replace(/\s+/g, ' ').trim();
 
+/** Leaf elements Lucide ships; anything else is rejected, not dropped. */
+const LEAF_TAGS = new Set(['circle', 'ellipse', 'line', 'path', 'polyline', 'rect']);
+
 /**
- * Return the inner markup of an SVG, rejecting any child that is not a
- * self-closing leaf element. Lucide currently emits only `<circle>`,
- * `<ellipse>`, `<line>`, `<path>`, `<polyline>` and `<rect>`; a future
- * `<g>`/`<defs>`/`<mask>` wrapper would be silently dropped by the flat
- * parser, so fail loudly instead.
+ * One self-closing element with double-quoted attributes. Quoted values may
+ * contain `>`; tag and attribute names are matched strictly, so mixed-case or
+ * namespaced tags (`<linearGradient>`, `<svg:path>`) do not match at all.
  */
-export function svgInnerMarkup(svg) {
+const LEAF_ELEMENT = /<([a-z][a-z0-9]*)((?:\s+[a-zA-Z][a-zA-Z0-9:-]*="[^"]*")*)\s*\/>/g;
+const ATTRIBUTE = /([a-zA-Z][a-zA-Z0-9:-]*)="([^"]*)"/g;
+
+function assertLeafElements(markup, errorPrefix) {
+  const elements = [...markup.matchAll(LEAF_ELEMENT)];
+  const leftover = markup.replace(LEAF_ELEMENT, '').trim();
+  if (leftover !== '') {
+    throw new Error(
+      `${errorPrefix}; only self-closing leaf elements are supported: ${leftover.slice(0, 100)}`,
+    );
+  }
+  for (const [, tag] of elements) {
+    if (!LEAF_TAGS.has(tag)) {
+      throw new Error(
+        `${errorPrefix}; unsupported element <${tag}> (expected ${[...LEAF_TAGS].join(', ')})`,
+      );
+    }
+  }
+  return elements;
+}
+
+function readSvgDocument(svg) {
   const start = svg.indexOf('<svg');
   const open = start === -1 ? -1 : svg.indexOf('>', start);
   const close = svg.lastIndexOf('</svg>');
-  if (start === -1 || open === -1 || close === -1) {
+  if (start === -1 || open === -1 || close === -1 || close < open) {
     throw new Error('malformed SVG document');
   }
   const inner = svg.slice(open + 1, close).replace(/<!--[\s\S]*?-->/g, '');
-  const leftover = inner.replace(/<([a-z][a-z0-9]*)([^>]*?)\/>/g, '').trim();
-  if (leftover !== '') {
-    throw new Error(
-      `unsupported SVG markup; only self-closing leaf elements are supported: ${leftover.slice(0, 100)}`,
-    );
-  }
-  return inner;
+  return { inner, elements: assertLeafElements(inner, 'unsupported SVG markup') };
+}
+
+/**
+ * Return the inner markup of an SVG, rejecting anything that is not one of the
+ * six self-closing leaf elements. A future `<g>`/`<defs>`/`<mask>` wrapper or a
+ * mixed-case/namespaced tag fails loudly instead of being silently dropped.
+ */
+export function svgInnerMarkup(svg) {
+  return readSvgDocument(svg).inner;
 }
 
 /**
@@ -67,26 +92,35 @@ export function svgInnerMarkup(svg) {
  * provenance check both use this so the two cannot drift.
  */
 export function parseSvgChildren(svg) {
-  return [...svgInnerMarkup(svg).matchAll(/<([a-z][a-z0-9]*)([^>]*?)\/>/g)].map(
-    ([, tag, rawAttrs]) => {
-      const attrs = rawAttrs
-        .trim()
-        .replace(/\s+/g, ' ')
-        .replace(/([a-z][a-z0-9-]*)=/g, (_, name) => `${camel(name)}=`);
-      return `<${tag}${attrs ? ` ${attrs}` : ''} />`;
-    },
-  );
+  return readSvgDocument(svg).elements.map(([, tag, rawAttrs]) => {
+    const attrs = [...rawAttrs.matchAll(ATTRIBUTE)]
+      .map(([, name, value]) => `${camel(name)}="${value}"`)
+      .join(' ');
+    return `<${tag}${attrs ? ` ${attrs}` : ''} />`;
+  });
+}
+
+function unwrapGeometry(markup) {
+  let body = markup.trim();
+  if (body.startsWith('(') && body.endsWith(')')) body = body.slice(1, -1).trim();
+  if (body.startsWith('<>')) {
+    if (!body.endsWith('</>')) throw new Error('malformed icon fragment');
+    body = body.slice(2, -3).trim();
+  }
+  return body;
 }
 
 /**
  * Collapse SVG/JSX child geometry to a comparable string: tag names, camelCase
  * attribute names and whitespace-normalised values, sorted, without quotes.
- * Attribute order and formatting drop out; element order is preserved.
+ * Attribute order and formatting drop out; element order is preserved. The
+ * input may be a single leaf, a bare fragment or a parenthesised fragment, but
+ * a wrapper element (`<g>`, `<mask>`, …) is rejected instead of ignored.
  */
 export function canonicalIconMarkup(markup) {
-  return [...markup.matchAll(/<([a-z0-9]+)([^>]*?)\/>/g)]
+  return assertLeafElements(unwrapGeometry(markup), 'unsupported icon markup')
     .map(([, tag, rawAttrs]) => {
-      const attrs = [...rawAttrs.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)="([^"]*)"/g)]
+      const attrs = [...rawAttrs.matchAll(ATTRIBUTE)]
         .map(([, attr, value]) => `${camel(attr)}=${normalize(value)}`)
         .sort()
         .join(' ');
@@ -99,6 +133,61 @@ export function canonicalSvgGeometry(svg) {
   return canonicalIconMarkup(parseSvgChildren(svg).join(''));
 }
 
+/** Render JSX children as the body of a `*Paths` constant. */
+export function renderGeometry(children) {
+  if (children.length === 0) throw new Error('icon has no SVG children');
+  if (children.length === 1) return children[0];
+  return `(\n  <>\n${children.map((child) => `    ${child}`).join('\n')}\n  </>\n)`;
+}
+
+/**
+ * Resolve the geometry every non-frozen catalog icon should have from the
+ * installed Lucide SVGs. `readSvg` is injected so this is testable without a
+ * filesystem. An alias whose target is frozen is treated as frozen: upstream
+ * no longer ships the target, so the registry keeps the pinned geometry.
+ */
+export async function planIconSync({ entries, paths, aliases = {}, frozen = {}, readSvg }) {
+  const updates = new Map();
+  const missing = [];
+  let updated = 0;
+  let unchanged = 0;
+  let frozenCount = 0;
+
+  for (const { name, pathsName } of entries) {
+    const sourceName = aliases[name] ?? name;
+    if (frozen[name] || frozen[sourceName]) {
+      frozenCount += 1;
+      continue;
+    }
+
+    let svg;
+    try {
+      svg = await readSvg(sourceName);
+    } catch {
+      missing.push(name);
+      continue;
+    }
+
+    const previous = paths.get(pathsName);
+    if (previous === undefined) throw new Error(`missing geometry for ${name} (${pathsName})`);
+
+    const geometry = renderGeometry(parseSvgChildren(svg));
+    try {
+      if (canonicalIconMarkup(previous) === canonicalIconMarkup(geometry)) {
+        unchanged += 1;
+        continue;
+      }
+    } catch (error) {
+      throw new Error(`invalid geometry for ${name} (${pathsName}): ${error.message}`);
+    }
+
+    updates.set(pathsName, geometry);
+    updated += 1;
+  }
+
+  return { updates, missing, updated, unchanged, frozen: frozenCount };
+}
+
 /**
  * Compare a registry source against the installed Lucide icons.
  *
@@ -109,17 +198,28 @@ export function canonicalSvgGeometry(svg) {
  */
 export function checkIconProvenance({ source, lucideDir, version, aliases = {}, frozen = {} }) {
   const { entries, paths } = parseIconRegistry(source);
-  const geometry = new Map(
-    entries.map(({ name, pathsName }) => [name, canonicalIconMarkup(paths.get(pathsName))]),
-  );
   const registered = new Set(entries.map(({ name }) => name));
   const errors = [];
+  const geometry = new Map();
+  const invalid = new Set();
+
+  for (const { name, pathsName } of entries) {
+    try {
+      geometry.set(name, canonicalIconMarkup(paths.get(pathsName)));
+    } catch (error) {
+      invalid.add(name);
+      errors.push(`${name}: invalid registry geometry (${error.message})`);
+    }
+  }
+
   const frozenGeometry = new Map();
 
   for (const [name, meta] of Object.entries(frozen)) {
     const actual = geometry.get(name);
     if (actual === undefined) {
-      errors.push(`frozen icon ${name} is not registered in icons.tsx (${meta.reason})`);
+      if (!invalid.has(name)) {
+        errors.push(`frozen icon ${name} is not registered in icons.tsx (${meta.reason})`);
+      }
       continue;
     }
     frozenGeometry.set(name, actual);
@@ -139,12 +239,18 @@ export function checkIconProvenance({ source, lucideDir, version, aliases = {}, 
   const staleAliases = Object.keys(aliases).filter((name) => !registered.has(name));
   let upstream = 0;
   let aliased = 0;
+  let aliasedFrozen = 0;
 
   for (const [name, actual] of geometry) {
     if (frozen[name]) continue;
     const sourceName = aliases[name] ?? name;
     if (frozen[sourceName]) {
-      if (actual !== frozenGeometry.get(sourceName)) {
+      const target = frozenGeometry.get(sourceName);
+      // The frozen target is already reported as missing or invalid; do not
+      // add a misleading alias mismatch on top of it.
+      if (target === undefined) continue;
+      if (sourceName !== name) aliasedFrozen += 1;
+      if (actual !== target) {
         errors.push(
           `${name}: geometry differs from frozen ${sourceName} (${frozen[sourceName].reason})`,
         );
@@ -172,5 +278,13 @@ export function checkIconProvenance({ source, lucideDir, version, aliases = {}, 
   const frozenVersions = [...new Set(Object.values(frozen).map((icon) => icon.frozenAt))].join(
     ', ',
   );
-  return { errors, upstream, aliased, frozen: frozenCount, frozenVersions, staleAliases };
+  return {
+    errors,
+    upstream,
+    aliased,
+    aliasedFrozen,
+    frozen: frozenCount,
+    frozenVersions,
+    staleAliases,
+  };
 }

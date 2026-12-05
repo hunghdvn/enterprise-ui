@@ -19,7 +19,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { canonicalIconMarkup, parseIconRegistry, parseSvgChildren } from './icon-provenance.mjs';
+import { parseIconRegistry, planIconSync } from './icon-provenance.mjs';
 import { FROZEN_ICONS, LUCIDE_ALIASES } from './lucide-config.mjs';
 
 const iconsUrl = new URL('../src/Icon/icons.tsx', import.meta.url);
@@ -31,46 +31,19 @@ const { version } = require(lucidePackagePath);
 const source = (await readFile(iconsUrl, 'utf8')).replace(/\r\n/g, '\n');
 const { entries, paths } = parseIconRegistry(source);
 
-function renderGeometry(children) {
-  if (children.length === 0) throw new Error('icon has no SVG children');
-  if (children.length === 1) return children[0];
-  return `(\n  <>\n${children.map((child) => `    ${child}`).join('\n')}\n  </>\n)`;
-}
+const { updates, missing, updated, unchanged, frozen } = await planIconSync({
+  entries,
+  paths,
+  aliases: LUCIDE_ALIASES,
+  frozen: FROZEN_ICONS,
+  readSvg: (sourceName) => readFile(join(lucideDir, `${sourceName}.svg`), 'utf8'),
+});
 
-const missing = [];
-let updated = 0;
-let unchanged = 0;
-let frozen = 0;
 let next = source;
-
-for (const { name, pathsName } of entries) {
-  if (FROZEN_ICONS[name]) {
-    frozen += 1;
-    continue;
-  }
-
-  const sourceName = LUCIDE_ALIASES[name] ?? name;
-  let svg;
-
-  try {
-    svg = await readFile(join(lucideDir, `${sourceName}.svg`), 'utf8');
-  } catch {
-    missing.push(name);
-    continue;
-  }
-
-  const geometry = renderGeometry(parseSvgChildren(svg));
-  const previous = paths.get(pathsName);
-
-  if (canonicalIconMarkup(previous) === canonicalIconMarkup(geometry)) {
-    unchanged += 1;
-    continue;
-  }
-
+for (const [pathsName, geometry] of updates) {
   const block = new RegExp(`^const ${pathsName} = [\\s\\S]*?;$`, 'm');
   if (!block.test(next)) throw new Error(`cannot find the ${pathsName} block in icons.tsx`);
   next = next.replace(block, () => `const ${pathsName} = ${geometry};`);
-  updated += 1;
 }
 
 if (missing.length > 0) {

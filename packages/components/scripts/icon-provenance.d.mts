@@ -26,9 +26,26 @@ export interface IconProvenanceResult {
   errors: string[];
   upstream: number;
   aliased: number;
+  aliasedFrozen: number;
   frozen: number;
   frozenVersions: string;
   staleAliases: string[];
+}
+
+export interface IconSyncPlan {
+  updates: Map<string, string>;
+  missing: string[];
+  updated: number;
+  unchanged: number;
+  frozen: number;
+}
+
+export interface PlanIconSyncOptions {
+  entries: IconRegistryEntry[];
+  paths: Map<string, string>;
+  aliases?: Record<string, string>;
+  frozen?: Record<string, FrozenIconDefinition>;
+  readSvg: (sourceName: string) => Promise<string> | string;
 }
 
 export function parseIconRegistry(source: string): IconRegistry;
@@ -44,6 +61,12 @@ export function parseSvgChildren(svg: string): string[];
 
 /** Canonicalise an SVG document's geometry. */
 export function canonicalSvgGeometry(svg: string): string;
+
+/** Render JSX children as the body of a `*Paths` constant. */
+export function renderGeometry(children: string[]): string;
+
+/** Plan the geometry rewrite for every non-frozen catalog icon. */
+export function planIconSync(options: PlanIconSyncOptions): Promise<IconSyncPlan>;
 
 /** Compare a registry source against the installed Lucide icons. */
 export function checkIconProvenance(options: IconProvenanceOptions): IconProvenanceResult;
