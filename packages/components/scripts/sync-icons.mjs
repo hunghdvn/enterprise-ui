@@ -12,8 +12,11 @@
  *   npm run sync:icons --workspace=@enterpriseui/components
  *   npx prettier --write packages/components/src/Icon/icons.tsx
  *
- * It exits non-zero when a catalog name has no Lucide file, so a renamed or
- * removed upstream icon is reported instead of being silently skipped.
+ * It writes nothing and exits non-zero when a catalog name has no Lucide file
+ * or its SVG cannot be parsed, so a renamed, removed or unparseable upstream
+ * icon is reported instead of being silently skipped or half-applied. A shared
+ * `*Paths` block that mixes frozen/unfrozen icons or resolves to different
+ * geometry aborts before anything is written.
  */
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -31,7 +34,7 @@ const { version } = require(lucidePackagePath);
 const source = (await readFile(iconsUrl, 'utf8')).replace(/\r\n/g, '\n');
 const { entries, paths } = parseIconRegistry(source);
 
-const { updates, missing, updated, unchanged, frozenEntries } = await planIconSync({
+const { updates, missing, invalid, updated, unchanged, frozenEntries } = await planIconSync({
   entries,
   paths,
   aliases: LUCIDE_ALIASES,
@@ -39,18 +42,28 @@ const { updates, missing, updated, unchanged, frozenEntries } = await planIconSy
   readSvg: (sourceName) => readFile(join(lucideDir, `${sourceName}.svg`), 'utf8'),
 });
 
+if (missing.length > 0 || invalid.length > 0) {
+  if (missing.length > 0) {
+    console.error(
+      `Icon sync failed: missing from lucide-static ${version}: ${missing.sort().join(', ')}`,
+    );
+  }
+  if (invalid.length > 0) {
+    const details = invalid
+      .map(({ name, sourceName, message }) => `${name} (${sourceName}.svg): ${message}`)
+      .sort();
+    console.error(
+      `Icon sync failed: unparseable in lucide-static ${version}:\n- ${details.join('\n- ')}`,
+    );
+  }
+  process.exit(1);
+}
+
 let next = source;
 for (const [pathsName, geometry] of updates) {
   const block = new RegExp(`^const ${pathsName} = [\\s\\S]*?;$`, 'm');
   if (!block.test(next)) throw new Error(`cannot find the ${pathsName} block in icons.tsx`);
   next = next.replace(block, () => `const ${pathsName} = ${geometry};`);
-}
-
-if (missing.length > 0) {
-  console.error(
-    `Icon sync failed: missing from lucide-static ${version}: ${missing.sort().join(', ')}`,
-  );
-  process.exit(1);
 }
 
 const headerStart = next.indexOf('// Icon geometry from Lucide');

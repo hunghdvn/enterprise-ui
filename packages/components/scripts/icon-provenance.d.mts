@@ -32,9 +32,16 @@ export interface IconProvenanceResult {
   staleAliases: string[];
 }
 
+export interface InvalidIconSvg {
+  name: string;
+  sourceName: string;
+  message: string;
+}
+
 export interface IconSyncPlan {
   updates: Map<string, string>;
   missing: string[];
+  invalid: InvalidIconSvg[];
   updated: number;
   unchanged: number;
   frozenEntries: number;

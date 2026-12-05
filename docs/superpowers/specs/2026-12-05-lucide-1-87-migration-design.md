@@ -112,12 +112,17 @@ tests:
 - `planIconSync` resolves the geometry each non-frozen icon should have and
   treats an alias whose target is frozen as frozen. Blocks are planned once: a
   shared `*Paths` block that mixes frozen and unfrozen icons, or resolves to
-  different geometry, is an error. `readSvg` is injected, so sync planning is
-  unit-tested without the filesystem.
+  different geometry, is an error. Unreadable (`missing`) and unparseable
+  (`invalid`) upstream files are collected instead of aborting at the first
+  icon, and `updated` / `unchanged` / `frozenEntries` count catalog entries.
+  `readSvg` is injected, so sync planning is unit-tested without the
+  filesystem.
 - `formatFrozenVersions` is shared by the sync header and the check log.
-- `checkIconProvenance` returns the errors plus `upstream`, `aliased`,
-  `aliasedFrozen`, `frozenDefinitions`, `frozenVersions` and `staleAliases`
-  counts.
+- `checkIconProvenance` returns `errors` plus `upstream`, `aliased`,
+  `aliasedFrozen` and `frozenDefinitions` counts, `frozenVersions` (the
+  distinct frozen versions as a string) and `staleAliases`. An icon whose
+  upstream file fails to parse is reported as an error and is not counted as
+  `upstream`.
 
 ### `scripts/sync-icons.mjs` (new)
 
@@ -137,10 +142,12 @@ Entries whose own name or alias target is frozen are skipped and counted as
 `frozenEntries`. A shared `*Paths` block is planned once, and a block that mixes
 frozen and unfrozen icons or resolves to different geometry is an error. A
 changed block is detected by comparing canonical geometry, so Prettier wrapper
-differences do not count. The command prints
-`updated / unchanged / frozen` totals and exits non-zero on a missing SVG or an
-unparseable upstream file (naming the icon). Running it against `0.545.0` before
-the bump must rewrite `0` icons, proving the converter is faithful.
+differences do not count. `updated` / `unchanged` count catalog entries (not
+blocks), so on a successful run the three totals add up to the registry size.
+Missing and unparseable upstream files are collected and reported together; the
+command writes nothing and exits non-zero on either kind of error, naming every
+affected icon. Running it against `0.545.0` before the bump must rewrite `0`
+icons, proving the converter is faithful.
 
 ### `scripts/check-icon-provenance.mjs` (modify)
 

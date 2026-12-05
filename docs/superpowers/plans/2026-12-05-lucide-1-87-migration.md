@@ -45,7 +45,7 @@
 
 - Produces: `canonicalIconMarkup(markup: string): string` exported from `icon-provenance.mjs`; it collapses every self-closing child tag to a sorted, whitespace-free attribute string.
 - Produces: `LUCIDE_ALIASES: Record<string, string>` and `FROZEN_ICONS: Record<string, { frozenAt: string; geometrySha256: string; reason: string }>` from `lucide-config.mjs`.
-- Produces: `npm run sync:icons --workspace=@enterpriseui/components`, which prints `N updated, M unchanged, K frozen` and exits non-zero when an SVG is missing.
+- Produces: `npm run sync:icons --workspace=@enterpriseui/components`, which prints `N updated, M unchanged, K frozen`; it writes nothing and exits non-zero when an SVG is missing or unparseable.
 
 - [ ] **Step 1: Export the canonical helper**
 
@@ -89,24 +89,27 @@ export const FROZEN_ICONS = {
 2. Resolve `lucide-static` with `createRequire(import.meta.url)`; take both the
    version and the `icons/` directory from its resolved `package.json`.
 3. For each registry entry: skip it when its own name or its resolved alias
-   target is in `FROZEN_ICONS`; resolve the Lucide file name through
-   `LUCIDE_ALIASES`; throw `missing from lucide-static <version>: <names>` if the
-   file is absent.
+   target is in `FROZEN_ICONS`. Plan each `*Paths` block once; a block that mixes
+   frozen and unfrozen icons, or resolves to different canonical geometry, is an
+   error. Resolve the Lucide file name through `LUCIDE_ALIASES` and collect
+   absent files in `missing` (only `ENOENT`; rethrow other filesystem errors).
 4. Convert the inner SVG markup to JSX children through the shared strict
    parser: match self-closing leaf tags from the allowlist (`circle`, `ellipse`,
    `line`, `path`, `polygon`, `polyline`, `rect`), trim and collapse attribute
    whitespace, camelCase hyphenated attribute names, and emit
    `<tag attr="…" />`. Reject wrappers, mixed-case/namespaced tags and empty
-   geometry.
-5. Render one child as `<path … />`, several as
-   `(\n  <>\n    …\n  </>\n)`, and replace the matching
+   geometry; collect unparseable files in `invalid` instead of aborting at the
+   first one.
+5. Render one child as its own leaf tag (`navigation` stays `<polygon … />`),
+   several as `(\n  <>\n    …\n  </>\n)`, and replace the matching
    `^const <PathsName> = …;$` block.
 6. Compare canonical geometry before replacing, counting `updated` versus
-   `unchanged`.
+   `unchanged` per catalog entry.
 7. Rewrite the header from `// Icon geometry from Lucide <version>` through the
    `THIRD_PARTY_NOTICES.md` line. Append the frozen note only when a frozen
    file is absent from the installed package.
-8. Write the file and print
+8. Report `missing` and `invalid` together; write nothing and exit non-zero if
+   either is non-empty. Otherwise write the file and print
    `<N> updated, <M> unchanged, <K> frozen (lucide-static <version>)`.
 
 Add to `packages/components/package.json` scripts:

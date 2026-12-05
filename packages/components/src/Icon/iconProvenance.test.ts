@@ -153,6 +153,12 @@ test('finds the root closing angle around > inside a quoted attribute', () => {
   ]);
 });
 
+test('ignores an <svg> mentioned in a comment before the root', () => {
+  expect(
+    parseSvgChildren('<!-- generated from <svg> sources -->\n<svg><path d="M1 1" /></svg>'),
+  ).toEqual(['<path d="M1 1" />']);
+});
+
 test.each(['<svg></svg>', '<svg><!-- comment --></svg>'])('rejects an empty SVG %s', (svg) => {
   expect(() => parseSvgChildren(svg)).toThrow(/geometry is empty/);
 });
@@ -295,6 +301,7 @@ test('treats an alias whose target is frozen as frozen during sync', async () =>
   expect(plan).toEqual({
     updates: new Map(),
     missing: [],
+    invalid: [],
     updated: 0,
     unchanged: 0,
     frozenEntries: 1,
@@ -315,7 +322,7 @@ test('plans rewritten, unchanged and missing icons', async () => {
       ['GonePaths', '<path d="M3 3" />'],
     ]),
     readSvg: (name) => {
-      if (name === 'gone') throw new Error('missing');
+      if (name === 'gone') throw Object.assign(new Error('missing'), { code: 'ENOENT' });
       return name === 'changed' ? svg('M9 9') : svg('M2 2');
     },
   });
@@ -336,27 +343,44 @@ test('fails sync planning on an invalid registry block', async () => {
   ).rejects.toThrow(/invalid geometry for a .*unsupported icon markup/);
 });
 
-test('names the icon when an upstream SVG cannot be parsed', async () => {
-  await expect(
-    planIconSync({
-      entries: [{ name: 'broken', pathsName: 'BrokenPaths' }],
-      paths: new Map([['BrokenPaths', '<path d="M1 1" />']]),
-      readSvg: () => '<svg><g><path d="M1 1" /></g></svg>',
-    }),
-  ).rejects.toThrow(/invalid upstream SVG for broken \(broken\)/);
+test('collects every unparseable upstream SVG instead of aborting', async () => {
+  const plan = await planIconSync({
+    entries: [
+      { name: 'broken', pathsName: 'BrokenPaths' },
+      { name: 'empty', pathsName: 'EmptyPaths' },
+      { name: 'fine', pathsName: 'FinePaths' },
+    ],
+    paths: new Map([
+      ['BrokenPaths', '<path d="M1 1" />'],
+      ['EmptyPaths', '<path d="M2 2" />'],
+      ['FinePaths', '<path d="M3 3" />'],
+    ]),
+    readSvg: (name) => {
+      if (name === 'broken') return '<svg><g><path d="M1 1" /></g></svg>';
+      if (name === 'empty') return '<svg></svg>';
+      return '<svg><path d="M9 9" /></svg>';
+    },
+  });
+  expect(plan.invalid.map(({ name }) => name)).toEqual(['broken', 'empty']);
+  expect(plan.invalid[0].message).toMatch(/unsupported SVG markup/);
+  expect(plan.invalid[1].message).toMatch(/geometry is empty/);
+  expect(plan.updated).toBe(1);
+  expect(plan.updates.get('FinePaths')).toBe('<path d="M9 9" />');
 });
 
-test('names the icon when an upstream SVG is empty', async () => {
+test('rethrows filesystem errors that are not missing files', async () => {
   await expect(
     planIconSync({
-      entries: [{ name: 'empty', pathsName: 'EmptyPaths' }],
-      paths: new Map([['EmptyPaths', '<path d="M1 1" />']]),
-      readSvg: () => '<svg></svg>',
+      entries: [{ name: 'a', pathsName: 'APaths' }],
+      paths: new Map([['APaths', '<path d="M1 1" />']]),
+      readSvg: () => {
+        throw Object.assign(new Error('permission denied'), { code: 'EACCES' });
+      },
     }),
-  ).rejects.toThrow(/invalid upstream SVG for empty \(empty\)/);
+  ).rejects.toThrow(/cannot read a\.svg for a: permission denied/);
 });
 
-test('plans a shared block once when both icons resolve to the same geometry', async () => {
+test('plans a shared block once and counts both catalog entries', async () => {
   const plan = await planIconSync({
     entries: [
       { name: 'a', pathsName: 'SharedPaths' },
@@ -366,9 +390,25 @@ test('plans a shared block once when both icons resolve to the same geometry', a
     aliases: { b: 'a' },
     readSvg: () => '<svg><path d="M9 9" /></svg>',
   });
-  expect(plan.updated).toBe(1);
+  expect(plan.updated).toBe(2);
   expect(plan.updates.size).toBe(1);
   expect(plan.updates.get('SharedPaths')).toBe('<path d="M9 9" />');
+});
+
+test('accepts a shared block whose files differ only in attribute order', async () => {
+  const plan = await planIconSync({
+    entries: [
+      { name: 'a', pathsName: 'SharedPaths' },
+      { name: 'b', pathsName: 'SharedPaths' },
+    ],
+    paths: new Map([['SharedPaths', '<path d="M1 1" />']]),
+    readSvg: (name) =>
+      name === 'a'
+        ? '<svg><path fill="none" d="M9 9" /></svg>'
+        : '<svg><path d="M9 9" fill="none" /></svg>',
+  });
+  expect(plan.updated).toBe(2);
+  expect(plan.updates.size).toBe(1);
 });
 
 test('rejects a shared block that resolves to different geometry', async () => {
@@ -400,15 +440,20 @@ test('rejects a shared block that mixes frozen and unfrozen icons', async () => 
 
 test('names the icon when a Lucide SVG cannot be parsed', () => {
   withLucide({ 'a.svg': '<svg><g><path d="M1 1" /></g></svg>', 'b.svg': svgFor('M2 2') }, (dir) => {
-    const { errors } = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
-    expect(errors.join('\n')).toMatch(/a: invalid Lucide SVG a\.svg .*unsupported SVG markup/);
+    const result = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
+    expect(result.errors.join('\n')).toMatch(
+      /a: invalid Lucide SVG a\.svg .*unsupported SVG markup/,
+    );
+    expect(result.upstream).toBe(1);
+    expect(result.aliased).toBe(0);
   });
 });
 
 test('names the icon when a Lucide SVG is empty', () => {
   withLucide({ 'a.svg': '<svg></svg>', 'b.svg': svgFor('M2 2') }, (dir) => {
-    const { errors } = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
-    expect(errors.join('\n')).toMatch(/a: invalid Lucide SVG a\.svg .*geometry is empty/);
+    const result = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
+    expect(result.errors.join('\n')).toMatch(/a: invalid Lucide SVG a\.svg .*geometry is empty/);
+    expect(result.upstream).toBe(1);
   });
 });
 

@@ -85,15 +85,19 @@ function findTagEnd(source, start) {
   return -1;
 }
 
+const COMMENT = /<!--[\s\S]*?-->/g;
+
 function readSvgDocument(svg) {
-  const start = svg.indexOf('<svg');
-  const open = start === -1 ? -1 : findTagEnd(svg, start);
-  const close = svg.lastIndexOf('</svg>');
+  // Strip comments first so an `<svg>` mentioned in one cannot be mistaken
+  // for the root element.
+  const source = svg.replace(COMMENT, '');
+  const start = source.indexOf('<svg');
+  const open = start === -1 ? -1 : findTagEnd(source, start);
+  const close = source.lastIndexOf('</svg>');
   if (start === -1 || open === -1 || close === -1 || close < open) {
     throw new Error('malformed SVG document');
   }
-  const inner = svg.slice(open + 1, close).replace(/<!--[\s\S]*?-->/g, '');
-  return { inner, elements: assertLeafElements(inner, 'unsupported SVG markup') };
+  return assertLeafElements(source.slice(open + 1, close), 'unsupported SVG markup');
 }
 
 /**
@@ -102,7 +106,7 @@ function readSvgDocument(svg) {
  * provenance check both use this so the two cannot drift.
  */
 export function parseSvgChildren(svg) {
-  return readSvgDocument(svg).elements.map(([, tag, rawAttrs]) => {
+  return readSvgDocument(svg).map(([, tag, rawAttrs]) => {
     const attrs = [...rawAttrs.matchAll(ATTRIBUTE)]
       .map(([, name, value]) => `${camel(name)}="${value}"`)
       .join(' ');
@@ -145,7 +149,6 @@ export function canonicalSvgGeometry(svg) {
 
 /** Render JSX children as the body of a `*Paths` constant. */
 function renderGeometry(children) {
-  if (children.length === 0) throw new Error('icon has no SVG children');
   if (children.length === 1) return children[0];
   return `(\n  <>\n${children.map((child) => `    ${child}`).join('\n')}\n  </>\n)`;
 }
@@ -170,8 +173,10 @@ export function formatFrozenVersions(frozen) {
 export async function planIconSync({ entries, paths, aliases = {}, frozen = {}, readSvg }) {
   const updates = new Map();
   const missing = [];
+  const invalid = [];
   const blockFrozen = new Map();
   const planned = new Map();
+  const blockOutcome = new Map();
   let updated = 0;
   let unchanged = 0;
   let frozenEntries = 0;
@@ -193,43 +198,54 @@ export async function planIconSync({ entries, paths, aliases = {}, frozen = {}, 
     let svg;
     try {
       svg = await readSvg(sourceName);
-    } catch {
-      missing.push(name);
-      continue;
+    } catch (error) {
+      if (error?.code === 'ENOENT') {
+        missing.push(name);
+        continue;
+      }
+      throw new Error(`cannot read ${sourceName}.svg for ${name}: ${error?.message ?? error}`);
     }
 
     let geometry;
     try {
       geometry = renderGeometry(parseSvgChildren(svg));
     } catch (error) {
-      throw new Error(`invalid upstream SVG for ${name} (${sourceName}): ${error.message}`);
-    }
-
-    if (planned.has(pathsName)) {
-      if (planned.get(pathsName) !== geometry) {
-        throw new Error(`shared block ${pathsName} resolves to different geometry (${name})`);
-      }
+      invalid.push({ name, sourceName, message: error.message });
       continue;
     }
-    planned.set(pathsName, geometry);
+
+    const canonical = canonicalIconMarkup(geometry);
+    if (planned.has(pathsName)) {
+      if (planned.get(pathsName).canonical !== canonical) {
+        throw new Error(`shared block ${pathsName} resolves to different geometry (${name})`);
+      }
+      if (blockOutcome.get(pathsName) === 'updated') updated += 1;
+      else unchanged += 1;
+      continue;
+    }
+    planned.set(pathsName, { geometry, canonical });
 
     const previous = paths.get(pathsName);
     if (previous === undefined) throw new Error(`missing geometry for ${name} (${pathsName})`);
 
+    let previousCanonical;
     try {
-      if (canonicalIconMarkup(previous) === canonicalIconMarkup(geometry)) {
-        unchanged += 1;
-        continue;
-      }
+      previousCanonical = canonicalIconMarkup(previous);
     } catch (error) {
       throw new Error(`invalid geometry for ${name} (${pathsName}): ${error.message}`);
+    }
+    if (previousCanonical === canonical) {
+      unchanged += 1;
+      blockOutcome.set(pathsName, 'unchanged');
+      continue;
     }
 
     updates.set(pathsName, geometry);
     updated += 1;
+    blockOutcome.set(pathsName, 'updated');
   }
 
-  return { updates, missing, updated, unchanged, frozenEntries };
+  return { updates, missing, invalid, updated, unchanged, frozenEntries };
 }
 
 /**
@@ -309,8 +325,6 @@ export function checkIconProvenance({ source, lucideDir, version, aliases = {}, 
       errors.push(`${name}: missing from lucide-static ${version}`);
       continue;
     }
-    upstream += 1;
-    if (sourceName !== name) aliased += 1;
     let upstreamGeometry;
     try {
       upstreamGeometry = canonicalSvgGeometry(svg);
@@ -318,6 +332,10 @@ export function checkIconProvenance({ source, lucideDir, version, aliases = {}, 
       errors.push(`${name}: invalid Lucide SVG ${sourceName}.svg (${error.message})`);
       continue;
     }
+    // Count only icons whose upstream file parsed: an invalid file is an error,
+    // not a "verified" icon.
+    upstream += 1;
+    if (sourceName !== name) aliased += 1;
     if (upstreamGeometry !== actual) {
       const note =
         sourceName === name ? '' : ` (expected from ${sourceName}.svg, lucide-static ${version})`;
