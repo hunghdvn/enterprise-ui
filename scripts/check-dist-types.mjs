@@ -68,7 +68,6 @@ const tsconfig = {
     noEmit: true,
     lib: ['ES2020', 'DOM', 'DOM.Iterable'],
     types: [],
-    baseUrl: '.',
     paths: {
       '@enterpriseui/components': [path.relative(workDir, distTypes).split(path.sep).join('/')],
     },
