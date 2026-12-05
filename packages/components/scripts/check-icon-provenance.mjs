@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { parseIconRegistry } from './icon-provenance.mjs';
+import { canonicalIconMarkup, parseIconRegistry } from './icon-provenance.mjs';
 
 const root = new URL('../src/Icon/', import.meta.url);
 const require = createRequire(import.meta.url);
@@ -15,31 +15,16 @@ const LUCIDE_ALIASES = {
   refresh: 'refresh-cw',
 };
 
-const camel = (attr) => attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-const normalize = (value) => value.replace(/\s+/g, ' ').trim();
-
-function canonical(markup) {
-  return [...markup.matchAll(/<([a-z0-9]+)([^>]*?)\/>/g)]
-    .map(([, tag, rawAttrs]) => {
-      const attrs = [...rawAttrs.matchAll(/([a-z][a-z0-9-]*)="([^"]*)"/g)]
-        .map(([, attr, value]) => `${camel(attr)}=${normalize(value)}`)
-        .sort()
-        .join(' ');
-      return `<${tag}${attrs ? ` ${attrs}` : ''}>`;
-    })
-    .join('');
-}
-
 function svgGeometry(svg) {
   const start = svg.indexOf('<svg');
-  return canonical(svg.slice(svg.indexOf('>', start) + 1, svg.lastIndexOf('</svg>')));
+  return canonicalIconMarkup(svg.slice(svg.indexOf('>', start) + 1, svg.lastIndexOf('</svg>')));
 }
 
 const source = await readFile(new URL('icons.tsx', root), 'utf8');
 const { entries, paths } = parseIconRegistry(source);
 const icons = new Map();
 for (const { name, pathsName } of entries) {
-  icons.set(name, canonical(paths.get(pathsName)));
+  icons.set(name, canonicalIconMarkup(paths.get(pathsName)));
 }
 
 const mismatches = [];

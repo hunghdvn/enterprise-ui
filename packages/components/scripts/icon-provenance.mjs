@@ -29,3 +29,23 @@ export function parseIconRegistry(source) {
   }
   return { entries, paths };
 }
+
+const camel = (attr) => attr.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const normalize = (value) => value.replace(/\s+/g, ' ').trim();
+
+/**
+ * Collapse SVG/JSX child geometry to a comparable string: tag names, camelCase
+ * attribute names and whitespace-normalised values, sorted, without quotes.
+ * Attribute order and formatting drop out; element order is preserved.
+ */
+export function canonicalIconMarkup(markup) {
+  return [...markup.matchAll(/<([a-z0-9]+)([^>]*?)\/>/g)]
+    .map(([, tag, rawAttrs]) => {
+      const attrs = [...rawAttrs.matchAll(/([a-z][a-z0-9-]*)="([^"]*)"/g)]
+        .map(([, attr, value]) => `${camel(attr)}=${normalize(value)}`)
+        .sort()
+        .join(' ');
+      return `<${tag}${attrs ? ` ${attrs}` : ''}>`;
+    })
+    .join('');
+}
