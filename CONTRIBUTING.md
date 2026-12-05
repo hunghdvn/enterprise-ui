@@ -21,7 +21,7 @@ development.
 `main` is protected. Every change lands through a pull request that passes the
 `verify` CI job:
 
-1. Branch from `main` (`feat/…`, `fix/…`, or `docs/…`).
+1. Branch from `main` (`feat/…`, `fix/…`, `docs/…`, or `chore/…`).
 2. Make the change with tests.
 3. Run the full gate locally.
 4. Open a pull request against `main` and keep it focused on one concern.
