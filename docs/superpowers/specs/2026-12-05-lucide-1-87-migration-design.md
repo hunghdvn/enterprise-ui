@@ -7,9 +7,12 @@ Base: `packages/components/src/Icon/`, `packages/components/scripts/`,
 
 ## 1. Intent & why
 
-`@enterpriseui/components` pins `lucide-static` at `0.545.0`. The current
-release is `1.87.0` (2,502 SVGs versus 1,866). The repo bundles 1,263 curated
-icons, and a comparison against the installed package shows:
+`@enterpriseui/components` pins `lucide-static` at `0.545.0`. This migration
+targets `1.87.0` (2,502 SVGs versus 1,866). `1.88.0` was published while the
+work was in progress; it adds four icons but leaves every catalog glyph
+unchanged, so moving the pin again is the same `sync:icons` step.
+
+The repo bundles 1,263 curated icons; comparing that catalog with 1.87.0 gives:
 
 | Result                           |                       Count |
 | -------------------------------- | --------------------------: |
