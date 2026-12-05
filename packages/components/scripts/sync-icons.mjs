@@ -19,7 +19,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { canonicalIconMarkup, parseIconRegistry } from './icon-provenance.mjs';
+import { canonicalIconMarkup, parseIconRegistry, parseSvgChildren } from './icon-provenance.mjs';
 import { FROZEN_ICONS, LUCIDE_ALIASES } from './lucide-config.mjs';
 
 const iconsUrl = new URL('../src/Icon/icons.tsx', import.meta.url);
@@ -30,20 +30,6 @@ const { version } = require(lucidePackagePath);
 
 const source = (await readFile(iconsUrl, 'utf8')).replace(/\r\n/g, '\n');
 const { entries, paths } = parseIconRegistry(source);
-
-const camel = (attr) => attr.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-
-function jsxChildren(svg) {
-  const start = svg.indexOf('>', svg.indexOf('<svg'));
-  const inner = svg.slice(start + 1, svg.lastIndexOf('</svg>'));
-  return [...inner.matchAll(/<([a-z][a-z0-9]*)([^>]*?)\/>/g)].map(([, tag, rawAttrs]) => {
-    const attrs = rawAttrs
-      .trim()
-      .replace(/\s+/g, ' ')
-      .replace(/([a-z][a-z0-9-]*)=/g, (_, name) => `${camel(name)}=`);
-    return `<${tag}${attrs ? ` ${attrs}` : ''} />`;
-  });
-}
 
 function renderGeometry(children) {
   if (children.length === 0) throw new Error('icon has no SVG children');
@@ -73,7 +59,7 @@ for (const { name, pathsName } of entries) {
     continue;
   }
 
-  const geometry = renderGeometry(jsxChildren(svg));
+  const geometry = renderGeometry(parseSvgChildren(svg));
   const previous = paths.get(pathsName);
 
   if (canonicalIconMarkup(previous) === canonicalIconMarkup(geometry)) {
