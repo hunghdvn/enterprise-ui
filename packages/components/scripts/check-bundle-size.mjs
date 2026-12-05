@@ -18,6 +18,14 @@ if (files.length === 0) {
 const sizes = [];
 for (const file of files) {
   const contents = await readFile(new URL(file, distUrl));
+  const text = contents.toString('utf8');
+  if (file.endsWith('.css') && /@media[^{]*\([^)]*[\w-]\s*[<>]/.test(text)) {
+    console.error(
+      `${file} uses media-query range syntax (e.g. "(width<=768px)"), which only Safari 16.4+ parses. ` +
+        'Keep build.target/cssTarget at the supported browser floor so Lightning CSS lowers the query.',
+    );
+    process.exit(1);
+  }
   sizes.push({ file, raw: contents.length, gzip: gzipSync(contents).length });
 }
 
