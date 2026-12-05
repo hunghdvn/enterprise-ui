@@ -88,12 +88,16 @@ export const FROZEN_ICONS = {
 1. Read `src/Icon/icons.tsx` and parse it with `parseIconRegistry`.
 2. Resolve `lucide-static` with `createRequire(import.meta.url)`; take both the
    version and the `icons/` directory from its resolved `package.json`.
-3. For each registry entry: skip it when its name is in `FROZEN_ICONS`; resolve
-   the Lucide file name through `LUCIDE_ALIASES`; throw
-   `missing from lucide-static <version>: <names>` if the file is absent.
-4. Convert the inner SVG markup to JSX children: match
-   `<tag ... />`, trim and collapse attribute whitespace, camelCase hyphenated
-   attribute names, and emit `<tag attr="…" />`.
+3. For each registry entry: skip it when its own name or its resolved alias
+   target is in `FROZEN_ICONS`; resolve the Lucide file name through
+   `LUCIDE_ALIASES`; throw `missing from lucide-static <version>: <names>` if the
+   file is absent.
+4. Convert the inner SVG markup to JSX children through the shared strict
+   parser: match self-closing leaf tags from the allowlist (`circle`, `ellipse`,
+   `line`, `path`, `polygon`, `polyline`, `rect`), trim and collapse attribute
+   whitespace, camelCase hyphenated attribute names, and emit
+   `<tag attr="…" />`. Reject wrappers, mixed-case/namespaced tags and empty
+   geometry.
 5. Render one child as `<path … />`, several as
    `(\n  <>\n    …\n  </>\n)`, and replace the matching
    `^const <PathsName> = …;$` block.
@@ -226,8 +230,9 @@ git commit -m "chore(icons): refresh geometry from lucide-static 1.87.0"
 **Interfaces:**
 
 - Consumes: `LUCIDE_ALIASES`, `FROZEN_ICONS`, `canonicalIconMarkup` from Tasks 1–2.
-- Produces: a check that reports `verified (direct, aliased, frozen)` with the
-  live Lucide version and exits 1 on any frozen violation.
+- Produces: a check that reports
+  `verified (direct, aliased, aliased-to-frozen, frozen)` with the live Lucide
+  version and exits 1 on any frozen violation.
 
 - [ ] **Step 1: Rewrite the check**
 
@@ -242,7 +247,7 @@ from FROZEN_ICONS and resync` when the upstream SVG exists.
 3. Hash the canonical geometry with `node:crypto` SHA-256 and fail when it does
    not equal `geometrySha256`.
 4. Keep the stale-alias check and report
-   `Icon provenance ok: <checked> icons verified against lucide-static <version> (<direct> direct, <aliased> aliased, <frozen> frozen at <versions>).`
+   `Icon provenance ok: <checked> icons verified against lucide-static <version> (<direct> direct, <aliased> aliased[, <aliased-to-frozen> aliased-to-frozen], <frozen> frozen at <versions>).`
 
 - [ ] **Step 2: Run the check**
 

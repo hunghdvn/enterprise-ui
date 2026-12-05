@@ -93,7 +93,7 @@ packages/components/scripts/
   geometry-hash.ts          // FNV-1a-64 helper shared by manifest + tests
   gen-icon-types.mjs        // regenerate IconName from icons.tsx
   gen-icon-manifest.mjs     // regenerate/check the geometry manifest
-  icon-provenance.mjs       // shared registry/SVG parser + provenance check
+  icon-provenance.mjs       // shared registry/SVG parser, sync planning + provenance
   check-icon-provenance.mjs // CLI: verify glyphs against the installed Lucide
   lucide-config.mjs         // Lucide aliases + frozen icons (pinned hashes)
   sync-icons.mjs            // rewrite geometry from the installed lucide-static

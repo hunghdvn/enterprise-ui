@@ -99,19 +99,25 @@ Shared parser and provenance logic, imported by the sync tool, the CLI and the
 tests:
 
 - `parseIconRegistry` reads the `*Paths` constants and the `ICONS` map.
-- The SVG parser accepts exactly the six self-closing leaf elements (`circle`,
-  `ellipse`, `line`, `path`, `polyline`, `rect`) with double-quoted attributes.
+- The SVG parser accepts exactly the seven self-closing leaf elements Lucide has
+  shipped (`circle`, `ellipse`, `line`, `path`, `polygon`, `polyline`, `rect`)
+  with double-quoted attributes. `polygon` is needed to replay the 0.545 baseline.
   Wrappers (`<g>`, `<defs>`, `<mask>`), mixed-case or namespaced tags
   (`<linearGradient>`, `<svg:path>`) and anything else fail loudly instead of
-  being dropped; quoted values may contain `>`.
+  being dropped; quoted root and child values may contain `>`, and empty
+  geometry is rejected.
 - `canonicalIconMarkup` applies the same strict parser to a registry block
   (single leaf, bare fragment or parenthesised fragment), so a wrapper added to
   `icons.tsx` is a hard error rather than silently ignored.
 - `planIconSync` resolves the geometry each non-frozen icon should have and
-  treats an alias whose target is frozen as frozen. `readSvg` is injected, so
-  sync planning is unit-tested without the filesystem.
+  treats an alias whose target is frozen as frozen. Blocks are planned once: a
+  shared `*Paths` block that mixes frozen and unfrozen icons, or resolves to
+  different geometry, is an error. `readSvg` is injected, so sync planning is
+  unit-tested without the filesystem.
+- `formatFrozenVersions` is shared by the sync header and the check log.
 - `checkIconProvenance` returns the errors plus `upstream`, `aliased`,
-  `aliasedFrozen`, `frozen` and `staleAliases` counts.
+  `aliasedFrozen`, `frozenDefinitions`, `frozenVersions` and `staleAliases`
+  counts.
 
 ### `scripts/sync-icons.mjs` (new)
 
@@ -128,11 +134,13 @@ Reads `icons.tsx`, parses the `*Paths` constants and the `ICONS` map with
    only when frozen files are absent upstream.
 
 Entries whose own name or alias target is frozen are skipped and counted as
-frozen. A changed block is detected by comparing canonical geometry, so Prettier
-wrapper differences do not count. The command prints
-`updated / unchanged / frozen` totals and exits non-zero on a missing SVG.
-Running it against `0.545.0` before the bump must rewrite `0` icons, proving
-the converter is faithful.
+`frozenEntries`. A shared `*Paths` block is planned once, and a block that mixes
+frozen and unfrozen icons or resolves to different geometry is an error. A
+changed block is detected by comparing canonical geometry, so Prettier wrapper
+differences do not count. The command prints
+`updated / unchanged / frozen` totals and exits non-zero on a missing SVG or an
+unparseable upstream file (naming the icon). Running it against `0.545.0` before
+the bump must rewrite `0` icons, proving the converter is faithful.
 
 ### `scripts/check-icon-provenance.mjs` (modify)
 
