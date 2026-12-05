@@ -19,7 +19,7 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
-import { parseIconRegistry, planIconSync } from './icon-provenance.mjs';
+import { formatFrozenVersions, parseIconRegistry, planIconSync } from './icon-provenance.mjs';
 import { FROZEN_ICONS, LUCIDE_ALIASES } from './lucide-config.mjs';
 
 const iconsUrl = new URL('../src/Icon/icons.tsx', import.meta.url);
@@ -31,7 +31,7 @@ const { version } = require(lucidePackagePath);
 const source = (await readFile(iconsUrl, 'utf8')).replace(/\r\n/g, '\n');
 const { entries, paths } = parseIconRegistry(source);
 
-const { updates, missing, updated, unchanged, frozen } = await planIconSync({
+const { updates, missing, updated, unchanged, frozenEntries } = await planIconSync({
   entries,
   paths,
   aliases: LUCIDE_ALIASES,
@@ -61,9 +61,7 @@ if (firstConstant === -1) throw new Error('first icon constant not found');
 const missingFrozen = Object.keys(FROZEN_ICONS).filter(
   (name) => !existsSync(join(lucideDir, `${name}.svg`)),
 );
-const frozenVersions = [...new Set(Object.values(FROZEN_ICONS).map((icon) => icon.frozenAt))].join(
-  ', ',
-);
+const frozenVersions = formatFrozenVersions(FROZEN_ICONS);
 const frozenNote =
   missingFrozen.length > 0
     ? `\n//\n// ${missingFrozen.map((name) => `\`${name}\``).join(' and ')} ${
@@ -78,5 +76,5 @@ next = `${next.slice(0, headerStart)}${header}\n\n${next.slice(firstConstant)}`;
 if (next !== source) await writeFile(iconsUrl, next);
 
 console.log(
-  `${updated} updated, ${unchanged} unchanged, ${frozen} frozen (lucide-static ${version})`,
+  `${updated} updated, ${unchanged} unchanged, ${frozenEntries} frozen (lucide-static ${version})`,
 );

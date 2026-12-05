@@ -27,7 +27,7 @@ export interface IconProvenanceResult {
   upstream: number;
   aliased: number;
   aliasedFrozen: number;
-  frozen: number;
+  frozenDefinitions: number;
   frozenVersions: string;
   staleAliases: string[];
 }
@@ -37,7 +37,7 @@ export interface IconSyncPlan {
   missing: string[];
   updated: number;
   unchanged: number;
-  frozen: number;
+  frozenEntries: number;
 }
 
 export interface PlanIconSyncOptions {
@@ -53,17 +53,14 @@ export function parseIconRegistry(source: string): IconRegistry;
 /** Collapse SVG/JSX child geometry to a comparable string. */
 export function canonicalIconMarkup(markup: string): string;
 
-/** Return the inner markup of an SVG, rejecting non-self-closing children. */
-export function svgInnerMarkup(svg: string): string;
-
 /** Parse the leaf elements of an SVG into JSX child strings. */
 export function parseSvgChildren(svg: string): string[];
 
 /** Canonicalise an SVG document's geometry. */
 export function canonicalSvgGeometry(svg: string): string;
 
-/** Render JSX children as the body of a `*Paths` constant. */
-export function renderGeometry(children: string[]): string;
+/** Format the distinct `frozenAt` versions for logs and the file header. */
+export function formatFrozenVersions(frozen: Record<string, FrozenIconDefinition>): string;
 
 /** Plan the geometry rewrite for every non-frozen catalog icon. */
 export function planIconSync(options: PlanIconSyncOptions): Promise<IconSyncPlan>;

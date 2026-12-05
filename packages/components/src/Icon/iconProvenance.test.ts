@@ -9,7 +9,6 @@ import {
   parseIconRegistry,
   parseSvgChildren,
   planIconSync,
-  svgInnerMarkup,
 } from '../../scripts/icon-provenance.mjs';
 
 const valid = `const CheckPaths = (
@@ -113,12 +112,18 @@ test('parses self-closing leaf elements and camelCases attributes', () => {
 });
 
 test('rejects wrapper elements the flat parser cannot represent', () => {
-  expect(() => svgInnerMarkup('<svg><g><path d="M1 1" /></g></svg>')).toThrow(
+  expect(() => parseSvgChildren('<svg><g><path d="M1 1" /></g></svg>')).toThrow(
     /unsupported SVG markup/,
   );
   expect(() => parseSvgChildren('<svg><defs><path d="M1 1" /></defs></svg>')).toThrow(
     /unsupported SVG markup/,
   );
+});
+
+test('accepts polygon, which Lucide 0.545 used', () => {
+  expect(parseSvgChildren('<svg><polygon points="0,0 1,1" /></svg>')).toEqual([
+    '<polygon points="0,0 1,1" />',
+  ]);
 });
 
 test.each([
@@ -142,6 +147,21 @@ test('keeps quoted attribute values containing >', () => {
   ]);
 });
 
+test('finds the root closing angle around > inside a quoted attribute', () => {
+  expect(parseSvgChildren('<svg aria-label="a>b"><path d="M1 1" /></svg>')).toEqual([
+    '<path d="M1 1" />',
+  ]);
+});
+
+test.each(['<svg></svg>', '<svg><!-- comment --></svg>'])('rejects an empty SVG %s', (svg) => {
+  expect(() => parseSvgChildren(svg)).toThrow(/geometry is empty/);
+});
+
+test('rejects empty registry geometry', () => {
+  expect(() => canonicalIconMarkup('<></>')).toThrow(/geometry is empty/);
+  expect(() => canonicalIconMarkup('(\n  <>\n  </>\n)')).toThrow(/geometry is empty/);
+});
+
 test('rejects a wrapper in registry geometry instead of ignoring it', () => {
   expect(() => canonicalIconMarkup('<g transform="translate(3 0)"><path d="M1 1" /></g>')).toThrow(
     /unsupported icon markup/,
@@ -163,7 +183,7 @@ test('accepts a registry that matches the installed icons', () => {
     expect(result.errors).toEqual([]);
     expect(result.upstream).toBe(2);
     expect(result.aliased).toBe(0);
-    expect(result.frozen).toBe(0);
+    expect(result.frozenDefinitions).toBe(0);
   });
 });
 
@@ -226,7 +246,8 @@ test('accepts an alias whose target is frozen', () => {
     expect(result.errors).toEqual([]);
     expect(result.upstream).toBe(0);
     expect(result.aliasedFrozen).toBe(1);
-    expect(result.frozen).toBe(1);
+    expect(result.frozenDefinitions).toBe(1);
+    expect(result.staleAliases).toEqual([]);
   });
 });
 
@@ -276,7 +297,7 @@ test('treats an alias whose target is frozen as frozen during sync', async () =>
     missing: [],
     updated: 0,
     unchanged: 0,
-    frozen: 1,
+    frozenEntries: 1,
   });
 });
 
@@ -301,7 +322,7 @@ test('plans rewritten, unchanged and missing icons', async () => {
   expect(plan.updated).toBe(1);
   expect(plan.unchanged).toBe(1);
   expect(plan.missing).toEqual(['gone']);
-  expect(plan.frozen).toBe(0);
+  expect(plan.frozenEntries).toBe(0);
   expect(plan.updates.get('ChangedPaths')).toBe('<path d="M9 9" />');
 });
 
@@ -313,6 +334,82 @@ test('fails sync planning on an invalid registry block', async () => {
       readSvg: () => '<svg><path d="M1 1" /></svg>',
     }),
   ).rejects.toThrow(/invalid geometry for a .*unsupported icon markup/);
+});
+
+test('names the icon when an upstream SVG cannot be parsed', async () => {
+  await expect(
+    planIconSync({
+      entries: [{ name: 'broken', pathsName: 'BrokenPaths' }],
+      paths: new Map([['BrokenPaths', '<path d="M1 1" />']]),
+      readSvg: () => '<svg><g><path d="M1 1" /></g></svg>',
+    }),
+  ).rejects.toThrow(/invalid upstream SVG for broken \(broken\)/);
+});
+
+test('names the icon when an upstream SVG is empty', async () => {
+  await expect(
+    planIconSync({
+      entries: [{ name: 'empty', pathsName: 'EmptyPaths' }],
+      paths: new Map([['EmptyPaths', '<path d="M1 1" />']]),
+      readSvg: () => '<svg></svg>',
+    }),
+  ).rejects.toThrow(/invalid upstream SVG for empty \(empty\)/);
+});
+
+test('plans a shared block once when both icons resolve to the same geometry', async () => {
+  const plan = await planIconSync({
+    entries: [
+      { name: 'a', pathsName: 'SharedPaths' },
+      { name: 'b', pathsName: 'SharedPaths' },
+    ],
+    paths: new Map([['SharedPaths', '<path d="M1 1" />']]),
+    aliases: { b: 'a' },
+    readSvg: () => '<svg><path d="M9 9" /></svg>',
+  });
+  expect(plan.updated).toBe(1);
+  expect(plan.updates.size).toBe(1);
+  expect(plan.updates.get('SharedPaths')).toBe('<path d="M9 9" />');
+});
+
+test('rejects a shared block that resolves to different geometry', async () => {
+  await expect(
+    planIconSync({
+      entries: [
+        { name: 'a', pathsName: 'SharedPaths' },
+        { name: 'b', pathsName: 'SharedPaths' },
+      ],
+      paths: new Map([['SharedPaths', '<path d="M1 1" />']]),
+      readSvg: (name) => `<svg><path d="${name === 'a' ? 'M1 1' : 'M2 2'}" /></svg>`,
+    }),
+  ).rejects.toThrow(/shared block SharedPaths resolves to different geometry/);
+});
+
+test('rejects a shared block that mixes frozen and unfrozen icons', async () => {
+  await expect(
+    planIconSync({
+      entries: [
+        { name: 'a', pathsName: 'SharedPaths' },
+        { name: 'b', pathsName: 'SharedPaths' },
+      ],
+      paths: new Map([['SharedPaths', '<path d="M1 1" />']]),
+      frozen: { a: { frozenAt: '0.545.0', geometrySha256: aHash, reason: 'test freeze' } },
+      readSvg: () => '<svg><path d="M1 1" /></svg>',
+    }),
+  ).rejects.toThrow(/shared block SharedPaths mixes frozen and unfrozen icons/);
+});
+
+test('names the icon when a Lucide SVG cannot be parsed', () => {
+  withLucide({ 'a.svg': '<svg><g><path d="M1 1" /></g></svg>', 'b.svg': svgFor('M2 2') }, (dir) => {
+    const { errors } = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
+    expect(errors.join('\n')).toMatch(/a: invalid Lucide SVG a\.svg .*unsupported SVG markup/);
+  });
+});
+
+test('names the icon when a Lucide SVG is empty', () => {
+  withLucide({ 'a.svg': '<svg></svg>', 'b.svg': svgFor('M2 2') }, (dir) => {
+    const { errors } = checkIconProvenance({ source: registry, lucideDir: dir, version: 'test' });
+    expect(errors.join('\n')).toMatch(/a: invalid Lucide SVG a\.svg .*geometry is empty/);
+  });
 });
 
 test('reports an alias whose geometry differs from its frozen target', () => {
@@ -345,7 +442,8 @@ test('accepts a frozen alias name', () => {
     });
     expect(result.errors).toEqual([]);
     expect(result.upstream).toBe(1);
-    expect(result.frozen).toBe(1);
+    expect(result.frozenDefinitions).toBe(1);
+    expect(result.staleAliases).toEqual([]);
   });
 });
 
@@ -355,7 +453,7 @@ test('reports aliases that no longer have a registry entry', () => {
       source: registry,
       lucideDir: dir,
       version: 'test',
-      aliases: { c: 'a' },
+      aliases: { b: 'a', c: 'a' },
     });
     expect(staleAliases).toEqual(['c']);
   });
