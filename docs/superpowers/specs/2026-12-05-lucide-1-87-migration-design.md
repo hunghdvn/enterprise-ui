@@ -11,10 +11,10 @@ Base: `packages/components/src/Icon/`, `packages/components/scripts/`,
 release is `1.87.0` (2,502 SVGs versus 1,866). The repo bundles 1,263 curated
 icons, and a comparison against the installed package shows:
 
-| Result | Count |
-| --- | ---: |
-| Geometry identical | 911 |
-| Geometry changed upstream | 350 |
+| Result                           |                       Count |
+| -------------------------------- | --------------------------: |
+| Geometry identical               |                         911 |
+| Geometry changed upstream        |                         350 |
 | Names no longer shipped upstream | 2 (`pocket`, `rail-symbol`) |
 
 The 350 changes are real upstream geometry revisions (`trash`, `calendar`,

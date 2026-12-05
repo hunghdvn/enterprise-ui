@@ -34,6 +34,7 @@
 ### Task 1: Reproducible sync tooling (no catalog change)
 
 **Files:**
+
 - Create: `packages/components/scripts/lucide-config.mjs`
 - Create: `packages/components/scripts/sync-icons.mjs`
 - Modify: `packages/components/scripts/icon-provenance.mjs`
@@ -41,6 +42,7 @@
 - Modify: `packages/components/package.json`
 
 **Interfaces:**
+
 - Produces: `canonicalIconMarkup(markup: string): string` exported from `icon-provenance.mjs`; it collapses every self-closing child tag to a sorted, whitespace-free attribute string.
 - Produces: `LUCIDE_ALIASES: Record<string, string>` and `FROZEN_ICONS: Record<string, { frozenAt: string; geometrySha256: string; reason: string }>` from `lucide-config.mjs`.
 - Produces: `npm run sync:icons --workspace=@enterpriseui/components`, which prints `N updated, M unchanged, K frozen` and exits non-zero when an SVG is missing.
@@ -137,12 +139,14 @@ git commit -m "chore(icons): add reproducible lucide sync tooling"
 ### Task 2: Bump to 1.87.0 and rewrite the 350 icons
 
 **Files:**
+
 - Modify: `packages/components/package.json:59`
 - Modify: `package-lock.json`
 - Modify: `packages/components/src/Icon/icons.tsx`
 - Modify: `packages/components/src/Icon/icons.manifest.json`
 
 **Interfaces:**
+
 - Consumes: `sync:icons` from Task 1.
 - Produces: the 1.87.0 geometry and manifest used by every later task.
 
@@ -216,9 +220,11 @@ git commit -m "chore(icons): refresh geometry from lucide-static 1.87.0"
 ### Task 3: Version-aware provenance and frozen enforcement
 
 **Files:**
+
 - Modify: `packages/components/scripts/check-icon-provenance.mjs`
 
 **Interfaces:**
+
 - Consumes: `LUCIDE_ALIASES`, `FROZEN_ICONS`, `canonicalIconMarkup` from Tasks 1–2.
 - Produces: a check that reports `verified (direct, aliased, frozen)` with the
   live Lucide version and exits 1 on any frozen violation.
@@ -232,7 +238,7 @@ non-frozen icons. Add, before the normal loop:
 1. Remove every `FROZEN_ICONS` name from the comparison map, but first assert
    the name exists in the registry.
 2. Fail with `frozen icon <name> is back in lucide-static <version>; remove it
-   from FROZEN_ICONS and resync` when the upstream SVG exists.
+from FROZEN_ICONS and resync` when the upstream SVG exists.
 3. Hash the canonical geometry with `node:crypto` SHA-256 and fail when it does
    not equal `geometrySha256`.
 4. Keep the stale-alias check and report
@@ -269,10 +275,12 @@ git commit -m "fix(icons): verify provenance against the live lucide version"
 ### Task 4: Notices and changeset
 
 **Files:**
+
 - Modify: `packages/components/THIRD_PARTY_NOTICES.md`
 - Create: `.changeset/lucide-1-87-geometry.md`
 
 **Interfaces:**
+
 - Produces: accurate licensing text and the release note for the minor bump.
 
 - [ ] **Step 1: Update the notice**
@@ -320,10 +328,12 @@ git commit -m "docs(icons): update Lucide 1.87 notices and changeset"
 ### Task 5: Full gate, visual review artifact and PR
 
 **Files:**
+
 - Create (gitignored): `.superpowers/lucide-1-87-diff/index.html`
 - No committed source changes.
 
 **Interfaces:**
+
 - Consumes: everything from Tasks 1–4.
 
 - [ ] **Step 1: Generate the visual diff**
