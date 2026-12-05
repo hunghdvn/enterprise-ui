@@ -266,7 +266,7 @@ node packages/components/scripts/check-icon-provenance.mjs
 npm run gen:icon-manifest --workspace=@enterpriseui/components -- --check
 ```
 
-Expected: `IconName is in sync (1263 icons)`, `Icon provenance ok: 1263 icons verified…`, `Icon manifest is in sync (1263 icons)`. `git diff -- packages/components/src/Icon/icons.manifest.json` must be empty.
+Expected: `IconName is in sync (1263 icons)`, `Icon provenance ok: 1261 icons verified against lucide-static <version> (1260 direct, 1 aliased, 2 frozen at 0.545.0)`, `Icon manifest is in sync (1263 icons)`. `git diff -- packages/components/src/Icon/icons.manifest.json` must be empty.
 
 - [ ] **Step 7: Wire the public exports**
 
