@@ -69,12 +69,12 @@ variant is needed later. Legacy names kept for compatibility (`home`, `filter`,
 `line-chart`, …) share the current Lucide geometry with their current-name
 alias.
 
-All 1,263 glyphs are verified against the installed `lucide-static` version
-(currently 1.87.0); `refresh` reuses `refresh-cw`. Two icons that Lucide removed
-upstream (`pocket`, `rail-symbol`) keep their 0.545.0 geometry and are pinned by
-SHA-256 in `lucide-config.mjs`. `icons.manifest.json` pins every name → geometry
-hash, and `icons.removed.json` pins the removed-name allowlist so those icons
-cannot be re-added accidentally.
+1,261 glyphs are compared against the installed `lucide-static` version
+(currently 1.87.0); `refresh` reuses `refresh-cw`. The remaining two (`pocket`,
+`rail-symbol`) were removed upstream, keep their 0.545.0 geometry, and are pinned
+by SHA-256 in `lucide-config.mjs`. `icons.manifest.json` pins every name →
+geometry hash, and `icons.removed.json` pins the removed-name allowlist so those
+icons cannot be re-added accidentally.
 
 ## 7. File Structure
 

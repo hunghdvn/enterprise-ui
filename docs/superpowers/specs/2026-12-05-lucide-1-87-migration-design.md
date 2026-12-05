@@ -93,21 +93,42 @@ Single source for the two exceptions:
 `check-icon-provenance.mjs` and `sync-icons.mjs` both import it; the alias list
 stops being duplicated.
 
+### `scripts/icon-provenance.mjs` (new)
+
+Shared parser and provenance logic, imported by the sync tool, the CLI and the
+tests:
+
+- `parseIconRegistry` reads the `*Paths` constants and the `ICONS` map.
+- The SVG parser accepts exactly the six self-closing leaf elements (`circle`,
+  `ellipse`, `line`, `path`, `polyline`, `rect`) with double-quoted attributes.
+  Wrappers (`<g>`, `<defs>`, `<mask>`), mixed-case or namespaced tags
+  (`<linearGradient>`, `<svg:path>`) and anything else fail loudly instead of
+  being dropped; quoted values may contain `>`.
+- `canonicalIconMarkup` applies the same strict parser to a registry block
+  (single leaf, bare fragment or parenthesised fragment), so a wrapper added to
+  `icons.tsx` is a hard error rather than silently ignored.
+- `planIconSync` resolves the geometry each non-frozen icon should have and
+  treats an alias whose target is frozen as frozen. `readSvg` is injected, so
+  sync planning is unit-tested without the filesystem.
+- `checkIconProvenance` returns the errors plus `upstream`, `aliased`,
+  `aliasedFrozen`, `frozen` and `staleAliases` counts.
+
 ### `scripts/sync-icons.mjs` (new)
 
-Reads `icons.tsx`, parses the `*Paths` constants and the `ICONS` map with the
-existing `parseIconRegistry` helper, then for every non-frozen entry:
+Reads `icons.tsx`, parses the `*Paths` constants and the `ICONS` map with
+`parseIconRegistry`, then plans the rewrite with `planIconSync`:
 
 1. Resolves the Lucide file (`LUCIDE_ALIASES` first).
 2. Reads it from the installed `lucide-static` package.
-3. Converts the inner SVG children to JSX (self-closing tags, camelCase
-   attribute names; 1.87 only emits `circle`, `ellipse`, `line`, `path`,
-   `polyline`, `rect` and hyphen-free attributes).
+3. Converts the inner SVG children to JSX through the shared strict parser
+   (self-closing leaf tags, camelCase attribute names), failing on wrappers or
+   unknown elements.
 4. Replaces the `const XPaths = …;` block.
 5. Updates the file header to the installed version, adding the frozen note
    only when frozen files are absent upstream.
 
-A changed block is detected by comparing canonical geometry, so Prettier
+Entries whose own name or alias target is frozen are skipped and counted as
+frozen. A changed block is detected by comparing canonical geometry, so Prettier
 wrapper differences do not count. The command prints
 `updated / unchanged / frozen` totals and exits non-zero on a missing SVG.
 Running it against `0.545.0` before the bump must rewrite `0` icons, proving
@@ -117,9 +138,11 @@ the converter is faithful.
 
 - Read the version from `lucide-static/package.json` instead of hardcoding it.
 - Import `LUCIDE_ALIASES` and `FROZEN_ICONS` from the config module.
-- Skip frozen names in the upstream comparison, but hash their canonical
-  geometry and enforce the pinned SHA-256 plus the stale/returned checks.
-- Report `verified (direct, aliased, frozen)` counts with the live version.
+- Delegate parsing and frozen/alias logic to `icon-provenance.mjs`; skip frozen
+  names in the upstream comparison, hash their canonical geometry and enforce
+  the pinned SHA-256 plus the stale/returned checks.
+- Report `verified (direct, aliased, aliased-to-frozen, frozen)` counts with the
+  live version.
 
 ### Generated files
 
