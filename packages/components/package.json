@@ -56,7 +56,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
-    "lucide-static": "0.545.0",
+    "lucide-static": "1.87.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "typescript": "^6.0.3",
@@ -69,6 +69,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
     "gen:icon-types": "node scripts/gen-icon-types.mjs",
     "gen:icon-manifest": "vite-node scripts/gen-icon-manifest.mjs",
+    "sync:icons": "node scripts/sync-icons.mjs",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/strip-css-import.mjs && node scripts/check-bundle-size.mjs",
     "prepublishOnly": "npm run build"
   }

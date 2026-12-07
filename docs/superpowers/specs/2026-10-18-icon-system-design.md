@@ -69,10 +69,12 @@ variant is needed later. Legacy names kept for compatibility (`home`, `filter`,
 `line-chart`, …) share the current Lucide geometry with their current-name
 alias.
 
-All 1,263 glyphs are verified against `lucide-static@0.545.0`; `refresh` reuses
-`refresh-cw` and is the only documented non-Lucide name. `icons.manifest.json`
-pins every name → geometry hash, and `icons.removed.json` pins the removed-name
-allowlist so those icons cannot be re-added accidentally.
+1,261 glyphs are compared against the installed `lucide-static` version
+(currently 1.87.0); `refresh` reuses `refresh-cw`. The remaining two (`pocket`,
+`rail-symbol`) were removed upstream, keep their 0.545.0 geometry, and are pinned
+by SHA-256 in `lucide-config.mjs`. `icons.manifest.json` pins every name →
+geometry hash, and `icons.removed.json` pins the removed-name allowlist so those
+icons cannot be re-added accidentally.
 
 ## 7. File Structure
 
@@ -81,7 +83,7 @@ packages/components/src/Icon/
   Icon.tsx          // component
   Icon.module.css   // .icon (display: inline-block, vertical-align)
   types.ts          // IconProps, generated IconName union
-  icons.tsx         // ICONS registry: Record<IconName, ReactNode>
+  icons.tsx         // *Paths geometry + named *Icon components + ICONS registry
   icons.manifest.json // checked-in name -> geometry hash allowlist
   icons.removed.json  // names removed from the catalog; tests forbid re-adding
   index.ts          // re-exports
@@ -91,7 +93,10 @@ packages/components/scripts/
   geometry-hash.ts          // FNV-1a-64 helper shared by manifest + tests
   gen-icon-types.mjs        // regenerate IconName from icons.tsx
   gen-icon-manifest.mjs     // regenerate/check the geometry manifest
-  check-icon-provenance.mjs // verify every glyph against Lucide 0.545.0
+  icon-provenance.mjs       // shared registry/SVG parser, sync planning + provenance
+  check-icon-provenance.mjs // CLI: verify glyphs against the installed Lucide
+  lucide-config.mjs         // Lucide aliases + frozen icons (pinned hashes)
+  sync-icons.mjs            // rewrite geometry from the installed lucide-static
   check-bundle-size.mjs     // enforce the 150 KiB gzip budget (JS + CSS)
 
 apps/shared/                    // private @enterprise-ui/demo-shared workspace

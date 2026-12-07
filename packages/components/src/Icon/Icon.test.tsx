@@ -320,12 +320,9 @@ const CANONICAL_GLYPHS = {
   ),
 };
 
-test.each(Object.entries(CANONICAL_GLYPHS))(
-  '%s uses the canonical Lucide 0.545.0 glyph',
-  (name, glyph) => {
-    expect(renderToStaticMarkup(ICONS[name as IconName])).toBe(renderToStaticMarkup(glyph));
-  },
-);
+test.each(Object.entries(CANONICAL_GLYPHS))('%s uses the canonical Lucide glyph', (name, glyph) => {
+  expect(renderToStaticMarkup(ICONS[name as IconName])).toBe(renderToStaticMarkup(glyph));
+});
 
 test('every registered icon draws at least one shape', () => {
   for (const name of Object.keys(ICONS)) {
