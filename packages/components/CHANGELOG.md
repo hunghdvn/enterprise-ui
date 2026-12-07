@@ -1,5 +1,18 @@
 # @enterpriseui/components
 
+## 0.4.0
+
+### Minor Changes
+
+- a7b06cf: Refresh bundled icon geometry from Lucide 0.545 to 1.87. Public icon names,
+  `Icon`, `ICONS` and the named icon components are unchanged; 350 icons pick up
+  upstream geometry fixes. `pocket` and `rail-symbol` were removed upstream and
+  stay frozen at their 0.545 geometry so existing names keep working.
+
+### Patch Changes
+
+- @enterpriseui/tokens@0.4.0
+
 ## 0.3.1
 
 ### Patch Changes
