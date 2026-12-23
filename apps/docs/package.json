@@ -11,8 +11,8 @@
     "test": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.9",
-    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/starlight": "^0.43.3",
     "@enterpriseui/components": "*",
     "@enterpriseui/demo-shared": "*",
     "astro": "^7.4.14",
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
     "typescript": "^6.0.3"
   }
